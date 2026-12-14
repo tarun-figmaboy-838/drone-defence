@@ -44,14 +44,14 @@ From `python3 tools/audit_changes.py` (full lists in `docs/change-audit.json`):
 
 | | Files | Size |
 |---|---|---|
-| Reused, byte-for-byte the source's | 329 | 11.21 MB |
+| Reused, byte-for-byte the source's | 327 | 11.16 MB |
 | Only the import's path rewrite (e.g. `../assets/ui/` → `../assets/images/lesson/`) | 59 | 0.55 MB |
-| Moved (three icons → `assets/images/app/`) | 3 | 0.12 MB |
-| **Edited by hand** | **13** | 0.40 MB |
+| Moved (three icons → `assets/images/app/`; one lesson voice clip renamed, see below) | 4 | 0.15 MB |
+| **Edited by hand** | **14** | 0.43 MB |
 | Removed | 0 | — |
 | **New** | 88 | 0.98 MB |
 
-### The 13 imported files edited by hand
+### The 14 imported files edited by hand
 
 | File | What changed | Why |
 |---|---|---|
@@ -59,7 +59,8 @@ From `python3 tools/audit_changes.py` (full lists in `docs/change-audit.json`):
 | `js/lesson/engine/audio.js` | Uses the shell's audio context and output when embedded | One sound |
 | `js/lesson/engine/voice.js` | Voice bus connects to the lesson's output; works with the context view | One sound |
 | `js/lesson/engine/dialogue.js` | A line passes through `I18n.tr` as it is queued (2 lines) | Localization |
-| `js/lesson/lesson/steps.js` | List answers and the "Choose" prompt through `I18n.tr` | Localization |
+| `js/lesson/lesson/steps.js` | List answers and the "Choose" prompt through `I18n.tr`; one caption corrected: "As both sums are equal to 180°," is followed by "**w**e can subtract ∠2 from both sides." (it continues the same sentence; it began with a capital) | Localization; grammar, asked for by the user |
+| `assets/VO/en/lesson/manifest.json` | That line's entry follows its corrected text; its recording (the same speech) is renamed from `fb0fff7c.m4a` to `1923fedc.m4a`, the hash of the new text | The lesson finds a clip by a hash of the line's exact text |
 | `js/game/main.js` | Mission mode: no title; `intro.approach()`; `mode`, `muted`, `home` events; New mission; pause when the page is hidden; dynamic render scale; loop starts on `begin`; dispose on removal; the title and cockpit pictures are not preloaded in the mission; messages through `T()` | Connect the game to the flow |
 | `js/game/game/intro.js` | New `wait()` and `approach()` (a 6.4 s exterior fly-in to Haven-9 that ends on the existing release shot) | The craft-release transition |
 | `js/game/audio/audio.js` | Uses the shell's audio context and output when embedded | One sound |
@@ -90,7 +91,7 @@ No new runtime dependency was added except GSAP (vendored), which the project's 
 ## 3. Assets removed
 
 **None.** No asset of either source was deleted, replaced or re-encoded. Three icons were moved to
-`assets/images/app/`.
+`assets/images/app/`, and one lesson recording was renamed (above).
 
 Assets added (14 files, 0.33 MB):
 
@@ -135,6 +136,7 @@ and portraits. The HQ scenes use the lesson's own banner, fonts, narration bar a
 | "Add the picture of the planets and the drones" | The radar's signals are the drones' portraits; the map shows the film's own planets, and the two taken ones turn red |
 | "Fix the clearance too" | One row (the radar dial, two ticks), the message set as a headline and a line, the Launch Mission button. The radar's box, its caption and the third tick (it repeated the message) are gone. The message's words are unchanged |
 | "Remove the Next button where it is not needed" | In the lesson, Next is hidden on the 15 question steps until the answer is given |
+| "Make sure the grammar is correct" | Every line on screen was read. Two fixes: the story's fourth line is now in the past tense like the lines before it ("They blasted the asteroids and turned the empty worlds red, one by one.", recorded again with Kokoro), and the lesson caption above. The game's lines keep their British spellings (maths, favourite, mum), as in the source |
 | "Remove the Back button too" | The lesson has no Back button on any step; it goes forward only. The button keeps its place in the bar, out of sight, so the answers stay centred. The ← key still steps back |
 
 ## 5. Where this differs from the brief or the project rules

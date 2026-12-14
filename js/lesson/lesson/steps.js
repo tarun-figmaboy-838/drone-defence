@@ -2195,7 +2195,7 @@ export const STEPS = [
 
       // ∠2 taken from both sides: it is marked as it is named; on "both" it is crossed out on each side of the
       // line, and on the figure it closes: ∠1 and ∠3 are what is left
-      c.caption('We can subtract ∠2 from both sides.');
+      c.caption('we can subtract ∠2 from both sides.');
       await c.cue();
       await reveal(c, panel, rows[3]);
       const [l4, r4] = [rows[3].querySelectorAll('.eqs__l > span'), rows[3].querySelectorAll('.eqs__r > span')];

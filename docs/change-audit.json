@@ -1,16 +1,16 @@
 {
  "summary": {
   "modified": {
-   "files": 13,
-   "bytes": 398481
+   "files": 14,
+   "bytes": 425875
   },
   "moved": {
-   "files": 3,
-   "bytes": 118824
+   "files": 4,
+   "bytes": 148333
   },
   "reused": {
-   "files": 329,
-   "bytes": 11211914
+   "files": 327,
+   "bytes": 11155188
   },
   "rewritten": {
    "files": 59,
@@ -18,15 +18,15 @@
   },
   "new": {
    "files": 88,
-   "bytes": 977951
+   "bytes": 983600
   },
   "qaEvidence": {
    "files": 147,
-   "bytes": 11940442
+   "bytes": 11950949
   },
   "project": {
    "files": 492,
-   "bytes": 13256619
+   "bytes": 13262445
   }
  },
  "folders": {
@@ -40,7 +40,7 @@
   },
   "assets/VO": {
    "files": 243,
-   "bytes": 6932227
+   "bytes": 6934985
   },
   "assets/fonts": {
    "files": 5,
@@ -60,7 +60,7 @@
   },
   "docs": {
    "files": 18,
-   "bytes": 288313
+   "bytes": 289586
   },
   "index.html": {
    "files": 1,
@@ -68,11 +68,11 @@
   },
   "js": {
    "files": 101,
-   "bytes": 1866745
+   "bytes": 1868187
   },
   "locales": {
    "files": 3,
-   "bytes": 57365
+   "bytes": 57372
   },
   "parts": {
    "files": 3,
@@ -80,7 +80,7 @@
   },
   "tools": {
    "files": 52,
-   "bytes": 313548
+   "bytes": 313894
   },
   "vercel.json": {
    "files": 1,
@@ -121,7 +121,14 @@
    "from": "src/main.js",
    "to": "js/lesson/main.js",
    "bytes": 38409,
-   "bytesNow": 44129
+   "bytesNow": 44306
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/manifest.json",
+   "to": "assets/VO/en/lesson/manifest.json",
+   "bytes": 27217,
+   "bytesNow": 27217
   },
   {
    "part": "game",
@@ -182,6 +189,12 @@
  ],
  "moved": [
   {
+   "part": "lesson",
+   "from": "assets/vo/fb0fff7c.m4a",
+   "to": "assets/VO/en/lesson/fb0fff7c.m4a",
+   "now": "assets/VO/en/lesson/1923fedc.m4a"
+  },
+  {
    "part": "game",
    "from": "assets/ui/apple-touch-icon.png",
    "to": "assets/images/game/apple-touch-icon.png",
@@ -220,7 +233,7 @@
   },
   {
    "path": "assets/VO/en/story/manifest.json",
-   "bytes": 2006
+   "bytes": 2009
   },
   {
    "path": "assets/VO/en/story/story01.m4a",
@@ -236,7 +249,7 @@
   },
   {
    "path": "assets/VO/en/story/story04.m4a",
-   "bytes": 43960
+   "bytes": 46715
   },
   {
    "path": "assets/VO/en/story/story05.m4a",
@@ -292,19 +305,19 @@
   },
   {
    "path": "docs/ASSET_OPTIMIZATION_REPORT.md",
-   "bytes": 5747
+   "bytes": 6329
   },
   {
    "path": "docs/INTEGRATION_REPORT.md",
-   "bytes": 16109
+   "bytes": 16500
   },
   {
    "path": "docs/PERFORMANCE_REPORT.md",
-   "bytes": 7320
+   "bytes": 7535
   },
   {
    "path": "docs/QA_REPORT.md",
-   "bytes": 16929
+   "bytes": 17014
   },
   {
    "path": "docs/README.md",
@@ -412,11 +425,11 @@
   },
   {
    "path": "js/story/film.js",
-   "bytes": 32940
+   "bytes": 33874
   },
   {
    "path": "js/story/main.js",
-   "bytes": 5640
+   "bytes": 5971
   },
   {
    "path": "js/story/script.js",
@@ -428,15 +441,15 @@
   },
   {
    "path": "locales/locales.js",
-   "bytes": 18660
+   "bytes": 18664
   },
   {
    "path": "locales/locales.json",
-   "bytes": 19185
+   "bytes": 19189
   },
   {
    "path": "locales/voice.js",
-   "bytes": 19520
+   "bytes": 19519
   },
   {
    "path": "parts/game.html",
@@ -500,7 +513,7 @@
   },
   {
    "path": "tools/qa/next_button.py",
-   "bytes": 2570
+   "bytes": 2916
   },
   {
    "path": "tools/qa/perf.py",

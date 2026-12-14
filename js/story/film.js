@@ -176,10 +176,11 @@ export async function createFilm(canvas) {
   // ---------------------------------------------------------------- the rocks (the game's own asteroids), and their breaking
   // some only drift in the living world's sky; the others lie on a drone's way, and it shoots them to pieces:
   // three bolts, the last one breaks it. When, where and how the pieces fly is fixed here, once.
-  const rockGltf = await rockModel;
+  // The film does not wait for the rocks' model: they are added the moment it is in (on a slow connection that
+  // is while the film already plays; they are first seen 14 s in), and their sounds with them (film.rocksIn)
   const sounds = [];
   let rocks = null;
-  if (rockGltf) {
+  const buildRocks = (rockGltf) => {
     const field = new AsteroidField(scene, rockGltf, {
       managed: true, capacity: ROCKS.field + ROCKS.targets * (1 + ROCKS.pieces), seed: 11,
       tints: [new THREE.Color(1.3, 1.22, 1.12), new THREE.Color(1.24, 1.2, 1.16), new THREE.Color(1.34, 1.15, 1.0)],
@@ -261,8 +262,8 @@ export async function createFilm(canvas) {
     burst.visible = false;
     scene.add(burst);
     rocks = { field, targets, drift, all, cores, sheaths, burst, burstPos, burstCol, burstGeo, burstMat, PER };
-  }
-  sounds.sort((a, b) => a.at - b.at);
+    sounds.sort((a, b) => a.at - b.at);
+  };
 
   // ---------------------------------------------------------------- the swarm seen from far: red sparks circling a world it takes
   const clouds = worlds.filter((w) => w.taken).map((w, n) => {
@@ -329,8 +330,10 @@ export async function createFilm(canvas) {
     return s;
   }
 
+  let lastT = 0;
   function seek(t, { flash = true } = {}) {
     t = Math.min(DURATION, Math.max(0, t));
+    lastT = t;
     const shot = place(t);
 
     // ---- the worlds, and what takes them
@@ -520,16 +523,30 @@ export async function createFilm(canvas) {
 
   // every shader is compiled before the first frame is asked for (no hitch when the drones or the Warden first show)
   const hidden = [signal, ...waves, ...flyers.map((d) => d.root), ...heroes.map((h) => h.root), ...clouds.map((c) => c.points), warden, pulse,
-    ...worlds.filter((w) => w.corruption).map((w) => w.corruption.object), ...(rocks ? [rocks.burst, ...rocks.targets.map((g) => g.flash)] : [])];
+    ...worlds.filter((w) => w.corruption).map((w) => w.corruption.object)];
   for (const o of hidden) o.visible = true;
   place(0);
   try { await renderer.compileAsync(scene, camera); } catch { /* optional */ }
   for (const o of hidden) o.visible = false;
   seek(0);
 
+  // the rocks, when their model is in: built, their shaders compiled while still out of sight, then they take part
+  let disposed = false;
+  // (their flashes and sparks are additive and dark until they are used, so showing them for the compile is not seen)
+  const rocksIn = rockModel.then(async (gltf) => {
+    if (!gltf || disposed) return false;
+    buildRocks(gltf);
+    seek(lastT);                                         // in their places at once (the bolts' instances start at the origin)
+    for (const o of [rocks.burst, ...rocks.targets.map((g) => g.flash)]) o.visible = true;
+    try { await renderer.compileAsync(scene, camera); } catch { /* optional */ }
+    if (!disposed) seek(lastT);
+    return !disposed;
+  });
+
   return {
-    duration: DURATION, seek, sounds, quality, renderer, scene, camera,
+    duration: DURATION, seek, sounds, rocksIn, quality, renderer, scene, camera,
     dispose() {
+      disposed = true;
       worlds.forEach((w) => w.corruption && w.corruption.dispose());
       glowTex.dispose(); ringTex.dispose(); fireTex.dispose();
       glowMats.forEach((m) => m.dispose());

@@ -1,6 +1,6 @@
 # Performance report — Drone Defense
 
-Every number here was measured on the final code on 14 December 2026 with `tools/qa/perf.py` (results in
+Every number here was measured on the final code on 14 December 2026 (re-run after the user's last changes) with `tools/qa/perf.py` (results in
 `docs/qa/perf.json`) unless another script is named. Nothing is an estimate. **All of it was measured on one fast
 laptop**; no phone, tablet or low-end computer was tested, so this report does not say the game meets any frame
 rate target on those.
@@ -10,7 +10,7 @@ rate target on those.
 | | |
 |---|---|
 | Machine | MacBook Air, Apple M5, 16 GB, macOS 26.7 |
-| Browser | Chromium 148 (Playwright, headless, GPU on, ANGLE Metal); WebKit 26.4 for one run |
+| Browser | Chromium 148 (Playwright, headless, GPU on, ANGLE Metal); WebKit 26.4 and Firefox 159 for one run each |
 | Window | 1366×768 at 1× unless stated |
 | Server | `tools/serve.py` on the same machine, no caching, no compression |
 
@@ -22,23 +22,25 @@ compresses code and text, so real transfers of code will be smaller. Pictures, m
 | Scene | Frame rate | Slowest frame | Render scale changes |
 |---|---|---|---|
 | Story film, played to the end | 60.1 fps | 35 ms | 0 |
-| Story film, second run (`smoke_flow.py`) | 60.1 fps | 74 ms | 0 |
+| Story film, second run (`smoke_flow.py`) | 60.5 fps | 36 ms | 0 |
 | Game, first flight | 60.0 fps | 55 ms | 0 |
 | Game, processor slowed 4× | 60.1 fps | 55 ms | 0 |
 | Game, processor slowed 6× | 55.7 fps | 199 ms | 0 |
-| Game, levels 1–4, meteor fields and the Warden (`game_tour.py`, two other test browsers running at the same time) | 48–60 fps | 158 ms | 0 |
-| Game in WebKit (`webkit_smoke.py`) | 54.1 fps | 57 ms | 0 |
-| Story film in WebKit, first 5.6 s | 60 fps | 18 ms | 0 |
+| Game, levels 1–4, meteor fields and the Warden (`game_tour.py`, another test browser running at the same time) | 51–60 fps | 151 ms | 0 |
+| Game in WebKit (`webkit_smoke.py`) | 54.7 fps | 86 ms | 0 |
+| Story film in WebKit, first 5.6 s | 59.9 fps | 19 ms | 0 |
+| Story film in Firefox, first 5.6 s (`webkit_smoke.py firefox`) | FFSTORY | 0 |
+| Game in Firefox | FFGAME | 0 |
 
 Game frame rate by window size (`responsive.py`):
 
 | Window | Render scale | Frame rate | Slowest frame |
 |---|---|---|---|
-| 1920×1080 | 1 | 60.0 fps | 34 ms |
-| 1366×768 | 1 | 60.0 fps | 33 ms |
-| 1280×720 at 150 % | 1.5 | 60.1 fps | 41 ms |
-| 1024×768 at 2× | 1.75 | 59.9 fps | 30 ms |
-| 844×390 at 2× | 1.75 | 59.9 fps | 33 ms |
+| 1920×1080 | 1 | 60.0 fps | 40 ms |
+| 1366×768 | 1 | 60.0 fps | 34 ms |
+| 1280×720 at 150 % | 1.5 | 60.0 fps | 32 ms |
+| 1024×768 at 2× | 1.75 | 60.0 fps | 26 ms |
+| 844×390 at 2× | 1.75 | 59.9 fps | 29 ms |
 
 The "processor slowed" rows slow the page's JavaScript only. They do not slow the graphics chip, which is what
 limits a 3D game on a phone, so they are **not** a stand-in for a phone.
@@ -86,7 +88,7 @@ So the logic works as written, but how the game looks and runs at a lowered scal
 
 The game's three.js is the copy the story already downloaded, so a browser that keeps files does not fetch it
 twice. (The test server forbids keeping files, so the tests fetch it again.) From lesson step 19 the shell
-downloads the game's code and models quietly, one file at a time, so that Launch Mission wakes 6.2 s after the
+downloads the game's code and models quietly, one file at a time, so that Launch Mission wakes 5.4 s after the
 clearance opens (`lesson_walk.py`) instead of loading everything at that moment.
 
 The three rows add up to 12.1 MB uncompressed (11.2 MB when three.js is kept), of which 6.0 MB is voice. A
@@ -141,9 +143,9 @@ include it.
 
 | Scene | Length |
 |---|---|
-| Story film | 35.5 s (24.6 s as stills with reduced motion) |
-| HQ alert | 18.5 s (18.0 s with reduced motion) |
-| Clearance opens → Launch Mission wakes | 6.2 s after a full lesson, 5.7 s on a developer jump |
+| Story film | 45.4 s (38.8 s as nine stills with reduced motion) |
+| HQ alert | 18.9 s (18.5 s with reduced motion) |
+| Clearance opens → Launch Mission wakes | 5.4 s after a full lesson |
 | Launch Mission tapped → the game's picture on screen | 0.9 s |
 | Launch Mission tapped → the player flies | 19.0 s |
 
@@ -153,4 +155,4 @@ include it.
 - Graphics memory.
 - The lesson's frame rate.
 - Transfer sizes with compression, and a second visit with files kept by the browser.
-- Firefox and Safari.
+- Safari itself (its engine, WebKit, was measured above), and Firefox beyond one run.

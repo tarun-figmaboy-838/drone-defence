@@ -68,6 +68,11 @@ if (!M.leaving) {
         tl.call(() => M.event?.('lineOff'), null, LINES_OFF);
         for (const m of MOODS) tl.call(() => audio.setMood(m.mood), null, m.at);
         for (const s of [...SOUNDS, ...film.sounds]) tl.call(() => sound(s.fx, s), null, s.at);
+        // the rocks' model came in after the film began (a slow connection): their sounds join from now on
+        if (!film.sounds.length) {
+          const mine = tl;
+          film.rocksIn.then(() => { if (tl === mine) for (const s of film.sounds) if (s.at > tl.time()) tl.call(() => sound(s.fx, s), null, s.at); });
+        }
       } else {
         // stills: each comes up from dark, is held for its line, and goes back to dark
         let at = 0;

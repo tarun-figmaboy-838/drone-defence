@@ -47,8 +47,8 @@
    "wordTimes": true
   },
   "story04": {
-   "text": "They blast the asteroids and turn the empty worlds red, one by one.",
-   "seconds": 4.95,
+   "text": "They blasted the asteroids and turned the empty worlds red, one by one.",
+   "seconds": 5.29,
    "played": true,
    "inScene": "story",
    "wordTimes": true
@@ -93,7 +93,7 @@
    "textWords": 2
   },
   "story04": {
-   "seconds": 4.95,
+   "seconds": 5.29,
    "words": 13,
    "textWords": 13
   },
@@ -112,6 +112,19 @@
    "words": 8,
    "textWords": 8
   }
+ },
+ "decodedSeconds": {
+  "story01": 4.61,
+  "story02": 3.07,
+  "story03": 2.05,
+  "story04": 5.29,
+  "story05": 5.03,
+  "hqObjective": 7.63,
+  "clrMessage": 3.92,
+  "gmDrone005SpikesPolishedLasersCharged": 2.98,
+  "gmPhage033IHopIZap": 2.73,
+  "gmSwarm039WeAreThreeYou": 2.26,
+  "gmWarden077WhoDaresFlyInto": 3.88
  },
  "audioAfterBriefing": "running",
  "voiceFiles": [
@@ -148,5 +161,5 @@
  "warnings": [],
  "failed": [],
  "external": [],
- "requests": 573
+ "requests": 584
 }

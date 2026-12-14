@@ -12,11 +12,11 @@
  ],
  "storyStats": {
   "ratio": 1,
-  "fps": 60.5,
-  "worstMs": 36,
+  "fps": 60.1,
+  "worstMs": 37,
   "changes": 0,
-  "frames": 2640,
-  "t": 44.013,
+  "frames": 2639,
+  "t": 43.997,
   "calls": 1,
   "triangles": 1
  }

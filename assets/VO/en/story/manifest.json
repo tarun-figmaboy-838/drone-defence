@@ -55,22 +55,22 @@
   },
   "story04": {
    "key": "story04",
-   "text": "They blast the asteroids and turn the empty worlds red, one by one.",
-   "seconds": 4.95,
+   "text": "They blasted the asteroids and turned the empty worlds red, one by one.",
+   "seconds": 5.29,
    "words": [
     0.35,
-    0.504,
-    0.861,
-    0.98,
-    1.659,
-    1.778,
-    2.028,
-    2.135,
-    2.445,
-    2.802,
-    3.504,
-    3.754,
-    3.957
+    0.492,
+    0.933,
+    1.076,
+    1.897,
+    2.04,
+    2.314,
+    2.433,
+    2.754,
+    3.135,
+    3.838,
+    4.088,
+    4.29
    ]
   },
   "story05": {

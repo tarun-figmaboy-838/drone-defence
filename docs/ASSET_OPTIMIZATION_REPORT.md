@@ -38,9 +38,10 @@ shared + story 150 KB, GSAP 72 KB, CSS 205 KB, locales 57 KB.
 | The HQ alert and the clearance are HTML/SVG/CSS | Apart from the six planet pictures above, they reuse what exists: the lesson's fonts and button, the game's drone portraits |
 | The shell's music is synthesised (as in both sources) | No new audio files |
 | The story film uses the game's own asteroid model and drone builders | The asteroids and the three drone kinds in the story add no model files; `asteroids.glb` is the game's |
+| The story film does not wait for that model (564 KB) before it is ready; the rocks join the moment it is in (they are first seen 14 s into the film) | On Slow 4G the film was ready 3.7 s sooner when measured on the film's own page (`PERFORMANCE_REPORT.md`, section 5). A browser that keeps files does not fetch it again for the game |
 | The HQ map's six planet pictures were rendered from the story film's own planets (`tools/story/make_world_icons.py`) | 4–6 KB each, 32 KB in all; the radar's drone portraits are the game's existing `face-*.webp` |
 | The story film's code loads only after the front page is up | The front page does not share the connection with about 1 MB of film code (three.js is 0.86 MB of it); times on slow connections are in `PERFORMANCE_REPORT.md`, section 5 |
-| The game's code, three models and voice manifest are warmed up from lesson step 19, one file at a time, at low priority | Launch Mission wakes 6.2 s after the clearance opens (measured after a full lesson) instead of loading everything then |
+| The game's code, three models and voice manifest are warmed up from lesson step 19, one file at a time, at low priority | Launch Mission wakes 5.4 s after the clearance opens (measured after a full lesson) instead of loading everything then |
 | The game's frame, renderer and loop do not exist until the recall is over | No game renderer during the 25 lesson steps (measured: only the lesson's frame exists) |
 | Removing a part's frame frees its renderer, textures and audio sources | Memory is flat over repeated missions (measured) |
 | Render scale follows the frame rate (story and game) | Fewer pixels on a device that cannot hold the frame rate |
@@ -59,7 +60,7 @@ shared + story 150 KB, GSAP 72 KB, CSS 205 KB, locales 57 KB.
 
 ## 5. Assets removed
 
-None. Three icons moved from `assets/images/game/` to `assets/images/app/` (they belong to the whole app now).
+None. Three icons moved from `assets/images/game/` to `assets/images/app/` (they belong to the whole app now). One lesson recording was renamed to the hash of its corrected text (`INTEGRATION_REPORT.md`, section 2).
 
 ## 6. Largest files a player downloads
 

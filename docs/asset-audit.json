@@ -1,7 +1,7 @@
 {
  "total": {
   "files": 292,
-  "bytes": 10495719
+  "bytes": 10498477
  },
  "byType": {
   ".glb": {
@@ -18,13 +18,13 @@
   },
   ".json": {
    "files": 3,
-   "bytes": 40412,
+   "bytes": 40415,
    "unusedFiles": 0,
    "unusedBytes": 0
   },
   ".m4a": {
    "files": 240,
-   "bytes": 6891815,
+   "bytes": 6894570,
    "unusedFiles": 0,
    "unusedBytes": 0
   },
