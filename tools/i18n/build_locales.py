@@ -11,6 +11,7 @@ locales/voice.js lists every recorded line by its text key: window.I18N_VOICE.en
 The lesson's and the game's recordings are named by a hash of the line's English text (their own voice
 tools, tools/lesson/vo and tools/game/vo, make them so); a line's key is found through its text.
 """
+import hashlib
 import json
 from pathlib import Path
 
@@ -51,7 +52,10 @@ def main():
                     missing.append((part, text))
                     continue
                 words = line.get('words') or []
-                clips[key] = [f'{part}/{h}.m4a', round(float(line.get('seconds') or line.get('dur') or 0), 3), words]
+                # ?v= is the recording's own fingerprint: a clip recorded again (the story's are named by key, so the
+                # name stays) gets a new address, and no browser plays an old copy it kept
+                v = hashlib.md5(f.read_bytes()).hexdigest()[:8]
+                clips[key] = [f'{part}/{h}.m4a?v={v}', round(float(line.get('seconds') or line.get('dur') or 0), 3), words]
         voice[lang_dir.name] = {'dir': f'assets/VO/{lang_dir.name}/', 'clips': clips}
     head = '// GENERATED from assets/VO/*/*/manifest.json by tools/i18n/build_locales.py - do not edit by hand\n'
     (ROOT / 'locales' / 'voice.js').write_text(

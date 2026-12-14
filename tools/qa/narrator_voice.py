@@ -76,7 +76,7 @@ with browser(engine) as b:
         elif h['scene'] != WHERE[key]: out['problems'].append(f"{key}: played in {h['scene']}, not in {WHERE[key]}")
         if not out['lines'][key]['wordTimes']: out['problems'].append(f'{key}: no word times for its words')
         print(f"{key:<12} {LINES[key]['seconds']:4.2f}s  played: {bool(h)}  scene: {h and h['scene']}  word times: {out['lines'][key]['wordTimes']}", flush=True)
-    out['voiceFiles'] = sorted({u.split('/')[-1]: s for u, s in log.requests if '/VO/en/story/' in u and u.endswith('.m4a')}.items())
+    out['voiceFiles'] = sorted({u.split('?')[0].split('/')[-1]: s for u, s in log.requests if '/VO/en/story/' in u and u.split('?')[0].endswith('.m4a')}.items())
     if any(s != 200 for _, s in out['voiceFiles']) or len(out['voiceFiles']) != len(LINES): out['problems'].append(f"voice files asked for: {out['voiceFiles']}")
     out.update(log.report())
     save(f'narrator-voice-{engine}.json', out)

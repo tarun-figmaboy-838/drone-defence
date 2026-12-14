@@ -18,30 +18,34 @@ const LINES = [['hq01', 0.5], ['hq02', 0.6], ['hq03', 1.0]];   // key, seconds h
 const LEAD = 0.6;                                              // seconds of the HQ before the first line
 
 export function createBriefing({ narrator, score }) {
-  let finish = null, over = true, t0 = 0, timer = 0;
+  let finish = null, over = true, t0 = 0, timer = 0, live = 0;   // live: which play is the current one
 
   async function play() {
+    const me = ++live;
     over = false;
     t0 = performance.now();
     score.setMood('emergency');
-    const done = new Promise((ok) => { finish = ok; });
+    let mine;
+    const done = new Promise((ok) => { mine = finish = ok; });
     timer = setTimeout(async () => {
       for (const [key, hold] of LINES) {
-        if (!finish) return;
+        if (me !== live) return;                          // skipped or taken away meanwhile
         if (!(await narrator.say(key, { hold }))) return;   // (not said: skipped or taken away)
       }
-      if (finish) finish(false);
+      if (me === live && finish) finish(false);
     }, LEAD * 1000);
     const skipped = await done;
-    clearTimeout(timer);
-    finish = null;
-    over = true;
-    narrator.hide();
-    score.setMood('off');
+    if (finish === mine) {                              // (not if a new play has begun meanwhile: it is its own)
+      clearTimeout(timer);
+      finish = null;
+      over = true;
+      narrator.hide();
+      score.setMood('off');
+    }
     return !skipped;
   }
-  function skip() { if (finish) { narrator.stop(); finish(true); } }
-  function kill() { clearTimeout(timer); if (finish) { narrator.stop(); finish(true); } }
+  function skip() { live++; clearTimeout(timer); if (finish) { narrator.stop(); finish(true); } }
+  function kill() { skip(); }
 
   return { play, skip, kill, get playing() { return !over; }, get time() { return over ? 0 : (performance.now() - t0) / 1000; } };
 }

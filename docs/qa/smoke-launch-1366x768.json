@@ -15,10 +15,10 @@
  ],
  "stats": {
   "ratio": 1,
-  "fps": 60,
-  "worstMs": 39,
+  "fps": 60.3,
+  "worstMs": 44,
   "changes": 0,
-  "frames": 1267,
+  "frames": 1259,
   "mode": "play",
   "level": 0,
   "calls": 1,
