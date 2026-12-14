@@ -172,7 +172,7 @@ recorded lines (the co-pilot's seven and the Warden's one) starts in its own sce
 plays to its end, and that the sound is still running afterwards. Pass in Chromium, WebKit and Firefox. The test
 listens to nothing by ear; it reads what the page plays. The co-pilot's seven lines show their words as they are
 said (word times from the recording), and so does the Warden's (recorded locally with Kokoro, with the game's own
-Warden voice recipe). The three drone kinds do not speak in the story: they arrive with their own movement and sounds.
+Warden voice recipe). The drones do not speak in the story: they fly through the asteroids and shoot them to pieces.
 Run again with `QA_SLOW=1.5` (Chromium: nothing kept in the browser's cache, and every request after Play takes
 1.5 s to answer), all eight are said. The same run on the code before the fix said one of eight. Its verdict is
 FAIL only for six lesson pictures and clips that the test itself cut off when it jumped past the lesson to the

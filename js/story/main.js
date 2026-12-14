@@ -35,8 +35,7 @@ if (!M.leaving) {
       if (!audio.ctx) return;
       audio.camPos.copy(film.camera.position);
       if (fx === 'flyby') audio.flyby(film.camera.position);
-      else if (fx === 'waveHorn' || fx === 'alienHi' || fx === 'hullHit' || fx === 'horizon' || fx === 'clunk' || fx === 'hiss') audio[fx]();
-      else if (fx === 'chatter') audio.chatter('enemy');
+      else if (fx === 'waveHorn' || fx === 'alienHi' || fx === 'hullHit' || fx === 'horizon' || fx === 'hiss') audio[fx]();
       // (a rock shot at, a rock breaking: heard from where it is)
       else if (fx === 'enemyShot') audio.enemyShot(at.fromArray(s.pos));
       else if (fx === 'explosion') audio.explosion(at.fromArray(s.pos), s.size);

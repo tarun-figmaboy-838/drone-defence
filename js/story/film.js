@@ -26,7 +26,7 @@ import { DRONE_KINDS } from '../game/enemies/droneKinds.js';
 import { makeWardenDrone } from '../game/enemies/wardenDrone.js';
 import { createQuality } from '../shared/performanceManager.js';
 import { createCorruption } from './corruption.js';
-import { DURATION, WORLDS, SIGNAL, SHOTS, SWARM, ROCKS, HEROES, WARDEN } from './script.js';
+import { DURATION, WORLDS, SIGNAL, SHOTS, SWARM, ROCKS, WARDEN } from './script.js';
 
 const SUN_DIR = new THREE.Vector3(-0.72, 0.4, -0.56).normalize();   // the game's sun
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -148,7 +148,7 @@ export async function createFilm(canvas) {
   const E = (k) => (k < 0.25 ? 0.25 * (1 - (1 - k / 0.25) ** 1.7) : k < 0.8 ? lerp(0.25, 0.75, (k - 0.25) / 0.55) : lerp(0.75, 1, ((k - 0.8) / 0.2) ** 1.5));
   const kOf = (e) => 0.25 + ((e - 0.25) / 0.5) * 0.55;   // (the other way round, for the slow stretch)
   // each flies a curve of its own: over the living world's horizon, through the rocks in its sky, past the
-  // camera (beside it, or over it: the middle of the picture is kept for the three who stop) and away
+  // camera (beside it, or over it, leaving the middle of the picture to the rocks they shoot) and away
   const flyers = [];
   for (let i = 0; i < SWARM.count; i++) {
     const d = makeDrone(i % DRONE_KINDS.length, i);
@@ -167,11 +167,6 @@ export async function createFilm(canvas) {
       scale: SWARM.scale * (0.9 + rnd(i + 11) * 0.25),
     });
   }
-  // one of each kind stops in front of the camera and has its say (script.js: HEROES)
-  const heroes = HEROES.cast.map((cast, n) => ({ ...makeDrone(DRONE_KINDS.findIndex((k) => k.key === cast.kind), 40 + n, 6), cast, n }));
-  // a soft light from beside the camera, on their faces (the sun is behind them)
-  const heroLight = new THREE.PointLight(0xfff0e2, 0, 240, 1.4);
-  scene.add(heroLight);
 
   // ---------------------------------------------------------------- the rocks (the game's own asteroids), and their breaking
   // some only drift in the living world's sky; the others lie on a drone's way, and it shoots them to pieces:
@@ -308,7 +303,7 @@ export async function createFilm(canvas) {
   scene.add(pulse);
 
   // ---------------------------------------------------------------- everything at time t
-  const pos = new THREE.Vector3(), look = new THREE.Vector3(), tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), local = new THREE.Vector3();
+  const pos = new THREE.Vector3(), look = new THREE.Vector3(), tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
   const m4 = new THREE.Matrix4(), NONE = new THREE.Matrix4().makeScale(0, 0, 0), FAR = new THREE.Vector3(0, 0, 1e9);
   function shotAt(t) {
     for (const s of SHOTS) if (t < s.to) return s;
@@ -370,28 +365,6 @@ export async function createFilm(canvas) {
       d.root.scale.setScalar(d.scale);
       d.pose(t);
     }
-    // ---- the three who stop: in from the horizon to a row in front of us; the one who speaks comes forward;
-    // then all three go past us and away. Placed in the camera's own space, so they are always in the picture
-    for (const h of heroes) {
-      const c = h.cast;
-      const kIn = EASE.out(span(t, c.in, c.in + 1.3)), kOut = span(t, HEROES.out + h.n * 0.07, HEROES.out + 0.55 + h.n * 0.07);
-      const say = smooth(span(t, c.say[0] - 0.4, c.say[0] + 0.15)) * (1 - smooth(span(t, c.say[1] - 0.1, c.say[1] + 0.45)));
-      h.root.visible = attack && t >= c.in && kOut < 1;
-      if (!h.root.visible) continue;
-      local.set(c.x * 6, c.y + 60, -1050).lerp(tmp.set(c.x, c.y, -HEROES.row), kIn)
-        .lerp(tmp.set(c.x * 0.38, c.y + 1.5, -HEROES.front), say).lerp(tmp.set(c.x ? c.x * 1.5 : 15, c.y + 12, 34), kOut * kOut);
-      local.x += Math.sin(t * 1.1 + h.n * 2.3) * 0.6; local.y += Math.sin(t * 1.7 + h.n * 2.1) * 0.9;   // (it hovers)
-      h.root.position.copy(local).applyMatrix4(camera.matrixWorld);
-      m4.lookAt(h.root.position, camera.position, UP);
-      h.root.quaternion.setFromRotationMatrix(m4);        // its face (-Z) to the camera
-      h.root.rotateY(Math.sin(t * 0.7 + h.n) * 0.12);
-      h.root.rotateZ(Math.sin(t * 1.3 + h.n * 2) * 0.07);
-      h.root.rotateX(say * 0.09 * Math.sin(t * 12));      // (it nods as it speaks)
-      h.root.scale.setScalar(HEROES.scale * (1 + 0.025 * say * Math.sin(t * 12 + 1)));
-      h.pose(t);
-    }
-    heroLight.intensity = attack ? 620 * smooth(span(t, HEROES.cast[0].in + 0.4, HEROES.cast[0].in + 1.4)) : 0;
-    heroLight.position.set(16, 12, -4).applyMatrix4(camera.matrixWorld);
 
     // ---- the rocks: the ones that drift, the ones that are shot (three bolts: two that light it, one that breaks it)
     if (rocks) {
@@ -522,7 +495,7 @@ export async function createFilm(canvas) {
   });
 
   // every shader is compiled before the first frame is asked for (no hitch when the drones or the Warden first show)
-  const hidden = [signal, ...waves, ...flyers.map((d) => d.root), ...heroes.map((h) => h.root), ...clouds.map((c) => c.points), warden, pulse,
+  const hidden = [signal, ...waves, ...flyers.map((d) => d.root), ...clouds.map((c) => c.points), warden, pulse,
     ...worlds.filter((w) => w.corruption).map((w) => w.corruption.object)];
   for (const o of hidden) o.visible = true;
   place(0);
