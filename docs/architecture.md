@@ -5,7 +5,7 @@ One page (`index.html`, the **shell**) plays the whole mission. The story film, 
 other; each talks to the shell through one small script, `js/bridge.js`.
 
 ```
-index.html  (shell: session, flow, one AudioContext, narration bar, HQ alert, clearance)
+index.html  (shell: session, flow, one AudioContext, narration bar, HQ briefing, clearance)
  ├─ parts/lesson.html   the lesson, unchanged in structure   (DOM + SVG, no WebGL)
  ├─ parts/story.html    the story film                       (Three.js, built from the game's own modules)
  └─ parts/game.html     the game                             (Three.js)
@@ -35,8 +35,8 @@ boot → front → story → briefing → lesson → clearance → launch → ga
 | Scene | What is on screen | Who plays it |
 |---|---|---|
 | front | The lesson's own banner (Satellite HQ, title, Play) | lesson part |
-| story | Scenes 1–2: peaceful galaxy, the signal, the drones shoot the asteroids (the three kinds speak), the lifeless worlds turn red, the Warden speaks, its pulse (45 s) | story part + shell narration |
-| briefing | Scene 3: HQ emergency — one status line, the radar dial, the planets' map dial, the objective line (≈ 19 s) | shell, over the banner |
+| story | Scenes 1–6: peaceful galaxy, the signal, the three drone kinds fly in one after another (no words: movement and sound), they shoot the asteroids and the lifeless worlds turn red, the Warden speaks, his transmission ends in static (45 s) | story part + shell narration |
+| briefing | Scenes 7–9: Satellite HQ — the station banner and three HQ lines in the narration bar (≈ 13 s) | shell, over the banner |
 | lesson | Scene 4: the lesson's own intro film, then its 25 steps | lesson part |
 | clearance | Collected concepts, HQ radar finds the ship at Haven-9, **Launch Mission** | shell, over the lesson's hall |
 | launch / game | Fly-in to Haven-9, release, black hole, 4 levels, the Warden, victory | game part |
@@ -45,7 +45,7 @@ Every step of the flow is an `async` chain that checks a run number (`alive(id)`
 a new mission takes over cleanly and nothing from the old chain fires late.
 
 **The game cannot start early.** In a normal session the game frame is only created after the lesson reports
-`lessonComplete`. `?dev=1` adds a small DEV bar (Front, Story, HQ alert, Lesson step, Clearance, Game) and
+`lessonComplete`. `?dev=1` adds a small DEV bar (Front, Story, Satellite HQ, Lesson step, Clearance, Game) and
 `?dev=1&start=<scene>&step=N` jumps at load.
 
 ## Files
@@ -86,7 +86,7 @@ the shell; the game still keeps its own best score as it did before).
 - Each part gets its own output gain on that context, so the shell can fade a part out and remove it.
 - A part receives a **view** of the context that records every source it starts; when the part is disposed all
   of them are stopped. A part cannot close the shared context.
-- `js/shared/score.js` is the shell's own synthesised music: `emergency` (HQ alert), `focus` (a very quiet bed
+- `js/shared/score.js` is the shell's own synthesised music: `emergency` (Satellite HQ), `focus` (a very quiet bed
   under the lesson), `launch` (clearance). Its oscillators only run while a mood is on.
 - The story film uses the game's own audio engine for its music moods (calm → cruise → battle → boss) and effects,
   so the story already sounds like the game.
@@ -113,7 +113,7 @@ after 6 s at full rate.
 
 All motion written for the integration uses GSAP (local copy) and animates only `transform` and `opacity`.
 Each scene is one timeline that can be killed (`kill()`), skipped (`skip()`) and that has a reduced-motion form:
-the story becomes nine stills (one to a line), the HQ alert and the clearance appear without movement. The lesson and the game
+the story becomes nine stills (one to a line), the HQ lines are said over the still banner and the clearance appears without movement. The lesson and the game
 keep their own animation code as imported.
 
 ## Text

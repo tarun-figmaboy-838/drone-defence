@@ -25,8 +25,9 @@ const T = window.T, I18n = window.I18n;
 // how long a shown word takes to say, when there is no recording to keep time with
 const pace = (w) => 0.2 + Math.min(0.3, w.length * 0.034) + (/[.!?]$/.test(w) ? 0.42 : /[,;:]$/.test(w) ? 0.2 : 0);
 
-// the enemy's speakers: the game's portrait of each (assets/images/game) and the key of its name
-const FOES = { drone: ['face-drone', 'nameDrone'], phage: ['face-phage', 'namePhage'], swarm: ['face-swarm', 'nameSwarm'], warden: ['face-warden-drone', 'wardenName'] };
+// the enemy's speakers: the game's portrait of each (assets/images/game) and the key of its name (in the story
+// only the Warden speaks)
+const FOES = { warden: ['face-warden-drone', 'wardenName'] };
 
 export function createNarrator({ root, bar, text, audio, reduced = () => false }) {
   let tl = null, src = null, end = null, shown = false, warm = false;

@@ -10,17 +10,6 @@ const CORE_R = 4.4;
 const SHIELD_R = 6.0;
 const BOLT_SPEED = 130;
 const BARRAGE_SPEED = 62;
-// armoured hull as spheres in the boss's local space (Three.js axes: nose is -Z)
-const HULL = [[0, 0, 12, 9.5], [0, 0, 0, 11], [0, 0, -12, 8], [12.5, 0, -2, 4], [-12.5, 0, -2, 4], [12.5, 0, 9, 4], [-12.5, 0, 9, 4]];
-// the Warden carrier's materials and where it bursts when it dies (../assets/models/boss.glb, the saved
-// draft). Models built in code bring their own (wardenDrone.js).
-const CARRIER_LOOK = {
-  hull: ['BossHull', 'BossPlate', 'BossMark'],
-  core: 'BossCore',
-  glow: 'BossGlow',
-  panel: { scale: 0.6, seam: 0.45, grime: 0.3, chips: 0.25, soot: [16, 22, 0.8] },
-  pops: HULL,
-};
 const UP = new THREE.Vector3(0, 1, 0);
 const _a = new THREE.Vector3();
 const _b = new THREE.Vector3();
@@ -67,7 +56,7 @@ export class Boss {
   constructor(scene, model) {
     this.root = new THREE.Group();
     this.model = model;
-    const look = model.userData.look || CARRIER_LOOK;
+    const look = model.userData.look;   // the Warden drone brings its own materials (wardenDrone.js)
     this.pops = look.pops;
     this.root.add(this.model);
     const n = (name) => this.model.getObjectByName(name);

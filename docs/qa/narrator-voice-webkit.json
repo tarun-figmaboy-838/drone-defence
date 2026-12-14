@@ -1,68 +1,51 @@
 {
  "browser": "webkit",
  "lines": {
-  "gmDrone005SpikesPolishedLasersCharged": {
-   "text": "Spikes polished. Lasers charged!",
-   "seconds": 2.95,
-   "played": true,
-   "inScene": "story"
-  },
-  "gmPhage033IHopIZap": {
-   "text": "I hop! I zap! I win!",
-   "seconds": 2.69,
-   "played": true,
-   "inScene": "story"
-  },
-  "gmSwarm039WeAreThreeYou": {
-   "text": "We are three! You are one!",
-   "seconds": 2.22,
-   "played": true,
-   "inScene": "story"
-  },
-  "gmWarden077WhoDaresFlyInto": {
-   "text": "Who dares fly into MY sector?!",
-   "seconds": 3.87,
-   "played": true,
-   "inScene": "story"
-  },
   "story01": {
-   "text": "Far out in space, the worlds of our galaxy lived in peace.",
-   "seconds": 4.57,
+   "text": "All was peaceful across the galaxy.",
+   "seconds": 2.86,
    "played": true,
    "inScene": "story",
    "wordTimes": true
   },
   "story02": {
-   "text": "Then a strange signal came out of the dark.",
-   "seconds": 3.05,
+   "text": "Until one day, a mysterious signal was detected.",
+   "seconds": 3.98,
    "played": true,
    "inScene": "story",
    "wordTimes": true
   },
   "story03": {
-   "text": "Virus drones!",
-   "seconds": 2.02,
+   "text": "A fleet of enemy drones was taking over the galaxy.",
+   "seconds": 4.07,
    "played": true,
    "inScene": "story",
    "wordTimes": true
   },
-  "story04": {
-   "text": "They blast the asteroids and turn the empty worlds red, one by one.",
-   "seconds": 4.95,
+  "storyWarden": {
+   "text": "This galaxy is mine now. No one can stop me!",
+   "seconds": 4.71,
    "played": true,
    "inScene": "story",
    "wordTimes": true
   },
-  "story05": {
-   "text": "Their leader, the Warden, has sent its signal to our Satellite HQ.",
-   "seconds": 5.0,
+  "hq01": {
+   "text": "We need your help to stop the Warden and his drones.",
+   "seconds": 3.48,
    "played": true,
-   "inScene": "story",
+   "inScene": "briefing",
    "wordTimes": true
   },
-  "hqObjective": {
-   "text": "To defeat these drones, we need accurate targeting. Understanding angles will help us aim our shots correctly.",
-   "seconds": 7.62,
+  "hq02": {
+   "text": "To hit these drones, you\u2019ll need to aim our cannon at the right angle.",
+   "seconds": 4.48,
+   "played": true,
+   "inScene": "briefing",
+   "wordTimes": true
+  },
+  "hq03": {
+   "text": "Let\u2019s get you ready for the mission!",
+   "seconds": 2.48,
    "played": true,
    "inScene": "briefing",
    "wordTimes": true
@@ -78,40 +61,55 @@
  "problems": [],
  "clipsListed": {
   "story01": {
-   "seconds": 4.57,
-   "words": 12,
-   "textWords": 12
+   "seconds": 2.86,
+   "words": 6,
+   "textWords": 6
   },
   "story02": {
-   "seconds": 3.05,
-   "words": 9,
-   "textWords": 9
+   "seconds": 3.98,
+   "words": 8,
+   "textWords": 8
   },
   "story03": {
-   "seconds": 2.02,
-   "words": 2,
-   "textWords": 2
+   "seconds": 4.07,
+   "words": 10,
+   "textWords": 10
   },
-  "story04": {
-   "seconds": 4.95,
-   "words": 13,
-   "textWords": 13
+  "storyWarden": {
+   "seconds": 4.71,
+   "words": 10,
+   "textWords": 10
   },
-  "story05": {
-   "seconds": 5,
-   "words": 12,
-   "textWords": 12
+  "hq01": {
+   "seconds": 3.48,
+   "words": 11,
+   "textWords": 11
   },
-  "hqObjective": {
-   "seconds": 7.62,
-   "words": 17,
-   "textWords": 17
+  "hq02": {
+   "seconds": 4.48,
+   "words": 14,
+   "textWords": 14
+  },
+  "hq03": {
+   "seconds": 2.48,
+   "words": 7,
+   "textWords": 7
   },
   "clrMessage": {
    "seconds": 3.91,
    "words": 8,
    "textWords": 8
   }
+ },
+ "decodedSeconds": {
+  "story01": 2.86,
+  "story02": 3.98,
+  "story03": 4.07,
+  "storyWarden": 4.71,
+  "hq01": 3.48,
+  "hq02": 4.48,
+  "hq03": 2.48,
+  "clrMessage": 3.91
  },
  "audioAfterBriefing": "running",
  "voiceFiles": [
@@ -120,7 +118,15 @@
    200
   ],
   [
-   "hqObjective.m4a",
+   "hq01.m4a",
+   200
+  ],
+  [
+   "hq02.m4a",
+   200
+  ],
+  [
+   "hq03.m4a",
    200
   ],
   [
@@ -136,11 +142,7 @@
    200
   ],
   [
-   "story04.m4a",
-   200
-  ],
-  [
-   "story05.m4a",
+   "storyWarden.m4a",
    200
   ]
  ],
@@ -152,5 +154,5 @@
  ],
  "failed": [],
  "external": [],
- "requests": 575
+ "requests": 565
 }

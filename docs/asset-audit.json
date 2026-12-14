@@ -1,12 +1,12 @@
 {
  "total": {
-  "files": 292,
-  "bytes": 10498477
+  "files": 254,
+  "bytes": 9565160
  },
  "byType": {
   ".glb": {
-   "files": 5,
-   "bytes": 1752300,
+   "files": 3,
+   "bytes": 1551160,
    "unusedFiles": 0,
    "unusedBytes": 0
   },
@@ -18,13 +18,13 @@
   },
   ".json": {
    "files": 3,
-   "bytes": 40415,
+   "bytes": 37178,
    "unusedFiles": 0,
    "unusedBytes": 0
   },
   ".m4a": {
-   "files": 240,
-   "bytes": 6894570,
+   "files": 212,
+   "bytes": 6222932,
    "unusedFiles": 0,
    "unusedBytes": 0
   },
@@ -35,8 +35,8 @@
    "unusedBytes": 0
   },
   ".webp": {
-   "files": 36,
-   "bytes": 1600388,
+   "files": 28,
+   "bytes": 1543086,
    "unusedFiles": 0,
    "unusedBytes": 0
   },
@@ -86,11 +86,6 @@
    "used": true
   },
   {
-   "path": "assets/models/boss.glb",
-   "bytes": 112180,
-   "used": true
-  },
-  {
    "path": "assets/images/lesson/start/title.webp",
    "bytes": 90714,
    "used": true
@@ -98,11 +93,6 @@
   {
    "path": "assets/images/lesson/hall/projector.webp",
    "bytes": 89288,
-   "used": true
-  },
-  {
-   "path": "assets/models/raider.glb",
-   "bytes": 88960,
    "used": true
   },
   {
@@ -121,8 +111,18 @@
    "used": true
   },
   {
-   "path": "assets/VO/en/story/hqObjective.m4a",
-   "bytes": 63324,
+   "path": "assets/VO/en/lesson/1a901644.m4a",
+   "bytes": 62038,
+   "used": true
+  },
+  {
+   "path": "assets/images/app/icon-192.png",
+   "bytes": 60426,
+   "used": true
+  },
+  {
+   "path": "assets/VO/en/lesson/0e8db722.m4a",
+   "bytes": 55241,
    "used": true
   }
  ],

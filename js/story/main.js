@@ -15,7 +15,7 @@
 // =====================================================================
 import { createFilm } from './film.js';
 import { AudioEngine } from '../game/audio/audio.js';
-import { DURATION, LINES, LINES_OFF, MOODS, SOUNDS, STILLS } from './script.js';
+import { DURATION, LINES, LINES_OFF, MOODS, SOUNDS, STATIC, STILLS } from './script.js';
 
 const gsap = window.gsap;
 const M = window.Mission || { embedded: false };
@@ -35,12 +35,23 @@ if (!M.leaving) {
       if (!audio.ctx) return;
       audio.camPos.copy(film.camera.position);
       if (fx === 'flyby') audio.flyby(film.camera.position);
-      else if (fx === 'waveHorn' || fx === 'alienHi' || fx === 'hullHit' || fx === 'horizon') audio[fx]();
+      else if (fx === 'waveHorn' || fx === 'alienHi' || fx === 'hullHit' || fx === 'horizon' || fx === 'clunk' || fx === 'hiss') audio[fx]();
+      else if (fx === 'chatter') audio.chatter('enemy');
       // (a rock shot at, a rock breaking: heard from where it is)
       else if (fx === 'enemyShot') audio.enemyShot(at.fromArray(s.pos));
       else if (fx === 'explosion') audio.explosion(at.fromArray(s.pos), s.size);
     };
     const line = (l) => M.event?.('line', { key: l.key, who: l.who });
+    // the static: grey noise with scan lines, painted once into a small canvas; it flickers by moving about
+    const noise = document.getElementById('static');
+    if (noise) {
+      const g = noise.getContext('2d'), img = g.createImageData(noise.width, noise.height);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const row = Math.floor(i / 4 / noise.width), v = Math.random() * 255 * (row % 3 === 0 ? 0.55 : 1);
+        img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255;
+      }
+      g.putImageData(img, 0, 0);
+    }
     function end() {
       if (over) return;
       over = true;
@@ -62,8 +73,16 @@ if (!M.leaving) {
       };
       gsap.ticker.add(tick);
       tl = gsap.timeline({ onComplete: end });
+      if (noise) gsap.set(noise, { autoAlpha: 0, xPercent: 0, yPercent: 0 });   // hidden (no layer to draw) until its turn
       if (!reduced) {
         tl.to(clock, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => film.seek(clock.t) }, 0);
+        // the Warden's signal ends in static, and the HQ follows (the shell's veil covers it): it jumps about and
+        // flickers, step by step (transform and opacity only)
+        if (noise) {
+          for (let k = 0, n = Math.round(STATIC.length / 0.05); k < n; k++) {
+            tl.set(noise, { xPercent: -6 + Math.random() * 12, yPercent: -6 + Math.random() * 12, autoAlpha: Math.min(1, 0.35 + k / n + Math.random() * 0.25) }, STATIC.at + k * 0.05);
+          }
+        }
         for (const l of LINES) tl.call(() => line(l), null, l.at);
         tl.call(() => M.event?.('lineOff'), null, LINES_OFF);
         for (const m of MOODS) tl.call(() => audio.setMood(m.mood), null, m.at);

@@ -4,7 +4,7 @@ The angles lesson (`Driftbound-Lesson`, commit `b065a84`) and the Three.js game 
 joined into one continuous mission in this new repository. Neither source repository was changed or pushed to.
 
 ```
-Story intro → Virus invasion → Satellite HQ alert → Lesson film → 25 lesson steps → Mission clearance
+Story intro → Virus invasion → Satellite HQ → Lesson film → 25 lesson steps → Mission clearance
 → Spaceship release → 4 levels → The Warden → Victory → (New mission)
 ```
 
@@ -137,6 +137,8 @@ and portraits. The HQ scenes use the lesson's own banner, fonts, narration bar a
 | "Fix the clearance too" | One row (the radar dial, two ticks), the message set as a headline and a line, the Launch Mission button. The radar's box, its caption and the third tick (it repeated the message) are gone. The message's words are unchanged |
 | "Remove the Next button where it is not needed", then "Next before and after each question, not active until all is done" | Next comes before and after each question (every explaining step leads into one) and only once the step is over: its narration and animation, and on a question the answer and its feedback. Until then it is out of sight and does nothing; → and Enter wait too |
 | "Make sure the grammar is correct" | Every line on screen was read. Two fixes: the story's fourth line is now in the past tense like the lines before it ("They blasted the asteroids and turned the empty worlds red, one by one.", recorded again with Kokoro), and the lesson caption above. The game's lines keep their British spellings (maths, favourite, mum), as in the source |
+| "Replace the dialogues with these; the visuals are fine; remove the HQ alert visual with the two radars" (a table of nine scenes) | The story now says: "All was peaceful across the galaxy." · "Until one day, a mysterious signal was detected." · "A fleet of enemy drones was taking over the galaxy." and the Warden: "This galaxy is mine now. No one can stop me!" (after a short pause). The three drone kinds no longer speak: each arrives one after another with its own movement and sounds (fly-by, chatter, clunks). The Warden's transmission ends in a 0.8 s burst of static (with a hiss), then Satellite HQ. The HQ says three lines: "We need your help to stop the Warden and his drones." · "To hit these drones, you’ll need to aim our cannon at the right angle." · "Let’s get you ready for the mission!" The radar and map dials, the status line and the six planet pictures are gone; the station banner stays. All new lines were recorded locally with Kokoro (the narrator with the co-pilot's voice, the Warden with the game's own Warden recipe); ElevenLabs was not used. Not built: a rotating cannon for scene 8 (the table asked for it; the user said the visuals were fine) |
+| "Optimize, delete dead code and useless files, make it ready to launch" | Deleted: the game's unused "ship" look (two models, two portraits, 29 voice clips, its code and build tools), the HQ alert's code, styles, sounds and pictures, and stale test screenshots. `assets/` is 254 files, 9.57 MB (was 292, 10.50 MB). Details: `ASSET_OPTIMIZATION_REPORT.md`, section 5 |
 | "Remove the Back button too" | The lesson has no Back button on any step; it goes forward only. The button keeps its place in the bar, out of sight, so the answers stay centred. The ← key still steps back |
 
 ## 5. Where this differs from the brief or the project rules

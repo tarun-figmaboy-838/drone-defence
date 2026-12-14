@@ -3,7 +3,7 @@
 //
 //   front      the lesson's banner is the front page (the satellite above its planet): Play
 //   story      Scenes 01 and 02, the film (parts/story.html): the peaceful galaxy, the virus drones' invasion
-//   briefing   Scene 03, the Satellite HQ's emergency, over the banner (js/shell/briefing.js)
+//   briefing   Scene 03, the Satellite HQ speaks, over the banner (js/shell/briefing.js)
 //   lesson     Scene 04, the lesson's own film (into the satellite, the hall, the projector), then its 25 steps
 //   clearance  the recall is done: the mission's clearance (js/shell/clearance.js); the game loads behind it
 //   launch     Launch Mission: the lesson's frame goes, the game's comes
@@ -89,7 +89,6 @@ export function createFlow({ session, frames, audio, score, veil, narrator, brie
 
   // ---------------------------------------------------------------- Scenes 01 and 02: the film
   async function playStory() {
-    briefing.warm();                                    // (the HQ map's pictures: asked for now, shown after the film)
     const id = ++run;
     session.set({ scene: 'story', started: true });
     window.focus();                                   // (Escape skips: the keyboard is the shell's for now)
@@ -126,7 +125,7 @@ export function createFlow({ session, frames, audio, score, veil, narrator, brie
     playBriefing(id);
   }
 
-  // ---------------------------------------------------------------- Scene 03: the HQ's emergency
+  // ---------------------------------------------------------------- Scene 03: the Satellite HQ
   async function playBriefing(id) {
     session.set({ scene: 'briefing' });
     frames.under('lesson', true);

@@ -35,7 +35,7 @@ with browser(ENGINE) as b:
         time.sleep(6.0)
         out['storyStats'] = pg.evaluate("window.DroneDefense.frames.command('story', 'stats')")
         shot(pg, f'{ENGINE}-01-story', quality=70)
-    ok = ok and step('Skip -> HQ alert', lambda: (tap(pg, '#skip'), wait_for(pg, f"{SCENE} === 'briefing'", timeout=30)))
+    ok = ok and step('Skip -> HQ', lambda: (tap(pg, '#skip'), wait_for(pg, f"{SCENE} === 'briefing'", timeout=30)))
     if ok: time.sleep(5.0); shot(pg, f'{ENGINE}-02-briefing', quality=70)
     ok = ok and step('Skip -> lesson', lambda: (tap(pg, '#skip'), wait_for(pg, f"{SCENE} === 'lesson'", timeout=30)))
     def first_step():

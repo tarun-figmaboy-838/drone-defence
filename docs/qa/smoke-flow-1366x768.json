@@ -3,7 +3,7 @@
  "warnings": [],
  "failed": [],
  "external": [],
- "requests": 279,
+ "requests": 261,
  "scene": "lesson",
  "audio": "running",
  "caption": "When two rays start from the same point, an angle is formed.",
@@ -12,11 +12,11 @@
  ],
  "storyStats": {
   "ratio": 1,
-  "fps": 60.1,
-  "worstMs": 37,
+  "fps": 59.5,
+  "worstMs": 41,
   "changes": 0,
-  "frames": 2639,
-  "t": 43.997,
+  "frames": 2737,
+  "t": 45,
   "calls": 1,
   "triangles": 1
  }

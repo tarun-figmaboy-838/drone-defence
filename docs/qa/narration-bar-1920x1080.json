@@ -3,127 +3,66 @@
  "warnings": [],
  "failed": [],
  "external": [],
- "requests": 170,
+ "requests": 158,
  "size": "1920x1080",
  "sentences": [
   {
-   "text": "To defeat these drones, we need accurate targeting.",
+   "text": "We need your help to stop the Warden and his drones.",
    "lines": 1,
    "offCentre": 0,
    "fit": "",
-   "right": 1036
+   "right": 1016
   },
   {
-   "text": "Understanding angles will help us aim our shots correctly.",
+   "text": "To hit these drones, you\u2019ll need to aim our cannon at the right angle.",
    "lines": 1,
    "offCentre": 0,
    "fit": "",
-   "right": 970
+   "right": 842
   },
   {
-   "text": "Far out in space, the worlds of our galaxy lived in peace.",
+   "text": "Let\u2019s get you ready for the mission!",
    "lines": 1,
    "offCentre": 0,
    "fit": "",
-   "right": 990
+   "right": 1249
   },
   {
-   "text": "Then a strange signal came out of the dark.",
+   "text": "All was peaceful across the galaxy.",
    "lines": 1,
    "offCentre": 0,
    "fit": "",
-   "right": 1143
+   "right": 1246
   },
   {
-   "text": "Virus drones!",
+   "text": "Until one day, a mysterious signal was detected.",
    "lines": 1,
    "offCentre": 0,
    "fit": "",
-   "right": 1515
+   "right": 1089
   },
   {
-   "text": "They blast the asteroids and turn the empty worlds red, one by one.",
+   "text": "A fleet of enemy drones was taking over the galaxy.",
    "lines": 1,
    "offCentre": 0,
    "fit": "",
-   "right": 847
+   "right": 1041
   },
   {
-   "text": "Their leader, the Warden, has sent its signal to our Satellite HQ.",
-   "lines": 1,
-   "offCentre": 0,
-   "fit": "",
-   "right": 896
-  },
-  {
-   "text": "Spikes polished.",
+   "text": "This galaxy is mine now.",
    "lines": 1,
    "offCentre": 6,
    "fit": "",
-   "right": 1485,
-   "foe": "drone",
+   "right": 1386,
+   "foe": "warden",
    "nameClear": 9.4
   },
   {
-   "text": "Lasers charged!",
+   "text": "No one can stop me!",
    "lines": 1,
    "offCentre": 6,
    "fit": "",
-   "right": 1484,
-   "foe": "drone",
-   "nameClear": 20.7
-  },
-  {
-   "text": "I hop!",
-   "lines": 1,
-   "offCentre": 6,
-   "fit": "",
-   "right": 1613,
-   "foe": "phage",
-   "nameClear": 9.4
-  },
-  {
-   "text": "I zap!",
-   "lines": 1,
-   "offCentre": 6,
-   "fit": "",
-   "right": 1613,
-   "foe": "phage",
-   "nameClear": 9.4
-  },
-  {
-   "text": "I win!",
-   "lines": 1,
-   "offCentre": 6,
-   "fit": "",
-   "right": 1616,
-   "foe": "phage",
-   "nameClear": 19.2
-  },
-  {
-   "text": "We are three!",
-   "lines": 1,
-   "offCentre": 6,
-   "fit": "",
-   "right": 1513,
-   "foe": "swarm",
-   "nameClear": 9.4
-  },
-  {
-   "text": "You are one!",
-   "lines": 1,
-   "offCentre": 6,
-   "fit": "",
-   "right": 1527,
-   "foe": "swarm",
-   "nameClear": 9.4
-  },
-  {
-   "text": "Who dares fly into MY sector?!",
-   "lines": 1,
-   "offCentre": 6,
-   "fit": "",
-   "right": 1302,
+   "right": 1430,
    "foe": "warden",
    "nameClear": 9.4
   }

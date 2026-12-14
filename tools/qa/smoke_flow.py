@@ -23,7 +23,7 @@ with browser() as b:
     tap(pg, '#play', frame=lesson)
     wait_for(pg, f"{scene} === 'story'", timeout=10)
     t1 = time.time()
-    for at, name in [(4.5, '02-story-galaxy'), (13.4, '03-story-signal'), (18.4, '04-story-drones'), (28.8, '05-story-taken'), (38.6, '06-story-leader'), (42.9, '07-story-pulse')]:
+    for at, name in [(4.5, '02-story-galaxy'), (13.4, '03-story-signal'), (18.4, '04-story-drones'), (28.8, '05-story-taken'), (39.2, '06-story-warden'), (44.5, '07-story-static')]:
         while time.time() - t1 < at + 1.4: time.sleep(0.05)
         shot(pg, f'flow-{tag}-{name}')
     stats = pg.evaluate("window.DroneDefense.frames.command('story', 'stats')")
@@ -31,7 +31,7 @@ with browser() as b:
     wait_for(pg, f"{scene} === 'briefing'", timeout=40)
     t2 = time.time()
     print('story took', round(t2 - t1, 2), 's; frames on stage:', pg.evaluate("window.DroneDefense.frames.names"))
-    for at, name in [(3.2, '08-hq-radar'), (6.4, '09-hq-map'), (8.2, '10-hq-verdict'), (12.5, '11-hq-objective')]:
+    for at, name in [(2.6, '08-hq-help'), (6.8, '09-hq-cannon'), (11.5, '10-hq-ready')]:
         while time.time() - t2 < at: time.sleep(0.05)
         shot(pg, f'flow-{tag}-{name}')
     wait_for(pg, f"{scene} === 'lesson'", timeout=40)

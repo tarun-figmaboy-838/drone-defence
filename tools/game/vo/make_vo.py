@@ -37,12 +37,11 @@ def key(text):
 
 # ------------------------------------------------------------------ the lines
 def banter_lines():
-    """every line in the banter pools, with its speaker: the virus drones' lines, the saved raider
-    ship draft's lines (both kept voiced, so src/enemies/look.js can switch), the Warden and crew"""
+    """every line in the banter pools, with its speaker: the virus drones' lines, the Warden and crew"""
     src = (ROOT / 'js' / 'game' / 'game' / 'banter.js').read_text()
     out = []
     blocks = (('const DRONE_LINES = {', 'drone'), ('const PHAGE_LINES = {', 'phage'), ('const SWARM_LINES = {', 'swarm'),
-              ('const SHIP_LINES = {', 'raider'), ('const POOLS = {', 'raider'))
+              ('const POOLS = {', 'drone'))
     for block, enemy in blocks:
         pools = src[src.index(block):src.index('};', src.index(block))]
         for m in re.finditer(r'(\w+):\s*\[(.*?)\]', pools, re.S):
@@ -56,10 +55,6 @@ def banter_lines():
 # comic delivery, per kind of line: pace and pitch on top of the character's own (paced for grade 7
 # listeners: nothing rushed)
 STYLE = {
-    'raiderArrive': (1.0, 1.0),     # cocky
-    'raiderMock': (0.92, 1.0),      # smug, taking its time
-    'raiderHit': (1.08, 1.06),      # panic: quicker and squeaky (still easy to follow)
-    'raiderWin': (0.9, 1.0), 'raiderWinTime': (0.9, 1.0),
     'wardenArrive': (0.95, 1.0), 'wardenMock': (0.97, 1.0), 'wardenWin': (0.95, 1.0), 'wardenWinTime': (0.97, 1.0),
     'wardenTurret': (1.02, 1.06),   # pompous, but whiny when it gets hurt
     'wardenCore': (1.04, 1.08), 'wardenDown': (0.92, 1.1),
@@ -115,7 +110,6 @@ def spoken(text):
 # ------------------------------------------------------------------ the characters
 # voice, pitch (x), pace (x), and the character sound
 CHARACTERS = {
-    'raider': {'lang': 'a', 'voice': 'am_puck', 'pitch': 1.14, 'pace': 0.86, 'ring': (0, 0), 'band': (220, 6000), 'drive': 1.6},
     # a cheeky little robot: pitched up, with a buzzy ring and a touch of metal
     'drone': {'lang': 'a', 'voice': 'am_puck', 'pitch': 1.2, 'pace': 0.88, 'ring': (170, 0.3), 'band': (260, 6500), 'drive': 1.7, 'metal': 0.18},
     # the phage: a clicky, metallic little walker

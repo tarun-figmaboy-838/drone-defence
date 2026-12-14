@@ -38,7 +38,7 @@ import { Projectiles } from './combat/projectiles.js';
 import { Effects, SHIP_CORE } from './combat/fx.js';
 import { Trails } from './combat/trails.js';
 import { Raiders } from './enemies/raiders.js';
-import { ENEMY_LOOK, ENEMY_KINDS, WARDEN_ART, kindFor } from './enemies/look.js';
+import { ENEMY_KINDS, WARDEN_ART, kindFor } from './enemies/look.js';
 import { DRONE_KINDS } from './enemies/droneKinds.js';
 import { makeWardenDrone } from './enemies/wardenDrone.js';
 import { Boss, TURRET_HP, CORE_HP } from './enemies/boss.js';
@@ -141,13 +141,11 @@ const SUN_OCCLUDERS = [...planets, blackhole];
 const _dustVel = new THREE.Vector3();
 scene.add(stars.object, dust.object, blackhole.object, ...planets.map((p) => p.object));
 
-let shipGltf, rockGltf, raiderGltf, stationGltf, bossGltf;
+let shipGltf, rockGltf, stationGltf;
 try {
   const loader = new GLTFLoader();
-  // the raider ship and carrier models are only needed for the saved ship draft (src/enemies/look.js)
-  [shipGltf, rockGltf, stationGltf, raiderGltf, bossGltf] = await Promise.all(
-    ['ship', 'asteroids', 'station', ...(ENEMY_LOOK === 'ship' ? ['raider', 'boss'] : [])]
-      .map((n) => loader.loadAsync(`../assets/models/${n}.glb`)),
+  [shipGltf, rockGltf, stationGltf] = await Promise.all(
+    ['ship', 'asteroids', 'station'].map((n) => loader.loadAsync(`../assets/models/${n}.glb`)),
   );
 } catch (err) {
   $('load-msg').textContent = T('errModels', { reason: err.message });
@@ -229,11 +227,9 @@ const scenery = new AsteroidField(scene, rockGltf, {
 });
 scenery.material.envMapIntensity = 0.8;
 const trails = new Trails(scene);
-// the enemies: three kinds of virus drone and the Warden drone (built in code), or the saved ship draft
-const raiders = new Raiders(scene, raiderGltf
-  ? [{ key: 'raider', model: raiderGltf.scene, trail: [1.15, 0.38, 0.16], count: 10 }]
-  : DRONE_KINDS.map((k) => ({ ...k, model: k.make() })), trails);
-const boss = new Boss(scene, bossGltf ? bossGltf.scene : makeWardenDrone());
+// the enemies: three kinds of virus drone and the Warden drone (all built in code)
+const raiders = new Raiders(scene, DRONE_KINDS.map((k) => ({ ...k, model: k.make() })), trails);
+const boss = new Boss(scene, makeWardenDrone());
 const portal = new Portal(scene);                 // the way home (the ending)
 // the end of a journey: five gates in turn, one per level (the Warden's level ends at a broken
 // planet): the crack of a broken planet, a space station's docking tunnel, a crystal cave through a

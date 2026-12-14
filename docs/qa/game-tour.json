@@ -5,14 +5,14 @@
    "rule": "complement",
    "prompt": "Find x",
    "options": [
-    76,
-    146,
     56,
+    146,
+    76,
     34
    ],
    "answer": 56,
    "scoreBefore": 0,
-   "wrongTried": 76,
+   "wrongTried": 146,
    "afterWrong": {
     "tries": 1,
     "text": "Complementary angles add up to 90\u00b0"
@@ -22,10 +22,10 @@
    "errors": [],
    "stats": {
     "ratio": 1,
-    "fps": 51,
-    "worstMs": 128,
+    "fps": 60,
+    "worstMs": 39,
     "changes": 0,
-    "frames": 2119,
+    "frames": 2127,
     "mode": "play",
     "level": 1,
     "calls": 1,
@@ -37,9 +37,9 @@
    "rule": "supplementary",
    "prompt": "Find x",
    "options": [
-    32,
-    122,
     58,
+    122,
+    32,
     180
    ],
    "answer": 122,
@@ -49,10 +49,10 @@
    "errors": [],
    "stats": {
     "ratio": 1,
-    "fps": 59.9,
-    "worstMs": 128,
+    "fps": 60,
+    "worstMs": 39,
     "changes": 0,
-    "frames": 3034,
+    "frames": 3012,
     "mode": "play",
     "level": 1,
     "calls": 1,
@@ -64,10 +64,10 @@
    "rule": "opposite",
    "prompt": "Find x",
    "options": [
-    112,
     180,
-    68,
-    136
+    136,
+    112,
+    68
    ],
    "answer": 68,
    "scoreBefore": 250,
@@ -76,10 +76,10 @@
    "errors": [],
    "stats": {
     "ratio": 1,
-    "fps": 60,
-    "worstMs": 151,
+    "fps": 45,
+    "worstMs": 150,
     "changes": 0,
-    "frames": 3898,
+    "frames": 3858,
     "mode": "play",
     "level": 3,
     "calls": 1,
@@ -91,10 +91,10 @@
    "rule": "opposite",
    "prompt": "Find x",
    "options": [
-    67,
-    226,
+    113,
     180,
-    113
+    67,
+    226
    ],
    "answer": 113,
    "scoreBefore": 425,
@@ -103,10 +103,10 @@
    "errors": [],
    "stats": {
     "ratio": 1,
-    "fps": 60.3,
-    "worstMs": 151,
+    "fps": 60,
+    "worstMs": 150,
     "changes": 0,
-    "frames": 4767,
+    "frames": 4737,
     "mode": "play",
     "level": 3,
     "calls": 1,
@@ -130,9 +130,9 @@
    "stats": {
     "ratio": 1,
     "fps": 60,
-    "worstMs": 151,
+    "worstMs": 150,
     "changes": 0,
-    "frames": 5491,
+    "frames": 5462,
     "mode": "play",
     "level": 1,
     "calls": 1,
@@ -146,10 +146,10 @@
    "phase": "meteors",
    "stats": {
     "ratio": 1,
-    "fps": 60.2,
-    "worstMs": 151,
+    "fps": 60,
+    "worstMs": 150,
     "changes": 0,
-    "frames": 6215,
+    "frames": 6186,
     "mode": "play",
     "level": 3,
     "calls": 1,
@@ -165,12 +165,12 @@
     "rule": null,
     "prompt": "Find x",
     "options": [
-     63,
-     180,
-     117,
-     97
+     48,
+     118,
+     8,
+     28
     ],
-    "answer": 117,
+    "answer": 28,
     "scoreBefore": 600
    },
    {
@@ -178,12 +178,12 @@
     "rule": null,
     "prompt": "Find x",
     "options": [
-     84,
-     64,
-     192,
-     180
+     33,
+     57,
+     13,
+     123
     ],
-    "answer": 84,
+    "answer": 33,
     "scoreBefore": 1050
    },
    {
@@ -191,12 +191,12 @@
     "rule": null,
     "prompt": "Find x",
     "options": [
-     130,
-     20,
-     90,
-     110
+     10,
+     50,
+     60,
+     30
     ],
-    "answer": 110,
+    "answer": 30,
     "scoreBefore": 1500
    },
    {
@@ -204,12 +204,12 @@
     "rule": null,
     "prompt": "Find x",
     "options": [
-     101,
-     79,
-     259,
-     158
+     139,
+     241,
+     180,
+     119
     ],
-    "answer": 101,
+    "answer": 119,
     "scoreBefore": 1950
    },
    {
@@ -217,12 +217,12 @@
     "rule": null,
     "prompt": "Find x",
     "options": [
-     218,
-     71,
-     289,
-     180
+     99,
+     9,
+     180,
+     162
     ],
-    "answer": 71,
+    "answer": 99,
     "scoreBefore": 2400
    }
   ],

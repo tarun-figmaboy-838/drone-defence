@@ -36,11 +36,10 @@ with browser() as b:
             shot(pg, f'responsive-{name}-rotate', quality=70)
             r['note'] = 'held upright: the turn-your-phone note is shown' if r['rotateShown'] else 'held upright: NO turn note'
             r.update(log.report()); results.append(r); pg.context.close(); continue
-        time.sleep(7.8)
-        r['cut']['briefing'] = pg.evaluate(INSIDE, ['#briefing .hud__alert, #briefing .scope, #briefing .scope__count, #briefing .hud__panels > *', None])
-        shot(pg, f'responsive-{name}-1-briefing', quality=70)
+        # the HQ draws nothing of its own: its lines are on the narration bar (checked below)
         wait_for(pg, "window.DroneDefense.narrator.shown", timeout=20)
         time.sleep(2.2)
+        shot(pg, f'responsive-{name}-1-briefing', quality=70)
         r['cut']['narration'] = pg.evaluate(INSIDE, ['#narration, #narration .w', None])
         r['narrationLines'] = pg.evaluate("new Set([...document.querySelectorAll('#caption .w')].map((w) => w.offsetTop)).size")
         pg.evaluate("window.DroneDefense.flow.jump('lesson', 1)")

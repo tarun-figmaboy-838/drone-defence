@@ -3,7 +3,7 @@
 // short enough to read at a glance. They never carry the maths: that stays in the question card and
 // the narration.
 
-import { ENEMY_LOOK, ENEMY_FACE } from '../enemies/look.js';
+import { ENEMY_FACE } from '../enemies/look.js';
 
 const recent = new Map();
 // a random line from a pool, never the same one twice in a row
@@ -96,64 +96,19 @@ const SWARM_LINES = {
   ],
 };
 
-// DRAFT, saved for later (ENEMY_LOOK 'ship'): goofy alien raider pilots
-const SHIP_NAMES = ['GRUNK', 'ZIZZ', 'BLORP', 'SKRAG', 'VEXX', 'MUNCH', 'KRONK', 'GLIB'];
-const SHIP_LINES = {
-  raiderArrive: [
-    'Ha! A tiny ship! This will be easy.',
-    'Nobody gets past ME! ...Probably.',
-    'Prepare to become space dust!',
-    "Bet you can't even find x!",
-    'I polished my lasers just for you!',
-    'Angles? Pfft. Who needs angles?',
-    'Surrender now! Or later. Later works too.',
-    'Is that a ship or a flying toaster?',
-  ],
-  raiderMock: [
-    'Ha! Missed me by a mile!',
-    'Is that your best angle?',
-    'Wrong way, space cadet!',
-    'Ooh, so close! ...Not really.',
-    'My grandma aims better than that!',
-    'Swing and a miss!',
-    'Were you aiming at a comet?',
-    "Nyah nyah, can't hit me!",
-  ],
-  raiderHit: [
-    'Nooo! Not my shiny paint job!',
-    "I'm telling my mum!",
-    'No fair! You used MATHS!',
-    "I'll be back! ...In tiny pieces.",
-    'Eject! EJECT! Where is the eject button?!',
-    'Okay, okay, you know your angles!',
-    'My ship! I only just washed it!',
-  ],
-  raiderWinTime: [
-    'Too slow, pilot! Taking a nap?',
-    "Tick tock! Time's up, slowpoke!",
-    'Zzz... oh, are you done? Too late!',
-  ],
-  raiderWin: [
-    'Ha! Your ship is a space pancake now!',
-    'Boom! Better luck next time, pilot!',
-    "Who's the tiny ship now? Oh wait. Still you.",
-  ],
-};
-
 // per kind (see src/enemies/droneKinds.js): callsigns and its own lines
 const KINDS = {
   drone: { names: DRONE_NAMES, lines: {} },
   phage: { names: PHAGE_NAMES, lines: PHAGE_LINES },
   swarm: { names: SWARM_NAMES, lines: SWARM_LINES },
-  raider: { names: SHIP_NAMES, lines: {} },
 };
 const kindOf = (kind) => KINDS[kind] || KINDS[ENEMY_FACE];
 export const raiderName = (kind = ENEMY_FACE) => pick(`name:${kind}`, kindOf(kind).names);
-export const ENEMY_CALLSIGN = ENEMY_LOOK === 'ship' ? 'RAIDER' : 'DRONE';   // when a callsign is missing
+export const ENEMY_CALLSIGN = 'DRONE';   // when a callsign is missing
 export const WARDEN = 'THE WARDEN';
 
 const POOLS = {
-  ...(ENEMY_LOOK === 'ship' ? SHIP_LINES : DRONE_LINES),
+  ...DRONE_LINES,
   wardenArrive: [
     'Who dares fly into MY sector?!',
     'Answer my angles... if you can! Mwahaha!',

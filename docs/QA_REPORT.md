@@ -21,14 +21,14 @@ To repeat a test: `python3 tools/serve.py`, then `python3 tools/qa/<name>.py`.
 | Area | Script | Result |
 |---|---|---|
 | Both source projects still run alone | `baseline_parts.py` | Pass |
-| Front page → story → HQ alert → lesson | `smoke_flow.py` | Pass |
+| Front page → story → Satellite HQ → lesson | `smoke_flow.py` | Pass |
 | The lesson, all 25 steps, answered with the mouse | `lesson_walk.py` | Pass |
 | The lesson's Next button: out of sight and inactive until the step is over; no Back button | `next_button.py`, `lesson_walk.py` | Pass |
 | Clearance → Launch Mission → craft release → play | `smoke_launch.py`, `lesson_walk.py` | Pass |
 | The game: four levels, two meteor fields, the Warden, victory | `game_tour.py` | Pass |
 | One session: sound, pause, relaunch, hidden page, game over, new mission, the gate, reduced motion | `session_flow.py` | Pass, 32 of 32 checks |
-| Narration bar: one line, centred; drone and Warden lines with portrait and name | `narration_bar.py` | Pass at four window sizes |
-| The eleven recorded story, HQ and clearance lines play in their scenes | `narrator_voice.py` | Pass in Chromium, WebKit and Firefox |
+| Narration bar: one line, centred; the Warden's line with portrait and name | `narration_bar.py` | Pass at four window sizes |
+| The eight recorded story, HQ and clearance lines play in their scenes | `narrator_voice.py` | Pass in Chromium, WebKit and Firefox |
 | Story film, every frame scanned for a dark square | scratch scan, see section 6 | Pass (2 frames flagged, both a drone flying past the camera) |
 | Six screen sizes | `responsive.py` | Pass |
 | WebKit and Firefox, the whole way through | `webkit_smoke.py` | Pass in both, with console warnings (section 9) |
@@ -41,9 +41,9 @@ Console errors, failed requests and requests to another host, over all tests: **
 | Step | Measured |
 |---|---|
 | Front page is up, Play can be tapped | 0.1 s from the local server (slow connections: `PERFORMANCE_REPORT.md`, section 5) |
-| Story film (Scenes 01 and 02), played to the end | 45.4 s, 60.5 fps |
-| HQ alert (Scene 03) with the objective line | 18.9 s |
-| The line shown | "To defeat these drones, we need accurate targeting. Understanding angles will help us aim our shots correctly." |
+| Story film (scenes 1–6), played to the end | 46.0 s, 59.5 fps |
+| Satellite HQ, three lines | 13.4 s |
+| The lines shown | "We need your help to stop the Warden and his drones." · "To hit these drones, you’ll need to aim our cannon at the right angle." · "Let’s get you ready for the mission!" |
 | Lesson step 1 follows by itself, first caption | "When two rays start from the same point, an angle is formed." |
 | Lesson, 25 steps with every question answered | 598 s |
 | Clearance opens by itself after the recall; Launch Mission wakes | 5.4 s after it opens |
@@ -52,7 +52,7 @@ Console errors, failed requests and requests to another host, over all tests: **
 | Launch Mission tapped → the game's picture is on screen | 0.9 s |
 | Launch Mission tapped → the player flies (fly-in, release, dash, tunnel) | 19.0 s |
 
-Skip works in the story and in the HQ alert (0.0 s and 0.4 s to the next scene). Skipping with the Escape key
+Skip works in the story and at the HQ (`webkit_smoke.py`, section 9). Skipping with the Escape key
 was not tested.
 
 ## 2. The lesson: all 25 steps
@@ -145,32 +145,33 @@ directly leads to the front page. With `?dev=1` the developer bar and the jumps 
 
 ## 5. Reduced motion
 
-With `prefers-reduced-motion` set (`session_flow.py`): the story is told as nine stills (38.8 s), the HQ alert
-runs 18.5 s, the lesson starts, and clearance → launch → play works. No errors.
+With `prefers-reduced-motion` set (`session_flow.py`): the story is told as six stills (26.4 s), the HQ
+runs 13.3 s, the lesson starts, and clearance → launch → play works. No errors.
 
 ## 6. Narration bar, voice, and the story film
 
 **Narration bar.** The alignment fault reported during the work (the line sat at the top of its bar) is fixed:
-the shell's narrator shows one sentence at a time. `narration_bar.py` says the five story lines, the drones' and
-the Warden's four lines in the story, and the HQ line, and measures every sentence while it is on screen.
+the shell's narrator shows one sentence at a time. `narration_bar.py` says the three HQ lines, the three story lines and
+the Warden's line, and measures every sentence while it is on screen.
 
 | Window | Sentences | Lines each | Co-pilot off-centre | Enemy lines: portrait and name shown |
 |---|---|---|---|---|
-| 1920×1080 | 15 | 1 | 0 px | 8 of 8, name 9.4 px clear of the words |
-| 1366×768 | 15 | 1 | 0.5 px | 8 of 8, 9.0 px clear |
-| 1024×768 | 15 | 1 | 0.5 px | 8 of 8, 6.9 px clear |
-| 844×390 | 15 | 1 | 0 px | 8 of 8, 5.8 px clear |
+| 1920×1080 | 8 | 1 | 0 px | 2 of 2, name 9.4 px clear of the words |
+| 1366×768 | 8 | 1 | 0.5 px | 2 of 2, 9.0 px clear |
+| 1024×768 | 8 | 1 | 0.5 px | 2 of 2, 6.9 px clear |
+| 844×390 | 8 | 1 | 0 px | 2 of 2, 5.8 px clear |
 
 "Off-centre" is the distance between the middle of the words and the middle of the bar. An enemy's line has its
 name above the words in the same bar, so its words sit 5.5–6.5 px below the middle by design; the test checks
-that the name never touches them. At 844×390 four of the seven co-pilot sentences are set in a smaller size so
-that they stay on one line.
+that the name never touches them. At 844×390 one of the six co-pilot sentences is set in a smaller size so
+that it stays on one line.
 
-**Voice.** `narrator_voice.py` plays the story, the HQ alert and the clearance and checks that each of the eleven
-recorded lines (the co-pilot's seven, the three drone kinds' and the Warden's four) starts in its own scene and
+**Voice.** `narrator_voice.py` plays the story, the HQ and the clearance and checks that each of the eight
+recorded lines (the co-pilot's seven and the Warden's one) starts in its own scene and
 plays to its end, and that the sound is still running afterwards. Pass in Chromium, WebKit and Firefox. The test
 listens to nothing by ear; it reads what the page plays. The co-pilot's seven lines show their words as they are
-said (word times from the recording); the enemies' four come from the game and show their words at reading pace.
+said (word times from the recording), and so does the Warden's (recorded locally with Kokoro, with the game's own
+Warden voice recipe). The three drone kinds do not speak in the story: they arrive with their own movement and sounds.
 
 **Story film frame scan.** The black square the user saw behind the Warden was a NaN in the bloom pass (fixed
 earlier). A scan renders every frame of the 45 s film at 60 frames a second and 2× pixel density and looks for a
@@ -180,7 +181,7 @@ The scan is a scratch script and is not kept in `tools/qa/`.
 
 ## 7. Screen sizes
 
-`responsive.py` checks, in the HQ alert, the lesson, the clearance and the game, that no control or text is cut
+`responsive.py` checks, at the HQ, in the lesson, the clearance and the game, that no control or text is cut
 off by the window. Screenshots: `docs/qa/responsive-*.jpg`.
 
 | Window | Cut off | Errors | Game frame rate |
@@ -194,8 +195,7 @@ off by the window. Screenshots: `docs/qa/responsive-*.jpg`.
 
 These are window sizes on the test Mac, not real devices. For the tablet and phone sizes the browser reported a
 touch screen, so the game showed its joystick and fire button; the taps themselves were still made with the
-mouse pointer, and touch gestures were not tested. At every size the HQ alert's two round dials sit low in the
-corners and the whole station stays in view between them.
+mouse pointer, and touch gestures were not tested.
 
 ## 8. Both sources still run alone
 
@@ -204,7 +204,7 @@ start as the source projects do. Errors, failed requests, outside requests: 0.
 
 ## 9. WebKit and Firefox
 
-`webkit_smoke.py` (`webkit_smoke.py firefox` for Firefox): front page → Play → story → Skip → HQ alert → Skip →
+`webkit_smoke.py` (`webkit_smoke.py firefox` for Firefox): front page → Play → story → Skip → HQ → Skip →
 lesson step 1 (correct caption, sound running) → clearance → launch → play. All six steps passed in both.
 
 | | WebKit 26.4 | Firefox 159 |
@@ -220,18 +220,21 @@ load and the game plays. Whether WebKit downloads the three models twice because
 
 Firefox's **warning** is `Permissions Policy: Skipping unsupported feature name "autoplay"`, once for each part's
 frame: the shell allows the frames to play sound with `allow="autoplay"`, which Chromium and WebKit read and
-Firefox ignores. Sound plays in Firefox all the same (measured: the audio context runs, all eleven lines play).
+Firefox ignores. Sound plays in Firefox all the same (measured: the audio context runs, all eight lines play).
 
 Firefox decodes each recording about 0.1 s longer than its listed length; the voice test therefore compares each
 clip with the length the browser itself decodes.
 
 ## 10. Downloads, offline, language
 
-- `tools/audit_assets.py`: 292 asset files, 0 that nothing uses, 0 duplicates, 0 addresses outside the folder in
+- `tools/audit_assets.py`: 254 asset files, 0 that nothing uses, 0 duplicates, 0 addresses outside the folder in
   runtime code.
 - Every test records each request the browser makes. Requests to any host but the local server: 0.
-- Inside the mission the game does not download `cockpit.webp`, `title.webp`, `raider.glb`, `boss.glb`,
-  `face-raider.webp` or `face-warden.webp` (`final_checks.py`).
+- Inside the mission the game does not download `cockpit.webp` or `title.webp` (`final_checks.py`; the
+  game's unused "ship" look was deleted, `ASSET_OPTIMIZATION_REPORT.md` section 5).
+- `final_checks.py` failed once and passed on the next run: it jumps straight to the clearance (`?dev=1`), and
+  Launch Mission removed the lesson while two of its voice clips were still downloading, so the browser cancelled
+  them. In the real flow the lesson has 25 steps to finish its downloads. Recorded here, not hidden.
 - `?lan=hi` (a language that has no text yet) plays in English with no errors, and `?lan=` is passed on to the
   three parts. No second language exists, so none was tested.
 

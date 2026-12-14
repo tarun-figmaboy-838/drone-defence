@@ -2,7 +2,6 @@
 // ../assets/VO/en/game/, named by a hash of the line's exact text (tools/vo/make_vo.py makes them with Kokoro).
 // A line without a file simply stays silent (the talk blips play instead). The music dips while
 // someone speaks.
-import { UNUSED_KINDS } from '../enemies/look.js';
 
 const hash = (s) => {
   let h = 5381;
@@ -23,9 +22,7 @@ export class Voice {
     fetch('../assets/VO/en/game/manifest.json').then((r) => (r.ok ? r.json() : { files: [] }))
       .then((m) => {
         this.keys = new Set(m.files || []);
-        // the enemies of the look not in use (src/enemies/look.js) never speak: skip their voices
-        const lines = m.lines || {};
-        this.preloadKeys = [...this.keys].filter((k) => !UNUSED_KINDS.includes(lines[k]?.who));
+        this.preloadKeys = [...this.keys];
         this.preload();
       }).catch(() => {});
   }

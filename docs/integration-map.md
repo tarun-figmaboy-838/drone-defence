@@ -46,8 +46,8 @@ hand**, none were removed.
 |---|---|---|---|
 | Front | — | The lesson's banner and Play button | `Mission.play()` in the bridge |
 | 1 | Peaceful galaxy | Game: sky, stars, sun, planets, renderer, bloom | `js/story/film.js`, `script.js` |
-| 2 | Virus drone invasion | Game: its three drone kinds (`DRONE_KINDS`), its asteroids (`AsteroidField`, `asteroids.glb`), `makeWardenDrone`, the enemy bolt look, music moods, effects, the drones' and the Warden's own recorded lines and portraits | `js/story/corruption.js` (the red cracks on the lifeless worlds) |
-| 3 | Satellite HQ emergency | Lesson: banner picture, narration bar, fonts, colours. Game: drone portraits on the radar. Story film: the planets' pictures on the map (`tools/story/make_world_icons.py`) | `js/shell/briefing.js`, `css/shell/hud.css` |
+| 2 | Virus drone invasion | Game: its three drone kinds (`DRONE_KINDS`), its asteroids (`AsteroidField`, `asteroids.glb`), `makeWardenDrone`, the enemy bolt look, music moods, effects (each drone kind has its own sounds: fly-by, chatter, clunks), the Warden's portrait and voice recipe | `js/story/corruption.js` (the red cracks on the lifeless worlds), the static at the end of the Warden's transmission |
+| 3 | Satellite HQ | Lesson: banner picture (the station), narration bar, fonts, colours | `js/shell/briefing.js` (three HQ lines) |
 | 4 | Lesson intro film | Lesson's own film, untouched | — |
 | 5 | 25 lesson steps | Lesson, untouched | events `step`, `lessonComplete` |
 | 6 | Mission clearance | Lesson: hall and projector stay on screen; lesson pill button | `js/shell/clearance.js` |
@@ -74,8 +74,9 @@ Nine questions: one per level (4) and five for the Warden (one per turret, then 
 Enemies by sector: virus drones (levels 1–2), the Phage (level 3), the Swarm (level 4), the Warden (boss). A
 journey through the asteroid belt to a gate comes before every level; each sector ends with a meteor field.
 
-The link in the story: the HQ says *"To defeat these drones, we need accurate targeting. Understanding angles will
-help us aim our shots correctly."* — the lesson then teaches exactly the four rules the cannon needs.
+The link in the story: the HQ says *"We need your help to stop the Warden and his drones."*, *"To hit these drones,
+you’ll need to aim our cannon at the right angle."* and *"Let’s get you ready for the mission!"* — the lesson then
+teaches exactly the four rules the cannon needs.
 
 ## 5. Messages between the shell and the parts
 

@@ -1,3 +1,7 @@
 /* The story's film (parts/story.html): one canvas, the whole window. Its words are shown by the shell. */
 html, body { margin: 0; height: 100%; background: #01030d; overflow: hidden; }
 #film { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+/* the static that ends the Warden's signal: a small noise picture, scaled up and moved about (transform and
+   opacity only) */
+#static { position: fixed; left: -10%; top: -10%; width: 120%; height: 120%; opacity: 0; visibility: hidden; pointer-events: none;
+  image-rendering: pixelated; }

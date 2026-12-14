@@ -1,6 +1,6 @@
 """The co-pilot's bar in the scenes the shell tells (story, HQ): each sentence must sit on one line, in the middle
 of the bar, as in the lesson. Says every shell line in turn and measures where its words are; screenshots of the
-HQ's objective line go to docs/qa/."""
+HQ's lines go to docs/qa/."""
 import sys, time
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent))
 from harness import BASE, Log, browser, page, shot, wait_for, save
@@ -25,7 +25,7 @@ with browser() as b:
     pg.goto(f'{BASE}/index.html?dev=1&start=briefing')
     wait_for(pg, "window.DroneDefense && window.DroneDefense.session.scene === 'briefing'", timeout=40)
     seen, t0 = [], time.time()
-    # the HQ's objective line: every sentence it shows, measured while it is on the bar
+    # the HQ's three lines: every sentence shown, measured while it is on the bar
     while time.time() - t0 < 30 and pg.evaluate("window.DroneDefense.session.scene") == 'briefing':
         m = pg.evaluate(MEASURE)
         if m and not m.get('moving') and not any(s['text'] == m['text'] for s in seen):
@@ -36,8 +36,8 @@ with browser() as b:
     pg.evaluate("window.DroneDefense.flow.jump('front')")
     # (an enemy's own line sits a little lower in the bar, under its name: it is checked for one line and for
     # clearing its name, not for the bar's middle)
-    FOES = {'gmDrone005SpikesPolishedLasersCharged': 'drone', 'gmPhage033IHopIZap': 'phage', 'gmSwarm039WeAreThreeYou': 'swarm', 'gmWarden077WhoDaresFlyInto': 'warden'}
-    for key in ['story01', 'story02', 'story03', 'story04', 'story05', *FOES]:
+    FOES = {'storyWarden': 'warden'}
+    for key in ['story01', 'story02', 'story03', *FOES]:
         pg.evaluate(f"void window.DroneDefense.narrator.say('{key}', {{ hold: 0.2, who: '{FOES.get(key, '')}' }})")
         got, t1 = [], time.time()
         while time.time() - t1 < 12 and pg.evaluate("window.DroneDefense.narrator.speaking"):

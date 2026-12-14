@@ -30,7 +30,7 @@ with browser() as b:
     time.sleep(6)
     urls = [u for u, _ in log.requests]
     asked = lambda name: [u for u in urls if u.split('?')[0].endswith(name)]
-    for name in ('game/cockpit.webp', 'game/title.webp', 'raider.glb', 'boss.glb', 'face-raider.webp', 'face-warden.webp'):
+    for name in ('game/cockpit.webp', 'game/title.webp'):
         check(f'{name} is not downloaded inside the mission', not asked(name), asked(name))
     for name in ('ship.glb', 'station.glb', 'asteroids.glb', 'three.module.min.js'):
         check(f'{name} is downloaded', bool(asked(name)))

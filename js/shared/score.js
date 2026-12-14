@@ -1,12 +1,12 @@
 // =====================================================================
-// SCORE - the shell's own sound, for the scenes no part plays: the HQ's emergency, the lesson's quiet bed and
+// SCORE - the shell's own sound, for the scenes no part plays: the Satellite HQ, the lesson's quiet bed and
 // the mission's clearance. Everything is synthesised (oscillators, filtered noise, envelopes), as in the lesson
 // and the game: there are no audio files. It plays through the shell's output of the mission's one context.
 //
 //   score.mood(name)     the bed under the scene: 'emergency' (a low pulse, uneasy), 'focus' (a soft, still chord
 //                        under the lesson: quiet enough never to compete with the voice), 'launch' (the chord
 //                        opens and brightens), 'off'
-//   score.alarm() ping() blip() stamp() confirm() power() whoosh() tick()    one-shots
+//   score.ping() stamp() confirm() power() whoosh() tick()    one-shots
 //   score.stop()         everything off (the scene has gone)
 //
 // The bed's oscillators only run while a mood is on: a moment after it has faded to 'off' they are stopped and
@@ -151,10 +151,7 @@ export function createScore(audio) {
   return {
     get mood() { return mood; },
     setMood(name) { wanted = MOODS[name] ? name : 'off'; apply(); },
-    // the HQ's alarm: two notes, down and up, three times (the station's klaxon in the game is its cousin)
-    alarm() { for (let i = 0; i < 3; i++) { tone('sawtooth', 540, 540, 0.3, 0.16, { at: i * 0.72, attack: 0.03, cutoff: 1700 }); tone('sawtooth', 405, 405, 0.3, 0.16, { at: i * 0.72 + 0.36, attack: 0.03, cutoff: 1700 }); } },
     ping() { tone('sine', 1320, 1300, 0.5, 0.11); tone('sine', 1980, 1960, 0.3, 0.04); },                    // the radar finds something
-    blip(n = 0) { tone('square', 660 + n * 26, 640 + n * 26, 0.07, 0.07, { cutoff: 2600 }); },               // one more enemy signal
     tick(n = 0) { tone('triangle', 880 * Math.pow(2, n / 12), 880 * Math.pow(2, n / 12), 0.09, 0.09); },     // a concept collected
     stamp() { tone('sine', 150, 60, 0.28, 0.4); hiss(0.14, 0.14, 900, 500); },                               // a verdict lands
     confirm() { [523, 659, 784].forEach((f, i) => tone('triangle', f, f, 0.4, 0.13, { at: i * 0.09 })); },   // cleared: a rising chord

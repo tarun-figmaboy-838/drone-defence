@@ -13,10 +13,12 @@
   <link rel="stylesheet" href="../css/story/story.css" />
 </head>
 <body>
-  <!-- Scenes 01 and 02, one film: the peaceful galaxy, then the virus drones' invasion (js/story/film.js).
+  <!-- Scenes 01 and 02, one film: the peaceful galaxy, the signal, the drones, the Warden (js/story/film.js).
        Its words are the co-pilot's, shown by the shell (js/shell/narrator.js): this page is only the picture
        and its sound. -->
   <canvas id="film" aria-hidden="true"></canvas>
+  <!-- the end of the Warden's signal: a burst of static (js/story/main.js, script.js: STATIC) -->
+  <canvas id="static" width="240" height="135" aria-hidden="true"></canvas>
   <script src="../js/vendor/gsap/gsap.min.js"></script>
   <script type="module" src="../js/story/main.js"></script>
 </body>

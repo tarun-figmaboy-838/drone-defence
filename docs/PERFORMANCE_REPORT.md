@@ -22,7 +22,7 @@ compresses code and text, so real transfers of code will be smaller. Pictures, m
 | Scene | Frame rate | Slowest frame | Render scale changes |
 |---|---|---|---|
 | Story film, played to the end | 59.8 fps | 37 ms | 0 |
-| Story film, second run (`smoke_flow.py`) | 60.5 fps | 36 ms | 0 |
+| Story film, after the new lines and the static (`smoke_flow.py`) | 59.5 fps | 41 ms | 0 |
 | Game, first flight | 60.0 fps | 37 ms | 0 |
 | Game, processor slowed 4× | 60.0 fps | 37 ms | 0 |
 | Game, processor slowed 6× | 30.3 fps | 37 ms | 1 (scale 1 → 0.85) |
@@ -86,7 +86,7 @@ So the logic works as written, but how the game looks and runs at a lowered scal
 | Stage | Files | Size | Mostly |
 |---|---|---|---|
 | Front page, with the story film loaded behind it | 112 | 3.66 MB | code 1.66 MB (three.js 0.86 MB), pictures 1.07 MB, the asteroid model 0.56 MB (after the film is ready), CSS 0.22 MB, fonts 0.09 MB |
-| After Play, during the story and HQ alert | 163 | 4.81 MB | voice 4.61 MB: the lesson's, in the background, and the story's seven lines |
+| After Play, during the story and HQ | 163 | 4.81 MB | voice 4.61 MB: the lesson's, in the background, and the story's lines (measured before the user's new lines; the story, HQ and clearance voice is now 8 clips, 0.27 MB) |
 | The game's own files (`final_checks.py`) | 152 | 4.76 MB | voice 1.63 MB, models 1.55 MB, three.js 0.86 MB, code 0.54 MB, pictures 0.17 MB |
 
 The game's three.js is the copy the story already downloaded, so a browser that keeps files does not fetch it
@@ -150,8 +150,8 @@ include it.
 
 | Scene | Length |
 |---|---|
-| Story film | 45.4 s (38.8 s as nine stills with reduced motion) |
-| HQ alert | 18.9 s (18.5 s with reduced motion) |
+| Story film | 46.0 s (26.4 s as six stills with reduced motion) |
+| Satellite HQ, three lines | 13.3 s (13.3 s with reduced motion) |
 | Clearance opens → Launch Mission wakes | 5.4 s after a full lesson |
 | Launch Mission tapped → the game's picture on screen | 0.9 s |
 | Launch Mission tapped → the player flies | 19.0 s |

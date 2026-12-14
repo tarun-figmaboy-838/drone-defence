@@ -6,60 +6,40 @@
   "149af039",
   "1d0502ea",
   "1d4804b1",
-  "1fe63ed9",
-  "2b2bea1f",
   "2b3b8949",
   "2d6b6ad4",
   "2df8c4e4",
-  "3118763a",
   "319f1708",
   "31a449b4",
   "34ede49d",
   "36dbce5e",
-  "3c7b6cf7",
   "3d601b64",
-  "3dec912e",
-  "409f8a99",
   "4136b98f",
   "41e03600",
-  "42b955d7",
   "44149d51",
   "44b35eb5",
-  "45f03086",
   "49c7c7a1",
-  "4ed4a305",
-  "51404b76",
-  "53afba0e",
   "54f2f2ca",
-  "55ef0ee2",
-  "5c7eec45",
   "5d2282b9",
-  "5f87f2be",
   "671008fe",
-  "671da6ea",
   "67b7c132",
   "72ca8c61",
   "767a26b5",
   "77b472ae",
-  "7b1b1063",
   "7e380f6f",
   "83d4003c",
   "89af518b",
   "8b2aa153",
   "8c508200",
   "8c91f15e",
-  "8d685ffe",
   "8f7417e0",
   "908ed677",
   "919df25b",
-  "975a3a6a",
   "9e589899",
   "9f0a8f9b",
   "a2072841",
-  "a29c3a1b",
   "a32218ad",
   "a3c727bf",
-  "a3e52fb0",
   "a80ce945",
   "a928d1be",
   "aa97b645",
@@ -68,31 +48,22 @@
   "ae3ead8d",
   "aee4e3b0",
   "b0dbada0",
-  "b5647a98",
   "b6d48628",
-  "b9a14b8f",
-  "bc525efd",
   "bd72f8ac",
   "be8fa385",
-  "bfc3d0af",
   "c083f539",
   "c753c01e",
   "c78d22f5",
   "cb7fd8da",
   "cc6ade00",
   "ceee2228",
-  "cf0a9197",
-  "d2037f59",
   "d26c626f",
-  "d78f5017",
   "dc4f2dea",
   "deb898ad",
   "e11da9bc",
   "e13d09e5",
   "e3efbfb9",
   "e4dfbd32",
-  "f5ac015d",
-  "f601d707",
   "f748d3d7"
  ],
  "lines": {
@@ -330,151 +301,6 @@
    "who": "swarm",
    "text": "We split up... into tiny pieces!",
    "seconds": 2.7
-  },
-  "3118763a": {
-   "who": "raider",
-   "text": "Ha! A tiny ship! This will be easy.",
-   "seconds": 3.06
-  },
-  "d78f5017": {
-   "who": "raider",
-   "text": "Nobody gets past ME! ...Probably.",
-   "seconds": 3.17
-  },
-  "b9a14b8f": {
-   "who": "raider",
-   "text": "Prepare to become space dust!",
-   "seconds": 2.8
-  },
-  "3dec912e": {
-   "who": "raider",
-   "text": "Bet you can't even find x!",
-   "seconds": 2.44
-  },
-  "7b1b1063": {
-   "who": "raider",
-   "text": "I polished my lasers just for you!",
-   "seconds": 2.97
-  },
-  "45f03086": {
-   "who": "raider",
-   "text": "Angles? Pfft. Who needs angles?",
-   "seconds": 2.58
-  },
-  "3c7b6cf7": {
-   "who": "raider",
-   "text": "Surrender now! Or later. Later works too.",
-   "seconds": 3.63
-  },
-  "bfc3d0af": {
-   "who": "raider",
-   "text": "Is that a ship or a flying toaster?",
-   "seconds": 2.99
-  },
-  "51404b76": {
-   "who": "raider",
-   "text": "Ha! Missed me by a mile!",
-   "seconds": 2.6
-  },
-  "409f8a99": {
-   "who": "raider",
-   "text": "Is that your best angle?",
-   "seconds": 2.47
-  },
-  "42b955d7": {
-   "who": "raider",
-   "text": "Wrong way, space cadet!",
-   "seconds": 2.49
-  },
-  "a3e52fb0": {
-   "who": "raider",
-   "text": "Ooh, so close! ...Not really.",
-   "seconds": 3.17
-  },
-  "5f87f2be": {
-   "who": "raider",
-   "text": "My grandma aims better than that!",
-   "seconds": 3.04
-  },
-  "53afba0e": {
-   "who": "raider",
-   "text": "Swing and a miss!",
-   "seconds": 2.05
-  },
-  "f5ac015d": {
-   "who": "raider",
-   "text": "Were you aiming at a comet?",
-   "seconds": 2.42
-  },
-  "671da6ea": {
-   "who": "raider",
-   "text": "Nyah nyah, can't hit me!",
-   "seconds": 2.73
-  },
-  "5c7eec45": {
-   "who": "raider",
-   "text": "Nooo! Not my shiny paint job!",
-   "seconds": 2.91
-  },
-  "cf0a9197": {
-   "who": "raider",
-   "text": "I'm telling my mum!",
-   "seconds": 1.98
-  },
-  "2b2bea1f": {
-   "who": "raider",
-   "text": "No fair! You used MATHS!",
-   "seconds": 2.4
-  },
-  "55ef0ee2": {
-   "who": "raider",
-   "text": "I'll be back! ...In tiny pieces.",
-   "seconds": 3.2
-  },
-  "8d685ffe": {
-   "who": "raider",
-   "text": "Eject! EJECT! Where is the eject button?!",
-   "seconds": 3.6
-  },
-  "1fe63ed9": {
-   "who": "raider",
-   "text": "Okay, okay, you know your angles!",
-   "seconds": 2.48
-  },
-  "f601d707": {
-   "who": "raider",
-   "text": "My ship! I only just washed it!",
-   "seconds": 2.48
-  },
-  "975a3a6a": {
-   "who": "raider",
-   "text": "Too slow, pilot! Taking a nap?",
-   "seconds": 3.1
-  },
-  "bc525efd": {
-   "who": "raider",
-   "text": "Tick tock! Time's up, slowpoke!",
-   "seconds": 2.91
-  },
-  "d2037f59": {
-   "who": "raider",
-   "text": "Zzz... oh, are you done? Too late!",
-   "seconds": 4.0
-  },
-  "4ed4a305": {
-   "who": "raider",
-   "text": "Ha! Your ship is a space pancake now!",
-   "seconds": 3.43
-  },
-  "a29c3a1b": {
-   "who": "raider",
-   "text": "Boom! Better luck next time, pilot!",
-   "seconds": 3.21
-  },
-  "b5647a98": {
-   "who": "raider",
-   "text": "Who's the tiny ship now? Oh wait. Still you.",
-   "seconds": 3.87
   },
   "a32218ad": {
    "who": "warden",

@@ -10,13 +10,6 @@ const AUTO_DAMAGE = 3;      // the light bursts held raiders fire on their own
 const ARRIVE = 1.6;         // seconds to fly in and brake onto the spot
 
 const UP = new THREE.Vector3(0, 1, 0);
-// the raider ship model's materials (../assets/models/raider.glb): weathered hull that flashes when hit,
-// and the glow that pulses. Models built in code bring their own (virusDrone.js).
-const SHIP_LOOK = {
-  hull: ['RaiderHull', 'RaiderPlate', 'RaiderMark'],
-  glow: 'RaiderGlow',
-  panel: { scale: 1.6, seam: 0.45, grime: 0.3, chips: 0.5, soot: [2.0, 3.4, 0.8] },
-};
 const _m = new THREE.Matrix4();
 const _q = new THREE.Quaternion();
 const _fwd = new THREE.Vector3();
@@ -89,7 +82,7 @@ class Raider {
       o.material = cache.get(o.material);
     });
     const mats = [...cache.values()];
-    const look = template.userData.look || SHIP_LOOK;
+    const look = template.userData.look;   // each drone brings its own materials (virusDrone.js ...)
     this.hullMats = mats.filter((m) => look.hull.includes(m.name));
     this.hullMats.forEach((m) => {
       m.envMapIntensity = 1.6;

@@ -200,7 +200,7 @@ with browser() as b:
     wait_for(pg, "(() => { const w = %s; return w.lesson && w.lesson.index === 0 && w.document.body.classList.contains('is-on'); })()" % LW, timeout=90)
     time.sleep(2.5)
     shot(pg, 'session-09-reduced-lesson')
-    check('reduced motion: story, HQ alert and the lesson\'s first step are reached', True, f"story {out['reducedStorySeconds']}s, briefing {out['reducedBriefingSeconds']}s")
+    check('reduced motion: story, HQ and the lesson\'s first step are reached', True, f"story {out['reducedStorySeconds']}s, briefing {out['reducedBriefingSeconds']}s")
     pg.evaluate("window.DroneDefense.flow.jump('clearance')")
     launch_from_clearance(pg)
     to_play(pg)

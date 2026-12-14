@@ -9,7 +9,7 @@
 //   js/shell/flowManager.js       the order of the scenes and every way between them
 //   js/shell/partFrames.js        the parts' frames: made, begun, removed
 //   js/shell/narrator.js          the co-pilot's line (the lesson's narration bar) for the shell's scenes
-//   js/shell/briefing.js          Scene 03: the HQ's emergency
+//   js/shell/briefing.js          Scene 03: the Satellite HQ speaks
 //   js/shell/clearance.js         the mission's clearance and the Launch Mission button
 //   js/shell/devPanel.js          ?dev=1
 //   js/shared/audioManager.js     the one AudioContext every part plays through
@@ -47,7 +47,7 @@ const veil = createVeil($('veil'), { reduced });
 const assets = createAssets();
 const responsive = createResponsive({ rotate: $('rotate') });
 const narrator = createNarrator({ root: $('narr'), bar: $('narration'), text: $('caption'), audio, reduced });
-const briefing = createBriefing({ root: $('briefing'), narrator, score, reduced });
+const briefing = createBriefing({ narrator, score });
 const clearance = createClearance({ root: $('clearance'), narrator, score, reduced });
 
 let flow = null;

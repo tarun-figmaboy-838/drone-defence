@@ -25,61 +25,8 @@
   <!-- ============================== the parts, one frame each (js/shell/partFrames.js): story, lesson, game -->
   <main id="stage" class="stage"></main>
 
-  <!-- ============================== Scene 03: the Satellite HQ's emergency, over the lesson's banner picture -->
-  <section id="briefing" class="hud hud--alert" hidden aria-live="polite">
-    <div class="hud__tint" aria-hidden="true"></div>
-    <div class="hud__lamps" aria-hidden="true"><i></i><i></i></div>
-    <!-- the one line of status: the warning, then the threat, then the answer (js/shell/briefing.js) -->
-    <header class="hud__alert" id="hq-alert">
-      <i class="hud__alert-go" aria-hidden="true"></i>
-      <svg class="hud__warn" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3 46 41H2Z" /><path class="hud__warn-mark" d="M24 16v13M24 34.5v.5" /></svg>
-      <svg class="hud__shield" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 10v13c0 11-7.5 18-18 21C13.5 41 6 34 6 23V10Z" /><path class="hud__shield-mark" d="M15 24l7 7 12-13" /></svg>
-      <div class="hud__alert-text">
-        <small id="hq-kicker" data-i18n="hqWarning">Warning</small>
-        <b id="hq-status" data-i18n="hqUnknownSignals">Unknown signals detected</b>
-      </div>
-    </header>
-
-    <div class="hud__panels">
-      <!-- the radar finds the enemy's signals -->
-      <figure class="scope scope--radar" role="img" aria-label="Long-range radar" data-i18n-aria-label="hqRadar">
-        <div class="radar" id="hq-radar">
-          <svg class="radar__grid" viewBox="-100 -100 200 200" aria-hidden="true">
-            <circle r="96" /><circle r="64" /><circle r="32" /><path d="M-96 0H96M0 -96V96M-68 -68 68 68M-68 68 68 -68" />
-          </svg>
-          <i class="radar__sweep" aria-hidden="true"></i>
-          <i class="radar__shield" aria-hidden="true"></i>
-          <i class="radar__hq" aria-hidden="true"></i>
-          <div class="radar__blips" aria-hidden="true"></div>
-        </div>
-        <p class="scope__count" aria-label="Enemy signals" data-i18n-aria-label="hqEnemySignals"><i aria-hidden="true"></i><b id="hq-count">0</b></p>
-      </figure>
-
-      <!-- the map of the planets: the lifeless ones are taken, the living one is shielded -->
-      <figure class="scope scope--map" role="img" aria-label="Planetary map" data-i18n-aria-label="hqMap">
-        <div class="map" id="hq-map">
-          <svg class="map__svg" viewBox="0 0 240 240" aria-hidden="true">
-            <circle class="map__glass" cx="120" cy="120" r="118" />
-            <circle class="map__orbit" cx="120" cy="120" r="100" />
-            <circle class="map__orbit" cx="120" cy="120" r="67" />
-            <circle class="map__orbit" cx="120" cy="120" r="34" />
-            <g class="map__routes">
-              <path d="M92 178 113 135" /><path d="M163 59 128 106" />
-              <circle class="map__dot" data-route="0" r="3.4" /><circle class="map__dot" data-route="0" r="3.4" />
-              <circle class="map__dot" data-route="1" r="3.4" /><circle class="map__dot" data-route="1" r="3.4" />
-            </g>
-            <!-- each world is its own picture from the story's film (tools/story/make_world_icons.py); a taken one
-                 has a second picture, red and cracked, that comes over the first (js/shell/briefing.js) -->
-            <g class="map__planet" data-world="gas" transform="translate(48 74)"><image data-href="assets/images/shell/world-gas.webp" x="-19" y="-19" width="38" height="38" /><circle class="map__rim" r="19" /></g>
-            <g class="map__planet map__planet--dead" data-world="ice" transform="translate(85 192)"><image data-href="assets/images/shell/world-ice.webp" x="-15" y="-15" width="30" height="30" /><image class="map__red" data-href="assets/images/shell/world-ice-taken.webp" x="-15" y="-15" width="30" height="30" /><circle class="map__rim" r="15" /><circle class="map__hit" r="22" /></g>
-            <g class="map__planet map__planet--dead" data-world="desert" transform="translate(172 46)"><image data-href="assets/images/shell/world-desert.webp" x="-16" y="-16" width="32" height="32" /><image class="map__red" data-href="assets/images/shell/world-desert-taken.webp" x="-16" y="-16" width="32" height="32" /><circle class="map__rim" r="16" /><circle class="map__hit" r="23" /></g>
-            <g class="map__planet map__planet--home" data-world="ocean" transform="translate(196 152)"><image data-href="assets/images/shell/world-ocean.webp" x="-18" y="-18" width="36" height="36" /><circle class="map__rim" r="18" /><circle class="map__shield" r="26" /></g>
-            <g class="map__hq" transform="translate(120 120)"><circle class="map__pulse" r="16" /><circle r="16" /><path d="M0 -10 8.7 5H-8.7Z" /></g>
-          </svg>
-        </div>
-      </figure>
-    </div>
-  </section>
+  <!-- Scene 03, the Satellite HQ, has no markup of its own: over the lesson's banner picture, the HQ speaks on
+       the narration bar below (js/shell/briefing.js) -->
 
   <!-- ============================== mission clearance, over the lesson's last screen (then the launch) -->
   <section id="clearance" class="hud hud--clear" hidden aria-live="polite">

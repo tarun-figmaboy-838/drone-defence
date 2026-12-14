@@ -2,7 +2,6 @@
  {
   "size": "desktop-1920x1080",
   "cut": {
-   "briefing": [],
    "narration": [],
    "lesson": [],
    "clearance": [],
@@ -16,10 +15,10 @@
   "narrationLines": 1,
   "gameStats": {
    "ratio": 1,
-   "fps": 60,
-   "worstMs": 40,
+   "fps": 60.3,
+   "worstMs": 30,
    "changes": 0,
-   "frames": 1321,
+   "frames": 1320,
    "mode": "play",
    "level": 0,
    "calls": 1,
@@ -29,13 +28,12 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 582,
+  "requests": 573,
   "ok": true
  },
  {
   "size": "laptop-1366x768",
   "cut": {
-   "briefing": [],
    "narration": [],
    "lesson": [],
    "clearance": [],
@@ -49,10 +47,10 @@
   "narrationLines": 1,
   "gameStats": {
    "ratio": 1,
-   "fps": 60,
-   "worstMs": 34,
+   "fps": 59.9,
+   "worstMs": 31,
    "changes": 0,
-   "frames": 1317,
+   "frames": 1322,
    "mode": "play",
    "level": 0,
    "calls": 1,
@@ -62,13 +60,12 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 582,
+  "requests": 573,
   "ok": true
  },
  {
   "size": "laptop-1280x720-150pct",
   "cut": {
-   "briefing": [],
    "narration": [],
    "lesson": [],
    "clearance": [],
@@ -82,10 +79,10 @@
   "narrationLines": 1,
   "gameStats": {
    "ratio": 1.5,
-   "fps": 60,
-   "worstMs": 32,
+   "fps": 59.9,
+   "worstMs": 30,
    "changes": 0,
-   "frames": 1321,
+   "frames": 1320,
    "mode": "play",
    "level": 0,
    "calls": 1,
@@ -95,13 +92,12 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 582,
+  "requests": 573,
   "ok": true
  },
  {
   "size": "tablet-1024x768",
   "cut": {
-   "briefing": [],
    "narration": [],
    "lesson": [],
    "clearance": [],
@@ -115,10 +111,10 @@
   "narrationLines": 1,
   "gameStats": {
    "ratio": 1.75,
-   "fps": 60,
-   "worstMs": 26,
+   "fps": 59.9,
+   "worstMs": 37,
    "changes": 0,
-   "frames": 1320,
+   "frames": 1319,
    "mode": "play",
    "level": 0,
    "calls": 1,
@@ -128,13 +124,12 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 582,
+  "requests": 573,
   "ok": true
  },
  {
   "size": "phone-landscape-844x390",
   "cut": {
-   "briefing": [],
    "narration": [],
    "lesson": [],
    "clearance": [],
@@ -149,9 +144,9 @@
   "gameStats": {
    "ratio": 1.75,
    "fps": 59.9,
-   "worstMs": 29,
+   "worstMs": 34,
    "changes": 0,
-   "frames": 1322,
+   "frames": 1321,
    "mode": "play",
    "level": 0,
    "calls": 1,
@@ -161,7 +156,7 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 582,
+  "requests": 573,
   "ok": true
  },
  {
@@ -177,6 +172,6 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 81
+  "requests": 73
  }
 ]

@@ -2,7 +2,7 @@
 
 One continuous mission that joins the angles lesson and the Three.js game:
 
-**Story intro → Virus invasion → Satellite HQ alert → Angle lesson (25 steps) → Mission clearance → Spaceship
+**Story intro → Virus invasion → Satellite HQ → Angle lesson (25 steps) → Mission clearance → Spaceship
 release → Drone defense (4 levels) → The Warden → Victory**
 
 It runs fully offline. Everything it loads is in this folder; there is no build step.
@@ -20,7 +20,7 @@ scripts serve the folder on your own computer only.
 
 | Address | What it does |
 |---|---|
-| `index.html?dev=1` | Adds a small DEV bar: Front, Story, HQ alert, Lesson step, Clearance, Game |
+| `index.html?dev=1` | Adds a small DEV bar: Front, Story, Satellite HQ, Lesson step, Clearance, Game |
 | `index.html?dev=1&start=lesson&step=12` | Jumps to a lesson step at load (0–24) |
 | `index.html?dev=1&start=clearance` | Straight to the clearance and Launch Mission |
 | `index.html?dev=1&start=game` | Straight to the game (its own DEV panel jumps to any level) |
@@ -47,7 +47,7 @@ The tests drive the real page in Chromium with Playwright for Python (`pip insta
 
 ```
 python3 tools/qa/baseline_parts.py    # the lesson and the game alone still work
-python3 tools/qa/smoke_flow.py        # front → story → HQ alert → lesson step 1
+python3 tools/qa/smoke_flow.py        # front → story → HQ → lesson step 1
 python3 tools/qa/lesson_walk.py       # all 25 steps answered for real → clearance → launch → play  (≈ 12 min)
 python3 tools/qa/smoke_launch.py      # clearance → Launch Mission → craft release → play
 python3 tools/qa/game_tour.py         # four levels, two meteor fields, the Warden, victory
