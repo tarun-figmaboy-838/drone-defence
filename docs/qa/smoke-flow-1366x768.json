@@ -10,5 +10,14 @@
  "frames": [
   "lesson"
  ],
- "storyStats": null
+ "storyStats": {
+  "ratio": 1,
+  "fps": 60,
+  "worstMs": 37,
+  "changes": 0,
+  "frames": 2737,
+  "t": 45,
+  "calls": 1,
+  "triangles": 1
+ }
 }
