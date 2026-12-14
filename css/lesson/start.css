@@ -1,0 +1,45 @@
+/* The start banner: the station in orbit, the title and the play button. */
+
+/* ---------------------------------------------------------------- the start banner: the satellite HQ in orbit,
+   drifting slowly, the big title above it and one big play button near the bottom */
+.start { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; overflow: hidden; background: rgb(3, 10, 36); }
+.start__pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(1.06);
+  animation: start-drift 20s ease-in-out infinite alternate; }
+@keyframes start-drift { from { transform: scale(1.06); } to { transform: scale(1.12) translateY(-1.2%); } }
+.start::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(2, 6, 24, .55) 100%); }
+.start { --play: clamp(110px, 16vmin, 170px); --play-bottom: max(6vh, 24px); }
+.start__play { position: absolute; z-index: 1; left: 0; right: 0; bottom: var(--play-bottom); margin: 0 auto; width: var(--play); aspect-ratio: 353 / 360; padding: 0; border: 0; border-radius: 50%;
+  background: none; cursor: pointer; filter: drop-shadow(0 0 10px rgba(160, 248, 255, .95)) drop-shadow(0 0 26px rgba(61, 220, 242, .7)) drop-shadow(0 12px 24px rgba(0, 0, 0, .45));
+  animation: play-breathe 2.2s ease-in-out infinite; }
+.start__play img { display: block; width: 100%; height: 100%; pointer-events: none; }
+@keyframes play-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.start__play:active { transform: scale(.93); animation: none; }
+.start__play:focus-visible { outline: 3px solid var(--holo); outline-offset: 10px; }
+.start.is-going { pointer-events: none; }
+/* the game title (Figma AI logo): drifts in like a ghost, then floats gently */
+.start__title { position: absolute; z-index: 1; top: max(3vh, 14px); left: 0; right: 0; width: min(94vw, 76vh, 820px); margin: 0 auto;
+  pointer-events: none; animation: ghost-in .9s cubic-bezier(.22, 1, .36, 1) .15s both; }
+.start__title img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .5)); animation: title-float 4s ease-in-out 1.1s infinite alternate; }
+@keyframes title-float { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+/* the play button glows: a soft aqua aura behind it that breathes */
+.start__play::before { content: ''; position: absolute; z-index: -1; inset: -34%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle closest-side, rgba(170, 250, 255, .95) 52%, rgba(61, 220, 242, .6) 66%, rgba(61, 220, 242, .18) 84%, rgba(61, 220, 242, 0) 100%);
+  animation: play-glow 2.2s ease-in-out infinite; }
+@keyframes play-glow { 0%, 100% { transform: scale(.88); opacity: .7; } 50% { transform: scale(1.08); opacity: 1; } }
+.start__note { position: absolute; z-index: 1; bottom: calc(var(--play-bottom) + var(--play) + 28px);   /* just above the play button */ left: 16px; right: 16px; margin: 0 auto; width: fit-content; max-width: calc(100% - 32px);
+  padding: 10px 18px; border-radius: 999px; background: rgba(3, 10, 36, .82); color: #fff; font: 600 clamp(16px, 2.4vmin, 22px) / 1.2 "Fredoka", system-ui, sans-serif; text-align: center; }
+.start.is-going .start__title { transition: opacity .35s ease-in; opacity: 0; }
+/* a slow connection: a soft loading ring in the middle until the picture and the title are in; then the picture
+   fades in and the title and the play button come in as usual */
+.start__pic { transition: opacity .6s ease; }
+.start.is-loading .start__pic { opacity: 0; }
+.start.is-loading .start__title, .start.is-loading .start__play { visibility: hidden; animation: none; }
+.start.is-loading::before { content: ''; position: absolute; z-index: 2; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%;
+  border: 4px solid rgba(127, 243, 255, .22); border-top-color: var(--holo); animation: start-spin .9s linear infinite, ring-in .3s ease .5s both; }
+@keyframes ring-in { from { opacity: 0; } }   /* shown only if loading takes a moment */
+/* Play tapped before the intro's pictures are in: a ring turns round the play button until they are */
+.start.is-waiting .start__play { animation: none; }
+.start.is-waiting .start__play::after { content: ''; position: absolute; inset: -12%; border-radius: 50%; pointer-events: none;
+  border: 5px solid rgba(255, 255, 255, .25); border-top-color: #ffffff; animation: start-spin .9s linear infinite; }
+@keyframes start-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .start__pic, .start__play, .start__play::before, .start__title, .start__title img { animation: none; } }

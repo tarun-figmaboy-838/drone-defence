@@ -1,0 +1,92 @@
+/* The narration bar at the top of the screen: the AI voice orb and the line it says. */
+
+/* ---------------------------------------------------------------- the narration bar (HUD, top of the screen)
+   A HUD panel of dark navy glass at the top of the hologram: its corners are cut off at 45°, and a cyan rim runs round
+   it (thicker at both ends of its top, like the tabs on a ship's display). The sentence is big and white,
+   from the left. The orb at its left is the voice's mouth: its bars move while the caption or a hint is spoken; the
+   sound button sits in its right end (hq.css) */
+.caption { --cut: 22px; --tab: 150px; position: relative; isolation: isolate; width: 100%; margin: 0; display: grid;
+  grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 18px; padding: 8px 80px 8px 20px;
+  min-height: calc(var(--cap-fs) * 2.5 + 16px); }
+/* the frame is two cut-out layers: the rim (the whole shape in light blue) and, 4px in from it, the glass. Their
+   corners are cut with clip-path, so the rim has no glow outside it (a glow would be cut off with it) */
+.caption::before, .caption::after { content: ''; position: absolute; z-index: -1; pointer-events: none; }
+.caption::before { inset: 0; background: linear-gradient(180deg, rgba(160, 248, 255, .95), rgba(127, 243, 255, .7) 40%, rgba(127, 243, 255, .5));
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+/* the glass: 4px in, so its cut corners are 2.3px shorter (4px × (2 − √2)) for the rim to stay 4px on them too; at
+   both ends of its top it steps 5px down, leaving the rim's tabs. Dark enough that the rim behind it does not show
+   through */
+.caption::after { --c: calc(var(--cut) - 2.3px); inset: 4px; background: linear-gradient(90deg, rgba(8, 24, 70, .97), rgba(8, 24, 70, .9));
+  clip-path: polygon(0 var(--c), calc(var(--c) - 5px) 5px, var(--tab) 5px, calc(var(--tab) + 5px) 0, calc(100% - var(--tab) - 5px) 0,
+    calc(100% - var(--tab)) 5px, calc(100% - var(--c) + 5px) 5px, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%,
+    var(--c) 100%, 0 calc(100% - var(--c))); }
+.caption h1 { --fs: var(--cap-fs); margin: 0; font: 500 var(--fs)/1.25 var(--font-ui); color: var(--board-text); letter-spacing: .005em; text-wrap: pretty; }
+/* a sentence is set on one line, a little smaller if it needs to be (dialogue.js: fit). One too long for one
+   line even then (a small window) runs on to a second line from the bar's full width, never split into two
+   short halves that leave the bar's right side empty */
+.caption h1.fit1 { font-size: calc(var(--fs) * .88); }
+.caption h1.fit2 { font-size: calc(var(--fs) * .78); }
+/* the bar keeps two lines' height (min-height above; the line stays plain text: a flex box would drop the spaces
+   between the word pieces), so a line that wraps does not move the drawing below; the line sits in its middle */
+.caption:has(h1:empty) { visibility: hidden; }
+/* Ghost animation: things appear like a hologram ghost, see-through and blurred, drifting up with a
+   faint echo trailing behind, then turning solid. The narration's words do it one by one, as the voice
+   says them (hints too); buttons, cards and labels do it as they come in. */
+.caption h1 .w { display: inline-block; opacity: 0; }
+.caption h1 .w.on { animation: ghost-word .55s cubic-bezier(.22, 1, .36, 1) both; }
+.caption h1 .w.now { animation: none; opacity: 1; }
+/* the words that carry the idea (terms and angle sizes) are gold, like the moving ray in the figures */
+.caption h1 .w.key { font-weight: 600; color: #ffd75e; text-shadow: 0 0 10px rgba(255, 197, 49, .35); }
+@keyframes ghost-word {
+  0% { opacity: 0; filter: blur(7px); transform: translateY(.45em) scale(1.05);
+    text-shadow: 0 .35em 0 rgba(127, 243, 255, .35), 0 .7em 0 rgba(127, 243, 255, .15); }
+  45% { opacity: .7; filter: blur(1.5px); text-shadow: 0 .12em 0 rgba(127, 243, 255, .3), 0 0 14px rgba(127, 243, 255, .8); }
+  100% { opacity: 1; filter: none; transform: none; text-shadow: 0 0 0 rgba(127, 243, 255, 0); } }
+@keyframes ghost-in {
+  0% { opacity: 0; filter: blur(10px); transform: translateY(14px) scale(.96); }
+  50% { opacity: .65; filter: blur(2px); }
+  100% { opacity: 1; filter: none; transform: none; } }
+.enter { animation: ghost-in .6s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+/* the voice: the co-pilot AI, a small glass orb. Colours swirl slowly inside it (cyan, indigo, violet), a
+   white waveform in its middle follows the voice, and while it talks the orb swells a little and glows */
+.voice { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 2.5px;
+  width: 50px; height: 50px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 58%, #0d2f78 0%, #071a4c 62%, #040d2e 100%);
+  box-shadow: 0 0 0 1.5px rgba(160, 248, 255, .55), 0 0 0 4px rgba(5, 14, 44, .85), 0 6px 16px rgba(2, 8, 30, .55), 0 0 20px rgba(61, 220, 242, .3);
+  transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), box-shadow .4s ease; }
+/* the swirl: a soft, blurred ring of colour turning slowly behind the waveform */
+.voice::before { content: ''; position: absolute; inset: -25%; z-index: -1; border-radius: 50%; opacity: .7; filter: blur(7px);
+  background: conic-gradient(from 20deg, #3ddcf2, #2f6dff 22%, #8a5cff 40%, #d06bff 52%, #3ddcf2 68%, #48f0d0 84%, #3ddcf2);
+  -webkit-mask: radial-gradient(circle, transparent 18%, #000 52%); mask: radial-gradient(circle, transparent 18%, #000 52%);
+  animation: orb-swirl 7s linear infinite; transition: opacity .4s ease; }
+@keyframes orb-swirl { to { transform: rotate(360deg); } }
+/* glass: a highlight at the top left and a soft darker rim */
+.voice::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 33% 24%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 26%),
+    radial-gradient(circle, rgba(4, 12, 44, 0) 60%, rgba(4, 12, 44, .45) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.caption.talking .voice { transform: scale(1.08);
+  box-shadow: 0 0 0 1.5px rgba(190, 252, 255, .85), 0 0 0 4px rgba(5, 14, 44, .85), 0 6px 16px rgba(2, 8, 30, .55), 0 0 30px rgba(61, 220, 242, .6), 0 0 54px rgba(138, 92, 255, .3); }
+.caption.talking .voice::before { opacity: 1; }
+/* the waveform: small white bars with a glow; at rest a calm little wave */
+/* each bar is 22px tall and squeezed to its height (--h, in px): it is stretched, never laid out again, so it
+   moves smoothly on a slow computer */
+.voice i { position: relative; z-index: 1; width: 3px; height: 22px; border-radius: 2px; background: #ffffff;
+  box-shadow: 0 0 5px rgba(255, 255, 255, .9), 0 0 10px rgba(127, 243, 255, .75);
+  transform: scaleY(calc(var(--h, 4) / 22)); transition: transform .25s ease; }
+.voice i:nth-child(1), .voice i:nth-child(7) { --h: 3; }
+.voice i:nth-child(2), .voice i:nth-child(6) { --h: 4; }
+.voice i:nth-child(3), .voice i:nth-child(5) { --h: 6; }
+.voice i:nth-child(4) { --h: 7; }
+.caption.talking .voice i { animation: talk .42s ease-in-out infinite alternate; }
+.caption.talking .voice i:nth-child(1), .caption.talking .voice i:nth-child(7) { --amp: 7; animation-delay: -.3s; }
+.caption.talking .voice i:nth-child(2), .caption.talking .voice i:nth-child(6) { --amp: 12; animation-delay: -.1s; }
+.caption.talking .voice i:nth-child(3), .caption.talking .voice i:nth-child(5) { --amp: 17; animation-delay: -.25s; }
+.caption.talking .voice i:nth-child(4) { --amp: 21; animation-delay: -.05s; }
+@keyframes talk { from { transform: scaleY(calc(4 / 22)); } to { transform: scaleY(calc(var(--amp, 16) / 22)); } }
+@media (prefers-reduced-motion: reduce) { .voice::before { animation: none; } .caption.talking .voice { transform: none; } }
+/* lip sync: while the recorded voice plays, each bar's height follows the sound (--lv, 0..1) */
+.lipsync .caption .voice i { animation: none; transform: scaleY(calc((4 + var(--lv, 0) * 18) / 22)); transition: transform 60ms linear; }
+/* praise: the line glows green-gold while it is said */
+.caption[data-mood="praise"] h1 { color: #e6ff9a; text-shadow: 0 0 14px rgba(212, 255, 122, .55); }

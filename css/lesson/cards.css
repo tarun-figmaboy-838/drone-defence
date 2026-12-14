@@ -1,0 +1,405 @@
+/* Question cards, the title, the hexagon bursts. */
+
+/* ---------------------------------------------------------------- question cards: hologram panels */
+/* A card is a panel of the hologram: dark navy glass with a thin cyan edge, a soft cyan glow, and a cyan corner mark
+   at its top left and bottom right. The glass is drawn behind the card (::before), so it can fade away on its own
+   while the drawing stays (the right card found, its drawing carries on onto the stage); the corner marks are drawn
+   over it (::after) */
+.cards { height: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); align-items: center; gap: clamp(12px, 1.8vw, 24px); padding: 4px; }
+.cards > span { display: grid; min-height: 0; aspect-ratio: 4 / 3; max-height: 100%; align-self: center; }
+.qcard-wrap { min-height: 0; display: grid; }
+.qcard, .tcard { isolation: isolate; border: 0; border-radius: 12px; background: none; --mark: var(--holo); }
+.qcard::before, .tcard::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: var(--board); box-shadow: var(--board-edge); transition: opacity .4s ease, box-shadow .3s ease, filter .25s ease; }
+/* the corner marks: two short lines meeting at the top left corner and two at the bottom right, 6px in (--mark:
+   their colour: cyan, green once right, red once wrong) */
+.qcard::after, .tcard::after { content: ''; position: absolute; inset: 6px; pointer-events: none; transition: opacity .3s ease;
+  background: linear-gradient(var(--mark), var(--mark)) left top / 16px 2.5px, linear-gradient(var(--mark), var(--mark)) left top / 2.5px 16px,
+    linear-gradient(var(--mark), var(--mark)) right bottom / 16px 2.5px, linear-gradient(var(--mark), var(--mark)) right bottom / 2.5px 16px;
+  background-repeat: no-repeat; }
+.qcard { position: relative; display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; padding: 10px; cursor: pointer;
+  transition: transform .2s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease, opacity .2s ease; }
+@media (hover: hover) { .qcard:hover:not(.is-right):not(.is-wrong):not(.is-off) { transform: translateY(-4px); }
+  .qcard:hover:not(.is-right):not(.is-wrong):not(.is-off)::before { box-shadow: inset 0 0 0 1.5px var(--holo), 0 0 28px rgba(61, 220, 242, .4); } }
+.qcard:active:not(.is-right):not(.is-wrong) { transform: translateY(2px) scale(.98); transition-duration: 60ms; }
+.qcard:focus-visible { outline: 3px solid var(--holo); outline-offset: 5px; }
+.qcard__mini { position: relative; min-height: 0; overflow: visible; }
+/* right: its edge and corner marks turn green and it glows; wrong: they turn red and it fades */
+.qcard.is-right { cursor: default; animation: pop 420ms ease-out; }
+.qcard.is-right, .tcard.is-right { --mark: #a6ec3c; }
+.qcard.is-right::before, .tcard.is-right::before { box-shadow: inset 0 0 0 2.5px #a6ec3c, 0 0 32px rgba(166, 236, 60, .55); }
+.qcard.is-wrong { cursor: default; --mark: #ff7a6b; }
+.qcard.is-wrong::before { box-shadow: inset 0 0 0 2.5px #ff7a6b, 0 0 20px rgba(255, 122, 107, .35); }
+.qcard.is-off { cursor: default; }
+/* a card out of play steps back: its drawing fades and its glass turns darker */
+.qcard > *, .tcard > * { transition: opacity .25s ease; }
+.qcard.is-wrong > *, .qcard.is-off > *, .tcard.is-dim > * { opacity: .5; }
+.qcard.is-wrong.is-showing > * { opacity: 1; }   /* while its mistake is shown on it (steps.js: adjacentQ) */
+.qcard.is-off::before, .tcard.is-dim::before { filter: saturate(.8) brightness(.8); }
+.qcard.is-off::after, .qcard.is-wrong:not(.is-showing)::after, .tcard.is-dim::after { opacity: .5; }
+/* an angle's see-through orange would turn grey on the blue glass (orange and blue mix to grey): on a card its angles
+   are filled more solidly, so they keep their colour; off the card (its glass gone) they are as on the stage. A
+   pair's sizes on a card are in the strong shades of their colours, as its angles are (steps.js: joinFig) */
+:is(.cards:not(.unframed) .qcard__mini, .tcard__mini, .swcard__fig, .rcard:not(.is-bare) .rcard__fig) [fill="rgba(255, 159, 28, .5)"] { fill: rgba(255, 166, 44, .88); }
+:is(.cards:not(.unframed) .qcard__mini, .tcard__mini, .swcard__fig, .rcard:not(.is-bare) .rcard__fig) [fill="rgba(255, 159, 28, .78)"] { fill: rgba(255, 166, 44, .96); }
+:is(.cards:not(.unframed) .qcard__mini, .tcard__mini, .swcard__fig, .rcard:not(.is-bare) .rcard__fig) [fill="rgba(61, 220, 242, .46)"] { fill: rgba(72, 226, 246, .66); }
+:is(.qcard__mini, .tcard__mini, .swcard__fig, .rcard__fig) [fill^="rgba("] { transition: fill .4s ease; }
+/* the right card found: the others are gone and it sits in the middle of the row */
+.cards.solved > span:not(.kept) { visibility: hidden; }
+.cards.solved > span.kept { grid-column: 2; grid-row: 1; }
+/* its glass and corner marks fade (the figure stays), then it fills the stage: the figure carries on into the next idea */
+.cards.unframed .qcard.is-right { box-shadow: none; animation: none; transition: box-shadow .4s ease; }
+.cards.unframed .qcard.is-right::before, .cards.unframed .qcard.is-right::after { opacity: 0; }
+.cards.unframed .qcard:focus-visible { outline: none; }
+.cards.fill { grid-template-columns: minmax(0, 1fr); padding: 0; }
+.cards.fill > span:not(.kept) { display: none; }
+.cards.fill > span.kept { grid-column: 1; grid-row: 1; aspect-ratio: auto; height: 100%; align-self: stretch; }
+.cards.fill .qcard { padding: 0; }
+
+/* ---------------------------------------------------------------- angle types: three angles, each with a list of types */
+.tcards { height: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: clamp(12px, 1.8vw, 24px); padding: 4px; }
+.tcards > span { display: grid; min-height: 0; }
+.tcard { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: 10px; min-height: 0; padding: 10px 10px 66px;   /* room under the list for its options */
+  transition: box-shadow .25s ease, opacity .25s ease, transform .3s ease; }
+.tcard__mini { position: relative; min-height: 0; }
+/* while a list is open its card is in focus: the other cards step back */
+.tcard.is-dim { transform: scale(.96); }
+/* while the angles are drawn, their lists wait out of sight (they keep their room, so nothing moves when they come) */
+.tcards .pick { transition: opacity .45s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.tcards.is-forming .pick { visibility: hidden; opacity: 0; transform: translateY(10px) scale(.9); }
+
+/* ---------------------------------------------------------------- the panel beside the figure: the opposite
+   angles, finding all four, the proof */
+/* A board, not a card: a pane of the lesson's frosted glass (as the narration bar), light text on it, so the maths
+   reads first. A rim of light round it, a shadow under it; as narrow as its lines, so the drawing keeps the room. Its lines are rows with a fine rule between them and no box round any of them (one board, one
+   layer): the line in play is the one whose socket is rimmed in gold, with its choices under it. A line still to come
+   waits out of sight */
+.side-col { display: grid; justify-items: center; row-gap: 20px; }
+.eqs { position: relative; display: grid; grid-template-columns: max-content; width: fit-content; max-width: 100%; margin: 0 auto; padding: 10px; border-radius: 22px;
+  background: var(--board); -webkit-backdrop-filter: var(--board-blur); backdrop-filter: var(--board-blur); box-shadow: var(--board-edge), var(--board-shadow); }
+.eqs__row { position: relative; grid-column: 1 / -1; display: grid; align-items: center; padding: 12px 20px; border-radius: 14px;
+  transition: opacity .3s ease; }
+.eqs__row + .eqs__row { margin-top: 8px; }
+/* the fine rule between two rows */
+.eqs__row + .eqs__row::before { content: ''; position: absolute; left: 20px; right: 20px; top: -5px; height: 2px; border-radius: 1px; background: var(--board-rule); }
+/* a row that has not come in yet holds no room, but still sets the panel's width (reveal() in steps.js) */
+.eqs .eqs__row.is-later { visibility: hidden; max-height: 0; margin-top: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; }
+.eqs .o { color: var(--on-orange); }
+.eqs .a { color: var(--on-aqua); }
+.eqs .g { color: var(--on-green); }
+.eqs .op { color: var(--board-soft); }
+
+/* the panel in a helper drone's light (main.js dronePanel), as the swipe game's sides: the drone hovers over the
+   panel (it takes its own room at the top, --top) and its light falls behind the lines, wider than them, as bright
+   as the game's. No box: the board's glass and rim go; the lines get a dark
+   outline so they read on the light. It comes in as in the game: the drone flies in from the right, its light
+   unfolds down from its lens, then the lines flicker in one after another */
+.dpanel { --hc: 92 226 248; --dw: clamp(64px, 7.5vw, 112px); --gap: 14px; --top: calc(var(--dw) * .603 + var(--gap));
+  position: relative; display: grid; justify-items: center; padding-top: var(--top); }
+.dpanel > :not(.dpanel__beam):not(.dpanel__drone) { position: relative; z-index: 1; }
+.dpanel .eqs { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.dpanel .eqs__row { text-shadow: 0 0 2px var(--ink), 0 0 2px var(--ink), 0 2px 0 var(--ink); }
+.dpanel .eqs__row + .eqs__row::before { background: rgba(127, 243, 255, .14); }
+.dpanel__drone { position: absolute; left: 50%; top: 0; z-index: 2; width: var(--dw); margin-left: calc(var(--dw) / -2); pointer-events: none;
+  animation: dpanel-fly .7s cubic-bezier(.22, 1, .36, 1) both; }
+.dpanel__drone img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgba(2, 6, 32, .5)); }
+@keyframes dpanel-fly { from { transform: translate(50vw, -40px) rotate(-16deg); } }
+.dpanel__beam { position: absolute; left: -10%; right: -10%; top: calc(var(--top) - var(--gap) - 4px); bottom: -18px; z-index: 0; pointer-events: none;
+  opacity: .85; transform-origin: 50% 0; mix-blend-mode: screen; filter: blur(5px); animation: dpanel-beam .38s ease-out .6s backwards; }
+.dpanel__beam::before { content: ''; position: absolute; inset: 0;
+  clip-path: polygon(calc(50% - var(--dw) * .1) 0, calc(50% + var(--dw) * .1) 0, 100% 100%, 0 100%);
+  background: radial-gradient(ellipse 42% 5% at 50% 100%, rgb(var(--hc) / .6), transparent),
+    radial-gradient(ellipse 62% 100% at 50% 0, rgb(var(--hc) / .62), rgb(var(--hc) / .22) 45%, rgb(var(--hc) / .07)); }
+@keyframes dpanel-beam { from { opacity: 0; transform: scaleY(0); } }
+.view.is-side > .custom:has(> .dpanel) { animation: none; }       /* (the drone brings it: the panel does not slide in) */
+.view.is-side .dpanel .eqs__row { animation: dpanel-row .46s ease-out backwards; animation-delay: calc(var(--i, 0) * 90ms + 900ms); }
+@keyframes dpanel-row { 0% { opacity: 0; } 45% { opacity: .8; } 62% { opacity: .35; } 100% { opacity: 1; } }
+.is-tall .dpanel { --dw: 52px; --gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .dpanel__drone, .dpanel__beam, .view.is-side .dpanel .eqs__row { animation: none; } }
+
+/* an angle's name as a game piece: a rounded tile in the angle's colour, lit from the top (a light face, a darker lip
+   under it, a dark ring), its name in ink */
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 2.7em; height: 1.62em; padding: 0 .45em .08em; border-radius: .45em;
+  font: 600 1em/1 var(--font-math); letter-spacing: .01em; white-space: nowrap;
+  background: linear-gradient(180deg, var(--c1), var(--c2));
+  box-shadow: 0 0 0 2px var(--ink), inset 0 -3px 0 var(--c3), inset 0 2px 0 rgba(255, 255, 255, .45); }
+.eqs .chip { color: var(--ink); }
+.chip.o { --c1: #ffd48a; --c2: #ffab45; --c3: #e07f1c; }
+.chip.a { --c1: #b5f8ff; --c2: #5cdcf3; --c3: #23a8cc; }
+.chip.is-in { animation: chip-in .45s cubic-bezier(.34, 1.56, .64, 1); }   /* it drops into its place */
+@keyframes chip-in { from { transform: scale(.6); } }
+
+/* a row of the opposite angles, [∠1] ⟷ [?], or of finding all four, [∠2] = [?] (with the sizes it could be under it,
+   while it is in play) */
+.eqs__row.pair { display: flex; flex-direction: column; align-items: center; padding: 16px 24px; }
+.pair__eq { display: flex; align-items: center; justify-content: center; gap: 16px;
+  font: 600 clamp(24px, 1rem + 1.1vw, 34px)/1 var(--font-math); color: var(--board-text); }
+/* where the answer goes: a socket sunk into the glass, a ? waiting in it, rimmed in gold while it is in play. A wrong
+   answer shows in it in red for a moment */
+.pair__slot { display: inline-flex; align-items: center; justify-content: center; min-width: 2.7em; height: 1.62em; padding: 0 .45em .08em; border-radius: .45em; white-space: nowrap;
+  color: rgba(255, 255, 255, .55); background: rgba(6, 4, 36, .32); box-shadow: inset 0 3px 6px rgba(2, 2, 20, .45), inset 0 0 0 1.5px rgba(255, 255, 255, .22);
+  transition: color .2s ease, box-shadow .2s ease; }
+.eqs__row.is-focus .pair__slot { color: var(--on-orange); box-shadow: inset 0 3px 6px rgba(2, 2, 20, .45), inset 0 0 0 2.5px #ffc21a, 0 0 12px rgba(255, 190, 40, .55); }
+.eqs__row .pair__slot.is-wrong { color: #ff8a7a; box-shadow: inset 0 3px 6px rgba(2, 2, 20, .45), inset 0 0 0 2.5px #ff6b5e; }
+.pair__slot.is-filled { background: none; box-shadow: none !important; }
+.pair__val { display: inline-block; min-width: 2.7em; text-align: center; }   /* a size: as wide as a socket, so the = signs line up */
+/* the link between the two angles of a pair: an arrow both ways (each is opposite the other); lit in their colour
+   once the pair is found */
+.pair__link { width: 1.9em; height: .6em; flex: none; overflow: visible; fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  transition: stroke .3s ease, filter .3s ease; }
+.eqs__row.is-focus .pair__link { stroke: rgba(255, 255, 255, .8); }
+.eqs__row.pair.is-right.o .pair__link { stroke: var(--on-orange); }
+.eqs__row.pair.is-right.a .pair__link { stroke: var(--on-aqua); }
+.pair__opts { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+.pair__opt.pill { --cap: 22px; height: 46px; min-width: 76px; padding: 0 calc(var(--cap) + 2px) 3px; font-size: 19px; }
+.pair__opt:disabled { opacity: .55; }
+.eqs.pairs .eqs__row.pair:not(.is-focus) .pair__opts { visibility: hidden; max-height: 0; margin-top: 0; overflow: hidden; }   /* only the row in play shows its choices (the others' still set the panel's width, so it never changes) */
+.eqs__row.pair.is-given { padding-bottom: 12px; }
+
+/* the proof: each line an equation, centred under the drone, in the middle of its light. Each line comes in as it is
+   said, and the lines before it stay as clear, so the whole proof can be read; the last line, the result, turns
+   green and pops, as an answer (with no box round it and no line under it) */
+.eqs.proof { grid-template-columns: max-content; }
+/* the proof is what the screen is about, not the drawing: its lines are big, and the drawing takes the room left beside
+   it (a short window shrinks the whole panel to fit: main.js sidePad) */
+.proof .eqs__row { display: flex; justify-content: center; column-gap: 18px; padding: 14px 28px; }
+.proof .eqs__l, .proof .eqs__r, .proof .eqs__is { display: flex; align-items: center; gap: .32em; white-space: nowrap;
+  font: 600 clamp(24px, 1rem + 1.75vw, 44px)/1.15 var(--font-math); }
+.proof .eqs__l { grid-column: 1; justify-self: end; }
+.proof .eqs__is { grid-column: 2; }
+.proof .eqs__r { grid-column: 3; justify-self: start; }
+.proof .eqs__row.is-right .eqs__is { color: var(--on-green); }
+.proof .eqs__row.is-right .eqs__l, .proof .eqs__row.is-right .eqs__r { animation: proved .6s ease-out both; }
+@keyframes proved { 40% { transform: scale(1.12); } }
+/* a term that cancels is struck out */
+.eqs .cut { position: relative; opacity: .75; transition: opacity .3s ease .2s; }      /* struck out, still readable */
+.eqs .faint { opacity: .75; transition: opacity .4s ease .3s; }   /* a sign that goes with a cancelled term */
+.eqs .cut::after { content: ''; position: absolute; left: -3px; right: -3px; top: 50%; height: 3px; border-radius: 2px; background: #ff7a6b; transform-origin: left; animation: strike .45s ease-out both; }
+@keyframes strike { from { transform: scaleX(0); } }
+
+/* the list: a capsule that says the type chosen (Choose until then); tapped, the three types open below it
+   as buttons (gold capsules, the blue glass's opposite) in a row on a pane of glass; a wrong one turns red and is crossed out */
+.pick { position: relative; justify-self: center; }
+.pick__btn { min-width: 168px; }
+.pick__btn .ico { width: 20px; height: 20px; fill: none; transition: transform .2s ease; }
+.pick.is-open .pick__btn .ico { transform: rotate(180deg); }
+.pick__btn.is-right .ico { display: none; }
+.pick__menu { position: absolute; z-index: 6; left: 50%; top: calc(100% + 14px); display: flex; gap: 8px; width: max-content; padding: 10px;
+  border-radius: 20px; background: var(--board); -webkit-backdrop-filter: var(--board-blur); backdrop-filter: var(--board-blur); box-shadow: var(--board-edge), var(--board-shadow);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -10px) scale(.8); transform-origin: 50% 0;
+  transition: opacity .14s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1), visibility 0s linear .3s; }
+.pick.is-open .pick__menu { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); transition-delay: 0s; }
+/* the options pop in one after another */
+.pick.is-open .pick__opt { animation: opt-in .38s cubic-bezier(.34, 1.56, .64, 1) both; animation-delay: calc(var(--i, 0) * 55ms + 40ms); }
+@keyframes opt-in { from { opacity: 0; transform: translateY(-6px) scale(.6); } }
+.pick__opt.pill { --cap: 22px; height: 46px; min-width: 76px; padding: 0 calc(var(--cap) + 2px) 3px; font-size: 19px; }
+.pick__opt .v { white-space: nowrap; }
+.pick__opt.is-wrong { text-decoration: line-through; }
+/* a list that opens upwards (pick--up): the answers stand above the capsule */
+.pick--up .pick__menu { top: auto; bottom: calc(100% + 14px); transform: translate(-50%, 10px) scale(.8); transform-origin: 50% 100%; }
+.pick--up.is-open .pick__menu { transform: translate(-50%, 0) scale(1); }
+/* the total of a sum chosen in the sum itself, 52° + 38° = [? ▾] (steps.js: addUp, pickGroup slot). The ? is a slot
+   sunk into the sum's glass, lit gold, as tall as the row; it glows softly while it waits for a tap. Tapped, it turns
+   aqua and the totals open in a row of keys under the sum, centred under the whole sum, the keys as big as its
+   numbers. A wrong total: the slot shakes red and the key is crossed out. The right one: the slot melts into the sum, its total in the sum's green, as the next
+   screen shows it */
+/* the keys are placed under the whole sum, in room kept for them under it from the start (the drawing is laid out
+   above that room, so nothing moves when they open and they are never cut off by the screen's edge) */
+.readout:has(> .pick--slot) { position: relative; margin-bottom: calc(1.5em + 40px); }
+.pick--slot { position: static; justify-self: auto; }
+.pick--slot .pick__btn { display: inline-flex; align-items: center; justify-content: center; gap: .18em; min-width: 2.8em; height: 1.42em; padding: 0 .38em 0 .5em;
+  border: 0; border-radius: .34em; cursor: pointer; font: 600 1.06em/1 var(--font-math); color: var(--on-orange);
+  background: rgba(6, 4, 36, .32);
+  box-shadow: inset 0 0 0 2.5px #f0a800, inset 0 4px 7px rgba(2, 2, 20, .45), 0 0 14px rgba(255, 190, 40, .5);
+  transition: color .2s ease, background .3s ease, box-shadow .3s ease, padding .3s ease, min-width .3s ease;
+  animation: slot-wait 1.8s ease-in-out infinite; }
+@keyframes slot-wait { 50% { box-shadow: inset 0 0 0 2.5px #ffc21a, inset 0 4px 7px rgba(2, 2, 20, .45), 0 0 24px rgba(255, 190, 40, .85); } }
+.pick--slot .pick__btn .v { font-size: 1.12em; }
+.pick--slot .pick__btn.is-right .v { font-size: 1em; }
+.pick--slot .pick__btn .ico { width: .56em; height: .56em; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .pick--slot .pick__btn:hover:not(:disabled) { background: rgba(255, 190, 40, .22); } }
+.pick--slot .pick__btn:active:not(:disabled) { scale: .96; }
+.pick--slot .pick__btn:focus-visible { outline: 3px solid var(--holo); outline-offset: 4px; }
+.pick--slot.is-open .pick__btn { animation: none; color: var(--on-aqua);
+  box-shadow: inset 0 0 0 2.5px var(--on-aqua), inset 0 4px 7px rgba(2, 2, 20, .45), 0 0 16px rgba(61, 220, 242, .55); }
+.pick--slot .pick__btn.is-wrong { animation: shake .4s ease; color: #ff8a7a;
+  box-shadow: inset 0 0 0 2.5px #ff6b5e, inset 0 4px 7px rgba(2, 2, 20, .45), 0 0 14px rgba(255, 106, 79, .5); }
+.pick--slot .pick__btn.is-right { animation: none; min-width: 0; padding: 0 .08em; cursor: default; color: var(--on-green);
+  background: transparent; box-shadow: none; }
+/* the totals: a row of keys under the sum, centred under it, each a chunky gold key (the blue glass's opposite, as
+   the lists' capsules) that sinks as it is pressed */
+.pick--slot .pick__menu { top: calc(100% + 10px); gap: 12px; padding: 12px; border-radius: 20px; }
+.pick--slot .pick__opt { min-width: 2.6em; height: 1.5em; padding: 0 .42em 3px; border: 0; border-radius: .34em; cursor: pointer;
+  font: 600 1em/1 var(--font-math); color: #4a2600;
+  background: linear-gradient(180deg, #ffe36e, #ffc21a 55%, #f4a50c);
+  box-shadow: 0 0 0 2.5px var(--ink), inset 0 2px 0 rgba(255, 255, 255, .6), inset 0 -4px 0 rgba(176, 92, 0, .45), 0 5px 0 #8a4a00, 0 9px 14px rgba(2, 6, 32, .45);
+  transition: translate .12s ease, box-shadow .12s ease, filter .12s ease; }
+@media (hover: hover) { .pick--slot .pick__opt:hover:not(:disabled) { translate: 0 -2px; filter: brightness(1.1); } }
+.pick--slot .pick__opt:active:not(:disabled) { translate: 0 4px; box-shadow: 0 0 0 2.5px var(--ink), inset 0 2px 0 rgba(255, 255, 255, .6), inset 0 -4px 0 rgba(176, 92, 0, .45), 0 1px 0 #8a4a00, 0 3px 6px rgba(2, 6, 32, .45); }
+.pick--slot .pick__opt:focus-visible { outline: 3px solid var(--holo); outline-offset: 3px; }
+.pick--slot .pick__opt.is-wrong { cursor: default; text-decoration: none; opacity: .85; color: #ffe3de; text-shadow: 0 0 2px var(--ink), 0 0 2px var(--ink), 0 2px 0 var(--ink);
+  background: linear-gradient(180deg, #e8685b, #b8362e); box-shadow: 0 0 0 2.5px var(--ink), inset 0 2px 0 rgba(255, 255, 255, .3), 0 1px 0 #5a130f; translate: 0 4px; }
+/* crossed out by one clean stroke (a line through the outlined numbers would blur them) */
+.pick--slot .pick__opt .v { position: relative; }
+.pick--slot .pick__opt.is-wrong .v::after { content: ''; position: absolute; left: -.12em; right: -.12em; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px;
+  background: #fff; box-shadow: 0 0 0 1.5px var(--ink); rotate: -8deg; }
+/* the hint hand on a list's capsule (steps.js: pickGroup hint), as on the drawings: it comes in after a moment, its
+   fingertip on the capsule, and taps it, a ring pulsing out from under the finger at each tap */
+.pick--slot .pick__btn { position: relative; }
+.taphand { position: absolute; z-index: 4; left: 60%; top: 56%; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+.taphand.is-on { opacity: 1; transition: opacity .4s ease .6s; }
+.taphand img { position: absolute; left: 0; top: 6px; width: 42px; max-width: none; height: auto; translate: -20.7% 0; transform-origin: 20.7% 0;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45)); animation: hand-tap 1.4s ease-in-out infinite; }
+.taphand i { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; opacity: 0;
+  background: rgba(255, 224, 102, .18); box-shadow: inset 0 0 0 2.5px #ffe066; animation: hand-ripple 1.4s ease-out infinite; }
+
+/* ---------------------------------------------------------------- swiping pairs to their side (steps.js: sortPairs)
+   A card game: the pile of cards in the middle, the two holders at the sides (complementary on the left in teal,
+   supplementary on the right in tangerine), each with two places for its cards. The holders are solid, bright
+   colours (no neon), so they stand out clearly from the dark hall; a card is a hologram panel in the recall cards'
+   style (dark navy with a faint honeycomb, a cyan rim and a cyan mark in each corner, 840 x 623 in shape) with the
+   pair on it, its two angles and its sum, and nothing else. Everything is as big as the room allows
+   (container units): the card takes the middle, the holders the rest, and a card in a holder is the same card made
+   smaller (its contents are sized by its own width) */
+.swipe { container-type: size; height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: center; column-gap: clamp(12px, 2cqw, 36px); padding: 4px;
+  --cw: min(38cqw, calc((100cqh - 40px) * 1.348), 540px); }
+/* the pile: the top card in front, the cards under it fanned out, a little lower, smaller and turned (--d: how deep,
+   --fan: how far turned), only three seen */
+.swipe__deck { position: relative; width: var(--cw); height: calc(var(--cw) / 1.348 + 34px); touch-action: none; }
+.swcard { container-type: inline-size; position: absolute; left: 0; top: 0; width: var(--cw); aspect-ratio: 840 / 623; display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  padding: 7% 8% 6.5%; color: #fff; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: none;
+  border-radius: 4.5% / 6.1%;
+  background: radial-gradient(90% 80% at 50% 45%, rgba(3, 12, 38, 0), rgba(2, 8, 28, .5)), linear-gradient(rgba(3, 12, 38, .88), rgba(3, 12, 38, .88)),
+    var(--hex) 0 0 / 24.25px 42px, rgb(3, 12, 38);
+  box-shadow: inset 0 0 0 2px #6ff2ff, inset 0 0 12px rgba(61, 220, 242, .35), 0 0 10px rgba(61, 220, 242, .45);
+  filter: drop-shadow(0 12px 16px rgba(2, 6, 32, .55));
+  transform: translateY(calc(var(--d, 0) * 12px)) rotate(var(--fan, 0deg)) scale(calc(1 - var(--d, 0) * .06)); transform-origin: 50% 100%;
+  transition: transform .45s cubic-bezier(.34, 1.4, .64, 1), opacity .3s ease, filter .3s ease; }
+.swcard > * { pointer-events: none; transition: opacity .35s ease; }
+/* its corner marks: a short cyan L in each corner, a little in from the rim */
+.swcard::before { content: ''; position: absolute; inset: 4.6% 3.4%; pointer-events: none; filter: drop-shadow(0 0 3px rgba(61, 220, 242, .8));
+  --m: #8ff6ff; --l: linear-gradient(var(--m), var(--m));
+  background: var(--l) left top / 8% 4px, var(--l) left top / 4px 10.8%, var(--l) right top / 8% 4px, var(--l) right top / 4px 10.8%,
+    var(--l) left bottom / 8% 4px, var(--l) left bottom / 4px 10.8%, var(--l) right bottom / 8% 4px, var(--l) right bottom / 4px 10.8%;
+  background-repeat: no-repeat; }
+.swcard.is-kept::before { --m: #6ff2ff; background-size: 8% 2px, 2px 10.8%, 8% 2px, 2px 10.8%, 8% 2px, 2px 10.8%, 8% 2px, 2px 10.8%; }
+/* the cards under the top one show only their card; a card's pair comes in as it rises to the top */
+.swcard:not(.is-top):not(.is-kept) > * { opacity: 0; }
+
+/* it glows round its own rounded edge (a glow of the card's shape, not a ring of its own): aqua when it has the
+   keyboard's focus, red when it went to the wrong side */
+.swcard:not(.is-top):not(.is-kept) { filter: drop-shadow(0 8px 12px rgba(2, 6, 32, .5)) brightness(calc(1 - var(--d, 0) * .18)); }
+.swcard[style*="--d: 3"], .swcard[style*="--d: 4"] { opacity: 0; }
+.swcard.is-top:focus-visible { filter: drop-shadow(0 12px 16px rgba(2, 6, 32, .55)) drop-shadow(0 0 3px var(--holo)) drop-shadow(0 0 14px rgba(127, 243, 255, .7)); }
+.swcard.is-drag { cursor: grabbing; transition: opacity .3s ease; }
+.swcard.is-wrong { filter: drop-shadow(0 12px 16px rgba(2, 6, 32, .55)) drop-shadow(0 0 4px #ff7a6b) drop-shadow(0 0 18px rgba(255, 122, 107, .8)); }
+.swcard__fig { position: relative; min-height: 0; margin: 2% 4% 0; }
+.swcard__sum { display: flex; align-items: baseline; justify-content: center; gap: .26em; white-space: nowrap;
+  font: 600 8.4cqw/1.1 var(--font-math); letter-spacing: .01em; text-shadow: 0 0 2px var(--ink), 0 0 2px var(--ink), 0 2px 0 var(--ink); }
+.swcard__sum .a { color: #a8f6ff; }
+.swcard__sum .o { color: #ffc46b; }
+.swcard__sum .op { color: rgba(255, 255, 255, .8); }
+.swcard__tot { display: none; gap: .26em; color: #d4ff7a; }
+/* collected: it fills its place in the holder; its angles stay (without their sizes) and its total comes in */
+.swcard.is-kept { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; transform: none; transition: none; cursor: default; filter: drop-shadow(0 4px 8px rgba(2, 6, 32, .5)); }
+.swcard.is-kept .swcard__sum { font-size: max(11px, 9.6cqw); }
+/* the hint hand on the top card (steps.js: sortPairs): it lands on the middle of the card, presses it, and goes
+   with the card as it is swiped to one side and the other */
+.swhand { position: absolute; z-index: 3; left: 50%; top: 44%; width: 12cqw; height: auto; translate: -20.7% 0; pointer-events: none;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .45)); opacity: 0; scale: 1.3; transition: opacity .25s ease, scale .32s cubic-bezier(.34, 1.56, .64, 1); }
+.swhand.is-on { opacity: 1; scale: .92; }
+/* it lands: a green glow round it fades out (no ring stays) and its total comes in */
+.swcard.is-in { animation: kept-glow 1s ease-out; }
+@keyframes kept-glow {
+  from { filter: drop-shadow(0 4px 8px rgba(2, 6, 32, .5)) drop-shadow(0 0 16px rgba(166, 236, 60, .95)); }
+  to { filter: drop-shadow(0 4px 8px rgba(2, 6, 32, .5)) drop-shadow(0 0 0 rgba(166, 236, 60, 0)); }
+}
+.swcard.is-in .swcard__tot { display: inline-flex; animation: chip-in .45s cubic-bezier(.34, 1.56, .64, 1); }
+/* a place too small for the drawing to read (a phone's): the card shows its sum alone, bigger. In a holder on any
+   laptop or desktop the card keeps its two angles over its sum */
+@container (max-width: 100px) {
+  .swcard__fig { display: none; }
+  .swcard.is-kept .swcard__sum { font-size: 11cqw; align-self: center; }
+  .swcard { grid-template-rows: auto; align-content: center; }
+}
+/* a side of the game: a helper drone (Figma AI art, assets/ui/drone/) hovering at its top and the column of light
+   it shines down, in its side's own colour (aqua for complementary, tangerine for supplementary: the lesson's cool
+   colour and its warm one). There is no box: the light is the holder. The side's name is written at the top of the
+   light, and the light has room for two cards, one under the other (side by side on a phone held on its side); its empty
+   places are not drawn (no ghost cards), the cards fill them as they come and float in the light. The drone takes
+   its own room at the top of its side (--top: its height and the gap under it), so it never covers the narration
+   or the cards. The drone bobs gently (the two out of step); as a card is pulled to its side it dips towards it and
+   its light brightens */
+.sside { position: relative; display: grid; --dw: clamp(48px, min(9cqw, 21cqh), 124px); --gap: 22px; --top: calc(var(--dw) * .603 + var(--gap)); padding-top: var(--top); }
+.sside.a, .sholder.a { --hc: 92 226 248; }
+.sside.o, .sholder.o { --hc: 255 184 80; }
+.sholder { position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; row-gap: 10px; padding: 0 12px 16px; border-radius: 16px;
+  cursor: pointer; outline: none; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+/* its name: big letters, white with a glow of the side's colour and a dark outline, to read at a glance in the light */
+.sholder__head { justify-self: stretch; display: grid; justify-items: center; padding: 10px 0 6px; font-family: var(--font-display); letter-spacing: .05em;
+  text-transform: uppercase; color: #fff; text-shadow: 0 0 2px var(--ink), 0 0 2px var(--ink), 0 2px 0 var(--ink), 0 0 14px rgb(var(--hc) / .9); }
+/* a place as big as the holder's room allows, the card's shape. The two sit one under the other on every laptop and
+   desktop screen (the same layout on a Mac and on a Windows laptop at 125 % or 150 %, only scaled), sized from the
+   height left under the drone and the name (85px: the name and the gaps) and the room beside the pile */
+.sside { --sw: clamp(80px, min(calc((100cqh - var(--top) - 85px) * .674), calc((100cqw - var(--cw)) / 2 - 84px), calc(var(--cw) * .45)), 240px); --sh: calc(var(--sw) / 1.348); }
+.sholder__slots { display: grid; grid-template-columns: auto; column-gap: 10px; row-gap: 10px; }
+.sholder__name { font-size: clamp(16px, calc(var(--dw) * .26), 30px); line-height: 1.1; }   /* (as big as the drone allows) */
+/* a phone held on its side: too short for two cards one under the other, so they sit side by side */
+@container (max-height: 260px) {
+  .sside { --sw: clamp(80px, min(calc((100cqh - var(--top) - 75px) * 1.348), calc(((100cqw - var(--cw)) / 2 - 84px) / 2)), 300px); }
+  .sholder__slots { grid-template-columns: auto auto; }
+}
+.sholder__slot { position: relative; width: var(--sw); height: var(--sh); }
+/* while a card flies into it, the holder is in front of the pile, so the card passes over everything on its way */
+.sholder.is-taking { z-index: 20; }
+/* the side a card is pulled to leans in a little; with the keyboard on it, it is ringed in its colour */
+.sside.is-over .sholder { transform: scale(1.03); }
+.sholder:focus-visible { outline: 3px solid rgb(var(--hc)); outline-offset: 4px; }
+/* the drone: its lens (at the bottom of the picture) is where the light comes out */
+.sdrone { position: absolute; left: 50%; top: 0; z-index: 2; width: var(--dw); margin-left: calc(var(--dw) / -2);
+  pointer-events: none; transform-origin: 50% 40%; transition: translate .3s ease; }
+.sdrone__body { position: relative; display: block; animation: drone-bob 2.6s ease-in-out infinite; }
+.sside.o .sdrone__body { animation-delay: -1.3s; }
+.sdrone img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgba(2, 6, 32, .5)); }
+@keyframes drone-bob { 50% { transform: translateY(-5px); } }
+/* its eye is a little round screen (over the face in the picture): the side's name slides across it, in the side's
+   colour, like the letters of a lit sign. The big name under the drone stays, to be read at a glance */
+.sdrone__eye { position: absolute; left: 35.3%; top: 19.4%; width: 30%; height: 49.7%; border-radius: 50%; overflow: hidden; container-type: size;
+  display: flex; align-items: center; background: radial-gradient(circle at 50% 38%, #0d2f6e, #051436 62%, #020a22);
+  box-shadow: inset 0 0 0 1px rgb(var(--hc) / .55), inset 0 0 8px rgb(var(--hc) / .45); }
+.sdrone__tick { display: flex; flex: none; white-space: nowrap; font: 36cqh/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase;
+  color: rgb(var(--hc)); text-shadow: 0 0 4px rgb(var(--hc) / .9); animation: eye-tick 4.2s linear infinite; }
+.sdrone__tick span { padding-right: 1.4em; }
+@keyframes eye-tick { to { transform: translateX(-50%); } }
+/* the light: a soft cone from the drone's lens down to the floor of the game (the foot of its room), widening as
+   it falls, brightest at the lens and fading as it goes, with a soft pool where it lands. Its edges are soft (the
+   cone is blurred) and it adds to the hall behind it (an orange laid over the blue would turn brown); it flickers
+   faintly now and then. A card sent to the wrong side turns it red for a moment */
+.sbeam { position: absolute; left: -12%; right: -12%; top: calc(var(--top) - var(--gap) - 4px); bottom: calc((100% - 100cqh) / 2 + 4px); z-index: 0;
+  pointer-events: none; opacity: .85; transform-origin: 50% 0; transition: opacity .25s ease; mix-blend-mode: screen; filter: blur(5px); }
+.sbeam::before, .sbeam::after { content: ''; position: absolute; inset: 0;
+  clip-path: polygon(calc(50% - var(--dw) * .1) 0, calc(50% + var(--dw) * .1) 0, 100% 100%, 0 100%); }
+.sbeam::before { background: radial-gradient(ellipse 42% 6% at 50% 100%, rgb(var(--hc) / .6), transparent),
+    radial-gradient(ellipse 62% 100% at 50% 0, rgb(var(--hc) / .62), rgb(var(--hc) / .22) 45%, rgb(var(--hc) / .07)); }
+.sbeam::after { opacity: 0; transition: opacity .2s ease;
+  background: radial-gradient(ellipse 62% 100% at 50% 0, rgba(255, 107, 94, .65), rgba(255, 107, 94, .24) 45%, rgba(255, 107, 94, .08)); }
+.sbeam { animation: beam-flicker 7s linear infinite; }
+.sside.o .sbeam { animation-delay: -3.2s; }
+@keyframes beam-flicker { 0%, 46%, 49%, 100% { opacity: .85; } 47% { opacity: .68; } 48% { opacity: .78; } }
+.sside.is-over .sbeam { animation: none; opacity: 1; }
+.sside.is-wrong .sbeam::after { opacity: 1; }
+.sside.is-over .sdrone { translate: 0 5px; }
+/* with less motion: the drones and their light keep still, and the eye stays an eye (no sliding letters) */
+@media (prefers-reduced-motion: reduce) { .sdrone__body, .sside .sbeam { animation: none; } .sdrone__eye { display: none; } }
+/* all four collected: the empty middle goes, the two sides stand together and pop */
+.swipe.is-done { grid-template-columns: auto auto; justify-content: center; column-gap: clamp(28px, 5cqw, 72px); }
+.swipe.is-done .swipe__deck { display: none; }
+.swipe.is-done .sholder { cursor: default; animation: pop 420ms ease-out; }
+
+/* ---------------------------------------------------------------- title (deck slide 1) */
+
+/* ---------------------------------------------------------------- hologram hexagon bursts */
+.fx { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.spark { position: absolute; width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2); background: var(--c); clip-path: var(--hexagon); opacity: .9; }
+.flash-screen { position: fixed; inset: 0; z-index: 41; background: #dff8ff; pointer-events: none; }
+

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Lines &amp; Angles · Drone Defense flight training</title>
+  <meta name="description" content="Lines & Angles, class 2: adjacent angles, linear pairs and vertically opposite angles, trained on the ship before the Drone Defense mission." />
+  <meta name="theme-color" content="#0b1030" />
+  <!-- the start screen's pictures first: on a slow connection nothing else may hold them up -->
+  <link rel="preload" as="image" href="assets/ui/start/banner.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/ui/start/title.webp" fetchpriority="high" />
+  <!-- the lesson's code, all asked for at once (not found one import after another: on a slow connection each
+       round trip costs) -->
+  <link rel="modulepreload" href="src/main.js" />
+  <link rel="modulepreload" href="src/engine/ui.js" />
+  <link rel="modulepreload" href="src/engine/figure.js" />
+  <link rel="modulepreload" href="src/engine/dialogue.js" />
+  <link rel="modulepreload" href="src/engine/voice.js" />
+  <link rel="modulepreload" href="src/engine/audio.js" />
+  <link rel="modulepreload" href="src/engine/scene.js" />
+  <link rel="modulepreload" href="src/lesson/steps.js" />
+  <link rel="modulepreload" href="src/intro/intro.js" />
+  <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="src/styles/fonts.css" />
+  <!-- styles, in cascade order: tokens first, then each area of the page (src/styles/) -->
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/base.css" />
+  <link rel="stylesheet" href="src/styles/hq.css" />
+  <link rel="stylesheet" href="src/styles/narration.css" />
+  <link rel="stylesheet" href="src/styles/stage.css" />
+  <link rel="stylesheet" href="src/styles/buttons.css" />
+  <link rel="stylesheet" href="src/styles/cards.css" />
+  <link rel="stylesheet" href="src/styles/phone.css" />
+  <link rel="stylesheet" href="src/styles/recall.css" />
+  <link rel="stylesheet" href="src/styles/start.css" />
+  <link rel="stylesheet" href="src/styles/intro.css" />
+  <link rel="stylesheet" href="src/styles/pills.css" />
+</head>
+<body>
+  <!-- the ship's strategy HQ (a picture made with Figma AI); the lesson floats in front of its front wall -->
+  <div class="room" aria-hidden="true"><img class="room__pic" id="room-pic" alt="" draggable="false" /></div>
+
+  <button class="mute" id="mute" type="button" aria-label="Sound on" aria-pressed="true">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M4 9h4l5-4v14l-5-4H4z M16 8.5c1.6 1.8 1.6 5.2 0 7 M18.6 6c3 3.3 3 8.7 0 12" /><path class="off" d="M4 9h4l5-4v14l-5-4H4z M16.5 9.5l5 5 M21.5 9.5l-5 5" /></svg>
+  </button>
+
+  <!-- the start banner (Figma AI art): the satellite HQ in orbit, and one play button in the centre -->
+  <div class="start" id="start">
+    <img class="start__pic" src="assets/ui/start/banner.webp" alt="" draggable="false" />
+    <h1 class="start__title"><img src="assets/ui/start/title.webp" alt="Drone Defense" draggable="false" /></h1>
+    <button class="start__play" id="play" type="button" aria-label="Play"><img src="assets/ui/start/play.webp" alt="" draggable="false" /></button>
+  </div>
+  <script>
+    // until its pictures are in and the lesson's code is ready (main.js calls startReady), the start screen shows
+    // a soft loading ring (only if that takes a moment); then all of it comes in together, and Play works at the
+    // first tap. Opened from the folder the code never runs, so it does not wait for it; at most 30 s in any case
+    (function () {
+      var s = document.getElementById('start'), imgs = s.querySelectorAll('img');
+      var left = location.protocol === 'file:' ? 0 : 1;
+      var done = function () { if (--left <= 0) s.classList.remove('is-loading'); };
+      window.startReady = done;
+      for (var i = 0; i < imgs.length; i++) if (!(imgs[i].complete && imgs[i].naturalWidth)) {
+        left++; imgs[i].addEventListener('load', done); imgs[i].addEventListener('error', done);
+      }
+      if (left) { s.classList.add('is-loading'); setTimeout(function () { left = 0; done(); }, 30000); }
+    })();
+  </script>
+  <main class="hq">
+    <!-- the lesson: a hologram floating in the projector's light, in front of the hall's screen -->
+    <section class="screen" id="screen" aria-labelledby="caption">
+      <div class="stage" id="glass-in">
+        <!-- the narration: one line, said aloud word by word; the bars are the voice's mouth -->
+        <div class="caption" id="narration">
+          <span class="voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <h1 id="caption"></h1>
+        </div>
+        <div class="view" id="view">
+          <div class="fig" id="fig"></div>
+          <div class="custom" id="custom"></div>
+        </div>
+        <!-- under the drawing: the sum, and under it the name tag ("LINEAR PAIR"); one never hides the other -->
+        <div class="under" id="under">
+          <div class="readout" id="readout" aria-live="polite"></div>
+          <div class="nametag" id="tag" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+    <!-- the projector on the floor (Figma AI art) and its column of light, which the lesson floats in -->
+    <div class="projector" aria-hidden="true">
+      <img class="projector__img" src="assets/ui/hall/projector.webp" alt="" draggable="false" />
+      <div class="projector__beam"><i class="projector__cone"><i></i></i></div>
+      <i class="projector__glow"></i>
+    </div>
+
+    <!-- under the screen, aligned to its edges: Back, the answers, Next -->
+    <div class="bar">
+      <button class="pill pill--blue back gone" id="back" type="button" aria-label="Back">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <div class="controls" id="controls"></div>
+      <div class="next-wrap" id="next-wrap">
+        <button class="pill pill--blue next" id="next" type="button"><span class="lbl">Next</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l9 7-9 7z" /></svg></button>
+      </div>
+    </div>
+  </main>
+  <p class="sr-only" id="sr" role="status" aria-live="polite"></p>
+
+  <div class="fx" id="fx" aria-hidden="true"></div>
+  <script type="module" src="src/main.js"></script>
+  <script>
+    // opened straight from the folder (file://), the browser blocks the lesson's code: Play says how to open it
+    if (location.protocol === 'file:') {
+      document.getElementById('play').addEventListener('click', () => {
+        if (document.querySelector('.start__note')) return;
+        const p = document.createElement('p');
+        p.className = 'start__note';
+        p.textContent = 'Open start.command to play';
+        document.getElementById('start').appendChild(p);
+      });
+    }
+  </script>
+</body>
+</html>

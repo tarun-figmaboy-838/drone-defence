@@ -1,0 +1,43 @@
+/* The intro film after Play (src/intro/intro.js). */
+
+/* ---------------------------------------------------------------- the intro (src/intro/intro.js): into the satellite,
+   through its gate (Figma AI art cut into the frame and two door halves), down the corridor (its far doorway
+   cut open onto the real hall) and into the hall, where the projector brings the lesson */
+.intro-run .hq, .intro-run .mute { visibility: hidden; }
+.intro { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.intro__layer { position: absolute; left: 0; top: 0; width: 1536px; height: 1024px; transform-origin: 0 0; will-change: transform; }
+.intro__layer img { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-select: none; }
+.intro__corridor img, .intro__frame { left: 0; top: 0; width: 1536px; height: 1024px; }
+.intro__door--l { left: 456px; top: 138px; width: 311px; height: 680px; transform-origin: 100% 50%; }
+.intro__door--r { left: 767px; top: 138px; width: 310px; height: 680px; transform-origin: 0 50%; }
+/* light from inside rushing through the opening doors */
+.intro__spill { position: absolute; left: 767px; top: 138px; height: 680px; width: 0; transform: translateX(-50%); opacity: 0; mix-blend-mode: screen; filter: blur(8px);
+  background: linear-gradient(90deg, rgba(160, 240, 255, 0), rgba(190, 248, 255, .8) 30%, #ffffff 50%, rgba(190, 248, 255, .8) 70%, rgba(160, 240, 255, 0)); }
+/* the check-in scan: a band of light down the doors */
+.intro__scan { position: absolute; left: 456px; top: 138px; width: 621px; height: 26px; opacity: 0; mix-blend-mode: screen;
+  background: linear-gradient(180deg, rgba(127, 243, 255, 0), rgba(160, 248, 255, .85), rgba(127, 243, 255, 0)); box-shadow: 0 0 24px rgba(127, 243, 255, .6); }
+/* the frame's two status lights: steady cyan, blink, then green once the gate lets you in */
+.intro__lamp { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; mix-blend-mode: screen; opacity: .45;
+  background: radial-gradient(closest-side, #ffffff, rgba(127, 243, 255, .85) 38%, rgba(127, 243, 255, 0)); transition: opacity .08s; }
+.intro__lamp.blink { opacity: 1; }
+.intro__lamp.go { opacity: 1; background: radial-gradient(closest-side, #ffffff, rgba(110, 255, 160, .9) 38%, rgba(110, 255, 160, 0)); }
+/* air puffing out at the foot of the doors as they part */
+.intro__steam { position: absolute; left: 767px; top: 770px; width: 190px; height: 120px; margin-left: -95px; border-radius: 50%; opacity: 0; filter: blur(6px);
+  background: radial-gradient(closest-side, rgba(235, 248, 255, .6), rgba(235, 248, 255, 0)); }
+.intro__steam.puff0 { animation: puff 1.4s ease-out .05s both; --sx: -120px; }
+.intro__steam.puff1 { animation: puff 1.5s ease-out .12s both; --sx: 120px; }
+.intro__steam.puff2 { animation: puff 1.2s ease-out 0s both; --sx: 0px; }
+@keyframes puff { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 25% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--sx), -40px) scale(1.7); } }
+.intro__vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0, 4, 18, 0) 55%, rgba(0, 4, 18, .5)); }
+.intro__bloom { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 50% 50%, rgba(235, 252, 255, .95), rgba(127, 243, 255, .5) 42%, rgba(20, 60, 140, 0) 78%); }
+.intro-skip { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 9px 14px 9px 18px;   /* 44 px tall: big enough for a finger */ border: 0; border-radius: 999px; cursor: pointer; color: #eafcff; font: 600 15px/1 var(--font-ui); letter-spacing: .03em;
+  background: rgba(6, 20, 56, .55); box-shadow: inset 0 0 0 1.5px rgba(127, 243, 255, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  animation: skip-in .5s ease-out 1.2s both; }
+.intro-skip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.intro-skip:focus-visible { outline: 3px solid var(--holo); outline-offset: 3px; }
+@keyframes skip-in { from { opacity: 0; } }
+/* the look round the hall: one long strip of its four walls */
+.intro-pano { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #050b26; }
+.intro-pano img { position: absolute; left: 0; top: 0; display: block; max-width: none; will-change: transform; }

@@ -1,0 +1,31 @@
+/* Lines & Angles: the training run before Drone Defense.
+
+   Design: one focus. The ship's strategy HQ (a picture made with Figma AI) is dimmed behind a big
+   digital screen where the whole lesson plays. Everything on the screen is a hologram display:
+   deep navy glass, a honeycomb grid with a drifting light, an aqua edge glow and HUD
+   corner brackets; text is white, the maths is aqua (fixed lines), sun yellow (the moving ray) and
+   orange. Buttons sit under the screen, aligned to its edges, and use the POLYGON capsule kit:
+   gold for answers and actions, blue to move through the lesson, green and red for right and wrong.
+   Spacing follows an 8px grid; type uses one scale (Fredoka for text, Lilita One for numbers).
+
+   The styles are split by area of the page (src/styles/), loaded in this order by index.html: tokens,
+   base, hq, narration, stage, buttons, cards, phone, recall, start, intro, pills. */
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: #050b26; }
+html, body { margin: 0; height: 100%; }
+body { height: 100dvh; overflow: hidden; color: #f4f8ff; font-family: var(--font-ui); -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+button { font: inherit; color: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gone { visibility: hidden; pointer-events: none; }
+
+/* icons inside buttons take the text size */
+.ico { width: 1em; height: 1em; display: inline-block; flex: none; overflow: visible; }
+
+/* ?dev=1: the jump list in the top corner, for the people building the lesson (see main.js) */
+.dev { position: fixed; z-index: 80; top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); display: flex; gap: 4px; padding: 4px;
+  border-radius: 10px; background: rgba(5, 11, 38, .85); border: 1px solid rgba(61, 220, 242, .5); font: 600 13px/1 var(--font-ui); }
+.dev button, .dev select { height: 28px; border: 0; border-radius: 6px; background: rgba(61, 220, 242, .16); color: #f4f8ff; font: inherit; cursor: pointer; }
+.dev button { width: 28px; font-size: 18px; }
+.dev select { max-width: min(60vw, 280px); padding: 0 6px; }
+.dev select option { color: #000; }

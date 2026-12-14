@@ -1,0 +1,570 @@
+{
+ "files": [
+  "0954cd84",
+  "0f26444d",
+  "1360c92a",
+  "149af039",
+  "1d0502ea",
+  "1d4804b1",
+  "1fe63ed9",
+  "2b2bea1f",
+  "2b3b8949",
+  "2d6b6ad4",
+  "2df8c4e4",
+  "3118763a",
+  "319f1708",
+  "31a449b4",
+  "34ede49d",
+  "36dbce5e",
+  "3c7b6cf7",
+  "3d601b64",
+  "3dec912e",
+  "409f8a99",
+  "4136b98f",
+  "41e03600",
+  "42b955d7",
+  "44149d51",
+  "44b35eb5",
+  "45f03086",
+  "49c7c7a1",
+  "4ed4a305",
+  "51404b76",
+  "53afba0e",
+  "54f2f2ca",
+  "55ef0ee2",
+  "5c7eec45",
+  "5d2282b9",
+  "5f87f2be",
+  "671008fe",
+  "671da6ea",
+  "67b7c132",
+  "72ca8c61",
+  "767a26b5",
+  "77b472ae",
+  "7b1b1063",
+  "7e380f6f",
+  "83d4003c",
+  "89af518b",
+  "8b2aa153",
+  "8c508200",
+  "8c91f15e",
+  "8d685ffe",
+  "8f7417e0",
+  "908ed677",
+  "919df25b",
+  "975a3a6a",
+  "9e589899",
+  "9f0a8f9b",
+  "a2072841",
+  "a29c3a1b",
+  "a32218ad",
+  "a3c727bf",
+  "a3e52fb0",
+  "a80ce945",
+  "a928d1be",
+  "aa97b645",
+  "abcf4e61",
+  "ad624b1c",
+  "ae3ead8d",
+  "aee4e3b0",
+  "b0dbada0",
+  "b5647a98",
+  "b6d48628",
+  "b9a14b8f",
+  "bc525efd",
+  "bd72f8ac",
+  "be8fa385",
+  "bfc3d0af",
+  "c083f539",
+  "c753c01e",
+  "c78d22f5",
+  "cb7fd8da",
+  "cc6ade00",
+  "ceee2228",
+  "cf0a9197",
+  "d2037f59",
+  "d26c626f",
+  "d78f5017",
+  "dc4f2dea",
+  "deb898ad",
+  "e11da9bc",
+  "e13d09e5",
+  "e3efbfb9",
+  "e4dfbd32",
+  "f5ac015d",
+  "f601d707",
+  "f748d3d7"
+ ],
+ "lines": {
+  "89af518b": {
+   "who": "drone",
+   "text": "Beep boop! Tiny ship detected!",
+   "seconds": 2.79
+  },
+  "5d2282b9": {
+   "who": "drone",
+   "text": "Virus drone online! Nobody gets past ME!",
+   "seconds": 3.64
+  },
+  "dc4f2dea": {
+   "who": "drone",
+   "text": "Uploading virus... to YOUR ship!",
+   "seconds": 2.81
+  },
+  "be8fa385": {
+   "who": "drone",
+   "text": "Beep! Bet you can't find x!",
+   "seconds": 2.43
+  },
+  "149af039": {
+   "who": "drone",
+   "text": "Spikes polished. Lasers charged!",
+   "seconds": 2.95
+  },
+  "31a449b4": {
+   "who": "drone",
+   "text": "Angles? Does not compute!",
+   "seconds": 2.37
+  },
+  "671008fe": {
+   "who": "drone",
+   "text": "Surrender now! Or after my update.",
+   "seconds": 3.08
+  },
+  "77b472ae": {
+   "who": "drone",
+   "text": "Scanning... is that a flying toaster?",
+   "seconds": 2.93
+  },
+  "a3c727bf": {
+   "who": "drone",
+   "text": "Beep boop! Missed me by a mile!",
+   "seconds": 2.68
+  },
+  "44149d51": {
+   "who": "drone",
+   "text": "Is that your best angle? Ha!",
+   "seconds": 2.91
+  },
+  "a80ce945": {
+   "who": "drone",
+   "text": "Wrong way! Recalculate, space cadet!",
+   "seconds": 3.25
+  },
+  "2d6b6ad4": {
+   "who": "drone",
+   "text": "So close! ...Not really.",
+   "seconds": 2.66
+  },
+  "e4dfbd32": {
+   "who": "drone",
+   "text": "Even old software aims better!",
+   "seconds": 2.95
+  },
+  "b0dbada0": {
+   "who": "drone",
+   "text": "Error 404: hit not found!",
+   "seconds": 3.22
+  },
+  "c083f539": {
+   "who": "drone",
+   "text": "Were you aiming at a star?",
+   "seconds": 2.35
+  },
+  "9f0a8f9b": {
+   "who": "drone",
+   "text": "Nyah nyah! Can't hit this drone!",
+   "seconds": 2.81
+  },
+  "54f2f2ca": {
+   "who": "drone",
+   "text": "ERROR! ERROR! System crash!",
+   "seconds": 2.38
+  },
+  "908ed677": {
+   "who": "drone",
+   "text": "Nooo! Not my shiny spikes!",
+   "seconds": 2.65
+  },
+  "f748d3d7": {
+   "who": "drone",
+   "text": "No fair! That was MATHS!",
+   "seconds": 2.16
+  },
+  "d26c626f": {
+   "who": "drone",
+   "text": "Rebooting... in tiny pieces!",
+   "seconds": 3.15
+  },
+  "9e589899": {
+   "who": "drone",
+   "text": "Shutting... down...",
+   "seconds": 1.85
+  },
+  "2df8c4e4": {
+   "who": "drone",
+   "text": "Okay! You know your angles!",
+   "seconds": 2.14
+  },
+  "ae3ead8d": {
+   "who": "drone",
+   "text": "Virus deleted?! Nooo!",
+   "seconds": 2.46
+  },
+  "8c508200": {
+   "who": "drone",
+   "text": "Too slow, pilot! Need a reboot?",
+   "seconds": 3.06
+  },
+  "abcf4e61": {
+   "who": "drone",
+   "text": "Beep beep! Time's up!",
+   "seconds": 2.33
+  },
+  "1d4804b1": {
+   "who": "drone",
+   "text": "Zzz... sleep mode... oh, too late!",
+   "seconds": 4.22
+  },
+  "8c91f15e": {
+   "who": "drone",
+   "text": "Beep! Your ship is a space pancake now!",
+   "seconds": 3.52
+  },
+  "ad624b1c": {
+   "who": "drone",
+   "text": "Virus wins! Better luck next time, pilot!",
+   "seconds": 3.87
+  },
+  "c78d22f5": {
+   "who": "drone",
+   "text": "Who's the tiny ship now? Still you!",
+   "seconds": 3.27
+  },
+  "34ede49d": {
+   "who": "phage",
+   "text": "Phage drone landing! Six legs, zero worries!",
+   "seconds": 4.46
+  },
+  "cb7fd8da": {
+   "who": "phage",
+   "text": "Click clack! Here come my legs!",
+   "seconds": 2.87
+  },
+  "cc6ade00": {
+   "who": "phage",
+   "text": "Legs locked. Lasers loaded!",
+   "seconds": 3.3
+  },
+  "a2072841": {
+   "who": "phage",
+   "text": "I hop! I zap! I win!",
+   "seconds": 2.69
+  },
+  "3d601b64": {
+   "who": "phage",
+   "text": "Ha! I just stepped aside!",
+   "seconds": 2.94
+  },
+  "83d4003c": {
+   "who": "phage",
+   "text": "Missed! Too many legs to hit!",
+   "seconds": 3.19
+  },
+  "67b7c132": {
+   "who": "phage",
+   "text": "My legs! All six of them!",
+   "seconds": 2.8
+  },
+  "36dbce5e": {
+   "who": "phage",
+   "text": "Landing gear... failing!",
+   "seconds": 2.58
+  },
+  "4136b98f": {
+   "who": "phage",
+   "text": "Wobble... wobble... CRASH!",
+   "seconds": 2.78
+  },
+  "a928d1be": {
+   "who": "swarm",
+   "text": "We are three! You are one!",
+   "seconds": 2.22
+  },
+  "767a26b5": {
+   "who": "swarm",
+   "text": "Three drones, one brain!",
+   "seconds": 2.29
+  },
+  "319f1708": {
+   "who": "swarm",
+   "text": "We copy! We paste! We attack!",
+   "seconds": 2.58
+  },
+  "0f26444d": {
+   "who": "swarm",
+   "text": "Swarm online. Beep beep beep!",
+   "seconds": 2.62
+  },
+  "72ca8c61": {
+   "who": "swarm",
+   "text": "Missed all three of us!",
+   "seconds": 2.24
+  },
+  "bd72f8ac": {
+   "who": "swarm",
+   "text": "Wrong angle! We all saw it!",
+   "seconds": 2.6
+  },
+  "e3efbfb9": {
+   "who": "swarm",
+   "text": "Swarm scattered! Regroup! REGROUP!",
+   "seconds": 2.81
+  },
+  "e11da9bc": {
+   "who": "swarm",
+   "text": "Error! Error! Error!",
+   "seconds": 2.01
+  },
+  "aee4e3b0": {
+   "who": "swarm",
+   "text": "We split up... into tiny pieces!",
+   "seconds": 2.7
+  },
+  "3118763a": {
+   "who": "raider",
+   "text": "Ha! A tiny ship! This will be easy.",
+   "seconds": 3.06
+  },
+  "d78f5017": {
+   "who": "raider",
+   "text": "Nobody gets past ME! ...Probably.",
+   "seconds": 3.17
+  },
+  "b9a14b8f": {
+   "who": "raider",
+   "text": "Prepare to become space dust!",
+   "seconds": 2.8
+  },
+  "3dec912e": {
+   "who": "raider",
+   "text": "Bet you can't even find x!",
+   "seconds": 2.44
+  },
+  "7b1b1063": {
+   "who": "raider",
+   "text": "I polished my lasers just for you!",
+   "seconds": 2.97
+  },
+  "45f03086": {
+   "who": "raider",
+   "text": "Angles? Pfft. Who needs angles?",
+   "seconds": 2.58
+  },
+  "3c7b6cf7": {
+   "who": "raider",
+   "text": "Surrender now! Or later. Later works too.",
+   "seconds": 3.63
+  },
+  "bfc3d0af": {
+   "who": "raider",
+   "text": "Is that a ship or a flying toaster?",
+   "seconds": 2.99
+  },
+  "51404b76": {
+   "who": "raider",
+   "text": "Ha! Missed me by a mile!",
+   "seconds": 2.6
+  },
+  "409f8a99": {
+   "who": "raider",
+   "text": "Is that your best angle?",
+   "seconds": 2.47
+  },
+  "42b955d7": {
+   "who": "raider",
+   "text": "Wrong way, space cadet!",
+   "seconds": 2.49
+  },
+  "a3e52fb0": {
+   "who": "raider",
+   "text": "Ooh, so close! ...Not really.",
+   "seconds": 3.17
+  },
+  "5f87f2be": {
+   "who": "raider",
+   "text": "My grandma aims better than that!",
+   "seconds": 3.04
+  },
+  "53afba0e": {
+   "who": "raider",
+   "text": "Swing and a miss!",
+   "seconds": 2.05
+  },
+  "f5ac015d": {
+   "who": "raider",
+   "text": "Were you aiming at a comet?",
+   "seconds": 2.42
+  },
+  "671da6ea": {
+   "who": "raider",
+   "text": "Nyah nyah, can't hit me!",
+   "seconds": 2.73
+  },
+  "5c7eec45": {
+   "who": "raider",
+   "text": "Nooo! Not my shiny paint job!",
+   "seconds": 2.91
+  },
+  "cf0a9197": {
+   "who": "raider",
+   "text": "I'm telling my mum!",
+   "seconds": 1.98
+  },
+  "2b2bea1f": {
+   "who": "raider",
+   "text": "No fair! You used MATHS!",
+   "seconds": 2.4
+  },
+  "55ef0ee2": {
+   "who": "raider",
+   "text": "I'll be back! ...In tiny pieces.",
+   "seconds": 3.2
+  },
+  "8d685ffe": {
+   "who": "raider",
+   "text": "Eject! EJECT! Where is the eject button?!",
+   "seconds": 3.6
+  },
+  "1fe63ed9": {
+   "who": "raider",
+   "text": "Okay, okay, you know your angles!",
+   "seconds": 2.48
+  },
+  "f601d707": {
+   "who": "raider",
+   "text": "My ship! I only just washed it!",
+   "seconds": 2.48
+  },
+  "975a3a6a": {
+   "who": "raider",
+   "text": "Too slow, pilot! Taking a nap?",
+   "seconds": 3.1
+  },
+  "bc525efd": {
+   "who": "raider",
+   "text": "Tick tock! Time's up, slowpoke!",
+   "seconds": 2.91
+  },
+  "d2037f59": {
+   "who": "raider",
+   "text": "Zzz... oh, are you done? Too late!",
+   "seconds": 4.0
+  },
+  "4ed4a305": {
+   "who": "raider",
+   "text": "Ha! Your ship is a space pancake now!",
+   "seconds": 3.43
+  },
+  "a29c3a1b": {
+   "who": "raider",
+   "text": "Boom! Better luck next time, pilot!",
+   "seconds": 3.21
+  },
+  "b5647a98": {
+   "who": "raider",
+   "text": "Who's the tiny ship now? Oh wait. Still you.",
+   "seconds": 3.87
+  },
+  "a32218ad": {
+   "who": "warden",
+   "text": "Who dares fly into MY sector?!",
+   "seconds": 3.87
+  },
+  "1d0502ea": {
+   "who": "warden",
+   "text": "Answer my angles... if you can! Mwahaha!",
+   "seconds": 5.41
+  },
+  "b6d48628": {
+   "who": "warden",
+   "text": "Wrong! The Warden is never wrong.",
+   "seconds": 3.64
+  },
+  "e13d09e5": {
+   "who": "warden",
+   "text": "Pathetic! Try harder, little pilot.",
+   "seconds": 3.9
+  },
+  "c753c01e": {
+   "who": "warden",
+   "text": "Mwahaha! My turrets are laughing at you!",
+   "seconds": 4.71
+  },
+  "8b2aa153": {
+   "who": "warden",
+   "text": "Wrong angle! Did you even measure?",
+   "seconds": 3.52
+  },
+  "41e03600": {
+   "who": "warden",
+   "text": "My turret! I just had it polished!",
+   "seconds": 3.25
+  },
+  "deb898ad": {
+   "who": "warden",
+   "text": "That was my favourite turret!",
+   "seconds": 2.94
+  },
+  "1360c92a": {
+   "who": "warden",
+   "text": "Stop that! Those cost a fortune!",
+   "seconds": 3.49
+  },
+  "ceee2228": {
+   "who": "warden",
+   "text": "Lucky shot! ...Very, very lucky.",
+   "seconds": 3.47
+  },
+  "8f7417e0": {
+   "who": "warden",
+   "text": "Ow! Not the core! Anything but the core!",
+   "seconds": 4.16
+  },
+  "aa97b645": {
+   "who": "warden",
+   "text": "Ouch! That's my good side!",
+   "seconds": 2.73
+  },
+  "7e380f6f": {
+   "who": "warden",
+   "text": "Grr! Stop doing maths at me!",
+   "seconds": 3.51
+  },
+  "44b35eb5": {
+   "who": "warden",
+   "text": "Impossible! Beaten by... geometry?!",
+   "seconds": 4.32
+  },
+  "49c7c7a1": {
+   "who": "warden",
+   "text": "Time's up! The Warden always wins!",
+   "seconds": 3.93
+  },
+  "919df25b": {
+   "who": "warden",
+   "text": "Too slow! My sector, my rules!",
+   "seconds": 3.55
+  },
+  "2b3b8949": {
+   "who": "warden",
+   "text": "Bow before the Warden! ...Or what is left of you.",
+   "seconds": 4.51
+  },
+  "0954cd84": {
+   "who": "warden",
+   "text": "Your ship is scrap! Mwahaha!",
+   "seconds": 4.1
+  }
+ }
+}

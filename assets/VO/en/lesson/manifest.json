@@ -1,0 +1,1920 @@
+{
+ "files": [
+  "01aae066",
+  "04ed37ec",
+  "04ee6ea5",
+  "05065d7b",
+  "0640014d",
+  "0692d1bc",
+  "0693b5bd",
+  "08088006",
+  "08088065",
+  "0a1a0fe6",
+  "0b9e7cb7",
+  "0bce12b5",
+  "0caefa9c",
+  "0d0efa4c",
+  "0e8db722",
+  "0ea047b4",
+  "0ee9fe4a",
+  "100b7c62",
+  "11fcf620",
+  "12e3d16c",
+  "146bb5c1",
+  "14a1c8fb",
+  "19638648",
+  "1970f655",
+  "1a901644",
+  "1ac9de9a",
+  "1b2ad96a",
+  "24bc538a",
+  "27736faa",
+  "2c9c4fc8",
+  "2f72cdaf",
+  "2ff341e9",
+  "30b95a92",
+  "35c94059",
+  "361301ab",
+  "3a58934b",
+  "3b1ea683",
+  "3bbb9473",
+  "3c0fa94f",
+  "4175e776",
+  "4779c1f9",
+  "4abdfcab",
+  "4b3e466c",
+  "4c54beee",
+  "4d83384c",
+  "520894ae",
+  "5256eea3",
+  "529464c1",
+  "530abca8",
+  "537df1a9",
+  "58a56d92",
+  "5bb3ab4b",
+  "5d864adf",
+  "5e3e291a",
+  "616ca7a6",
+  "6a12203e",
+  "6a7336aa",
+  "6adcb033",
+  "6c4e643d",
+  "71a551d9",
+  "7210b1cb",
+  "74f5e698",
+  "75a38a54",
+  "761ebdfb",
+  "7a24a9cc",
+  "806785af",
+  "829acf6f",
+  "82d0657d",
+  "854f727f",
+  "857aefa0",
+  "86f01ffe",
+  "87716fa8",
+  "8981f1cd",
+  "9083c77a",
+  "90aa4d3e",
+  "94a23352",
+  "95938716",
+  "96473da8",
+  "97fcf9fe",
+  "98be6b57",
+  "98d6eb94",
+  "9ae0e17d",
+  "9bc1d1d1",
+  "9d92b462",
+  "9e405912",
+  "9f085352",
+  "9f887c2b",
+  "a1584191",
+  "a503e29d",
+  "a5304083",
+  "a612c25a",
+  "a8d65f20",
+  "a97b99f6",
+  "ada7ed41",
+  "af335174",
+  "af8ca950",
+  "afae6d65",
+  "b1391971",
+  "b7d0a7ef",
+  "be54f44d",
+  "bee6e148",
+  "bfa0de1c",
+  "c3a1425c",
+  "c3a94694",
+  "c72426ef",
+  "c780bfa4",
+  "c7e28864",
+  "ca40d7c6",
+  "cc025747",
+  "ccd54c0d",
+  "ccf0f604",
+  "ce2ebc51",
+  "d217ba5a",
+  "d60352b6",
+  "da6d19bb",
+  "dac1f606",
+  "de5411c5",
+  "df631b30",
+  "e426976f",
+  "e7d11940",
+  "e9b54d71",
+  "e9c72379",
+  "edd007ee",
+  "f289d921",
+  "f343dbfe",
+  "f4f8ef72",
+  "f4f8ef91",
+  "f52debfb",
+  "f589ab63",
+  "f6aac18c",
+  "f6abf583",
+  "f70cf4d7",
+  "f78d4a9d",
+  "f9010141",
+  "f91b76c1",
+  "f9bbd765",
+  "fa652523",
+  "fb0fff7c",
+  "fe4f5bb4"
+ ],
+ "lines": {
+  "dac1f606": {
+   "text": "Do you remember how an angle is formed?",
+   "seconds": 2.88,
+   "words": [
+    0.35,
+    0.445,
+    0.564,
+    1.016,
+    1.147,
+    1.278,
+    1.659,
+    1.802
+   ]
+  },
+  "c3a1425c": {
+   "text": "When two rays start from the same point, an angle is formed.",
+   "seconds": 4.22,
+   "words": [
+    0.35,
+    0.504,
+    0.707,
+    1.04,
+    1.314,
+    1.433,
+    1.516,
+    1.778,
+    2.421,
+    2.588,
+    2.969,
+    3.111
+   ]
+  },
+  "1970f655": {
+   "text": "Angles can be of different types.",
+   "seconds": 2.74,
+   "words": [
+    0.397,
+    0.826,
+    0.992,
+    1.219,
+    1.373,
+    1.683
+   ]
+  },
+  "0caefa9c": {
+   "text": "What type is each angle?",
+   "seconds": 2.26,
+   "words": [
+    0.373,
+    0.564,
+    0.85,
+    0.969,
+    1.219
+   ]
+  },
+  "de5411c5": {
+   "text": "Let’s take a look at these two angles.",
+   "seconds": 2.74,
+   "words": [
+    0.373,
+    0.635,
+    0.838,
+    0.921,
+    1.1,
+    1.183,
+    1.433,
+    1.635
+   ]
+  },
+  "9bc1d1d1": {
+   "text": "Angles that add up to 90° are called complementary angles.",
+   "seconds": 5.17,
+   "words": [
+    0.397,
+    0.826,
+    1.04,
+    1.266,
+    1.421,
+    1.54,
+    2.754,
+    2.897,
+    3.207,
+    4.004
+   ]
+  },
+  "98be6b57": {
+   "text": "Which pair is complementary?",
+   "seconds": 2.45,
+   "words": [
+    0.35,
+    0.611,
+    0.85,
+    0.992
+   ]
+  },
+  "4b3e466c": {
+   "text": "What about these two angles?",
+   "seconds": 2.29,
+   "words": [
+    0.373,
+    0.48,
+    0.754,
+    0.992,
+    1.183
+   ]
+  },
+  "4175e776": {
+   "text": "Angles that add up to 180° are called supplementary angles.",
+   "seconds": 5.62,
+   "words": [
+    0.373,
+    0.85,
+    1.04,
+    1.266,
+    1.421,
+    1.54,
+    3.23,
+    3.397,
+    3.707,
+    4.457
+   ]
+  },
+  "11fcf620": {
+   "text": "Which pair is supplementary?",
+   "seconds": 2.48,
+   "words": [
+    0.373,
+    0.647,
+    0.897,
+    1.016
+   ]
+  },
+  "ce2ebc51": {
+   "text": "Sort the pairs into complementary and supplementary.",
+   "seconds": 3.95,
+   "words": [
+    0.373,
+    0.6,
+    0.695,
+    1.171,
+    1.397,
+    2.397,
+    2.54
+   ]
+  },
+  "e9b54d71": {
+   "text": "What if three rays start from the same point?",
+   "seconds": 2.95,
+   "words": [
+    0.35,
+    0.492,
+    0.647,
+    0.897,
+    1.23,
+    1.504,
+    1.623,
+    1.707,
+    1.969
+   ]
+  },
+  "b1391971": {
+   "text": "We get two angles.",
+   "seconds": 2.05,
+   "words": [
+    0.373,
+    0.469,
+    0.671,
+    0.885
+   ]
+  },
+  "361301ab": {
+   "text": "These angles start from the same vertex.",
+   "seconds": 3.07,
+   "words": [
+    0.373,
+    0.623,
+    1.076,
+    1.397,
+    1.528,
+    1.611,
+    1.873
+   ]
+  },
+  "f6abf583": {
+   "text": "They have a common arm.",
+   "seconds": 2.14,
+   "words": [
+    0.35,
+    0.492,
+    0.647,
+    0.742,
+    1.135
+   ]
+  },
+  "8981f1cd": {
+   "text": "And they do not overlap.",
+   "seconds": 2.36,
+   "words": [
+    0.35,
+    0.48,
+    0.611,
+    0.778,
+    1.064
+   ]
+  },
+  "806785af": {
+   "text": "We call them adjacent angles.",
+   "seconds": 2.6,
+   "words": [
+    0.35,
+    0.469,
+    0.671,
+    0.85,
+    1.457
+   ]
+  },
+  "5bb3ab4b": {
+   "text": "Two angles which share the same vertex and a common arm without any overlap are called adjacent angles.",
+   "seconds": 7.74,
+   "words": [
+    0.373,
+    0.635,
+    1.111,
+    1.314,
+    1.564,
+    1.707,
+    2.04,
+    2.945,
+    3.076,
+    3.171,
+    3.564,
+    3.897,
+    4.242,
+    4.516,
+    5.433,
+    5.611,
+    5.897,
+    6.552
+   ]
+  },
+  "6c4e643d": {
+   "text": "Which pair shows adjacent angles?",
+   "seconds": 2.72,
+   "words": [
+    0.35,
+    0.516,
+    0.766,
+    1.111,
+    1.611
+   ]
+  },
+  "04ee6ea5": {
+   "text": "What happens if a ray starts from a point on a straight line?",
+   "seconds": 4.05,
+   "words": [
+    0.35,
+    0.492,
+    1.076,
+    1.195,
+    1.29,
+    1.647,
+    1.98,
+    2.1,
+    2.159,
+    2.54,
+    2.647,
+    2.707,
+    2.992
+   ]
+  },
+  "0640014d": {
+   "text": "We get a pair of adjacent angles.",
+   "seconds": 2.76,
+   "words": [
+    0.35,
+    0.445,
+    0.576,
+    0.635,
+    0.992,
+    1.088,
+    1.623
+   ]
+  },
+  "f6aac18c": {
+   "text": "The non-common arms of these angles lie on a straight line.",
+   "seconds": 4.22,
+   "words": [
+    0.35,
+    0.445,
+    1.123,
+    1.409,
+    1.48,
+    1.683,
+    2.421,
+    2.742,
+    2.838,
+    2.897,
+    3.183
+   ]
+  },
+  "a8d65f20": {
+   "text": "So, we call these angles a linear pair.",
+   "seconds": 3.07,
+   "words": [
+    0.373,
+    0.635,
+    0.778,
+    0.98,
+    1.195,
+    1.611,
+    1.707,
+    2.088
+   ]
+  },
+  "cc025747": {
+   "text": "Let’s measure both angles.",
+   "seconds": 2.38,
+   "words": [
+    0.373,
+    0.635,
+    0.969,
+    1.254
+   ]
+  },
+  "a5304083": {
+   "text": "What do the two angles add up to?",
+   "seconds": 2.62,
+   "words": [
+    0.35,
+    0.457,
+    0.552,
+    0.647,
+    0.885,
+    1.326,
+    1.552,
+    1.719
+   ]
+  },
+  "90aa4d3e": {
+   "text": "What happens if we move the ray?",
+   "seconds": 2.55,
+   "words": [
+    0.35,
+    0.469,
+    0.992,
+    1.123,
+    1.254,
+    1.504,
+    1.588
+   ]
+  },
+  "04ed37ec": {
+   "text": "The angles change, but their total stays 180°.",
+   "seconds": 4.88,
+   "words": [
+    0.326,
+    0.457,
+    0.897,
+    1.73,
+    1.873,
+    2.076,
+    2.469,
+    2.838
+   ]
+  },
+  "f91b76c1": {
+   "text": "Angles of a linear pair always add up to 180°.",
+   "seconds": 5.05,
+   "words": [
+    0.373,
+    0.802,
+    0.909,
+    0.992,
+    1.373,
+    1.992,
+    2.492,
+    2.719,
+    2.897,
+    3.016
+   ]
+  },
+  "1ac9de9a": {
+   "text": "If a ray stands on a straight line,",
+   "seconds": 2.57,
+   "words": [
+    0.326,
+    0.469,
+    0.588,
+    0.98,
+    1.338,
+    1.433,
+    1.504,
+    1.802
+   ]
+  },
+  "19638648": {
+   "text": "This is called the linear pair axiom.",
+   "seconds": 2.88,
+   "words": [
+    0.35,
+    0.54,
+    0.683,
+    0.969,
+    1.088,
+    1.469,
+    1.707
+   ]
+  },
+  "ccf0f604": {
+   "text": "Find the missing angle in this linear pair.",
+   "seconds": 3.14,
+   "words": [
+    0.373,
+    0.623,
+    0.707,
+    1.028,
+    1.504,
+    1.623,
+    1.802,
+    2.183
+   ]
+  },
+  "12e3d16c": {
+   "text": "These two angles add up to 180°.",
+   "seconds": 3.88,
+   "words": [
+    0.35,
+    0.6,
+    0.814,
+    1.492,
+    1.719,
+    1.85,
+    1.969
+   ]
+  },
+  "71a551d9": {
+   "text": "What if these two angles were adjacent?",
+   "seconds": 2.95,
+   "words": [
+    0.373,
+    0.504,
+    0.635,
+    0.885,
+    1.111,
+    1.528,
+    1.635
+   ]
+  },
+  "bee6e148": {
+   "text": "These two angles are now adjacent.",
+   "seconds": 2.83,
+   "words": [
+    0.35,
+    0.6,
+    0.814,
+    1.23,
+    1.35,
+    1.54
+   ]
+  },
+  "30b95a92": {
+   "text": "Look! Their non-common arms form a straight line.",
+   "seconds": 3.48,
+   "words": [
+    0.397,
+    0.802,
+    0.945,
+    1.54,
+    1.873,
+    2.1,
+    2.159,
+    2.445
+   ]
+  },
+  "df631b30": {
+   "text": "So, the angles form a linear pair.",
+   "seconds": 2.81,
+   "words": [
+    0.373,
+    0.623,
+    0.766,
+    1.183,
+    1.409,
+    1.469,
+    1.826
+   ]
+  },
+  "fe4f5bb4": {
+   "text": "Adjacent angles that add up to 180° form a linear pair.",
+   "seconds": 5.6,
+   "words": [
+    0.35,
+    0.98,
+    1.492,
+    1.647,
+    1.861,
+    2.016,
+    2.135,
+    3.778,
+    4.111,
+    4.207,
+    4.588
+   ]
+  },
+  "edd007ee": {
+   "text": "This is the converse of the linear pair axiom.",
+   "seconds": 3.86,
+   "words": [
+    0.373,
+    0.647,
+    0.802,
+    0.933,
+    1.802,
+    1.933,
+    2.04,
+    2.397,
+    2.635
+   ]
+  },
+  "9e405912": {
+   "text": "Which pair must form a linear pair?",
+   "seconds": 2.67,
+   "words": [
+    0.35,
+    0.516,
+    0.754,
+    0.992,
+    1.219,
+    1.278,
+    1.635
+   ]
+  },
+  "82d0657d": {
+   "text": "What if two straight lines cross each other?",
+   "seconds": 2.95,
+   "words": [
+    0.373,
+    0.516,
+    0.671,
+    0.873,
+    1.159,
+    1.54,
+    1.838,
+    2.004
+   ]
+  },
+  "6adcb033": {
+   "text": "Four different angles are formed.",
+   "seconds": 2.62,
+   "words": [
+    0.397,
+    0.635,
+    0.933,
+    1.373,
+    1.528
+   ]
+  },
+  "01aae066": {
+   "text": "These are vertically opposite angle pairs.",
+   "seconds": 3.29,
+   "words": [
+    0.397,
+    0.707,
+    0.873,
+    1.361,
+    1.85,
+    2.23
+   ]
+  },
+  "e426976f": {
+   "text": "Let’s measure the angles.",
+   "seconds": 2.22,
+   "words": [
+    0.373,
+    0.635,
+    0.933,
+    1.076
+   ]
+  },
+  "100b7c62": {
+   "text": "What do you notice?",
+   "seconds": 1.95,
+   "words": [
+    0.397,
+    0.504,
+    0.6,
+    0.683
+   ]
+  },
+  "2f72cdaf": {
+   "text": "Vertically opposite angles are equal.",
+   "seconds": 3.14,
+   "words": [
+    0.397,
+    0.969,
+    1.433,
+    1.909,
+    2.064
+   ]
+  },
+  "537df1a9": {
+   "text": "Does that still happen if we rotate a line?",
+   "seconds": 3.26,
+   "words": [
+    0.35,
+    0.516,
+    0.778,
+    1.04,
+    1.528,
+    1.671,
+    1.802,
+    2.171,
+    2.23
+   ]
+  },
+  "3bbb9473": {
+   "text": "Yes: vertically opposite angles stay equal.",
+   "seconds": 3.55,
+   "words": [
+    0.421,
+    0.98,
+    1.421,
+    1.861,
+    2.23,
+    2.516
+   ]
+  },
+  "afae6d65": {
+   "text": "Let’s see why it happens.",
+   "seconds": 2.26,
+   "words": [
+    0.373,
+    0.611,
+    0.802,
+    1.004,
+    1.088
+   ]
+  },
+  "f589ab63": {
+   "text": "∠1 and ∠2 form a linear pair.",
+   "seconds": 3.64,
+   "words": [
+    0.373,
+    1.1,
+    1.242,
+    1.992,
+    2.242,
+    2.302,
+    2.659
+   ]
+  },
+  "af8ca950": {
+   "text": "∠2 and ∠3 also form a linear pair.",
+   "seconds": 4.07,
+   "words": [
+    0.373,
+    1.123,
+    1.254,
+    2.088,
+    2.445,
+    2.671,
+    2.73,
+    3.088
+   ]
+  },
+  "d217ba5a": {
+   "text": "As both sums are equal to 180°,",
+   "seconds": 4.0,
+   "words": [
+    0.35,
+    0.552,
+    0.885,
+    1.409,
+    1.576,
+    1.921,
+    2.04
+   ]
+  },
+  "fb0fff7c": {
+   "text": "We can subtract ∠2 from both sides.",
+   "seconds": 3.38,
+   "words": [
+    0.35,
+    0.445,
+    0.635,
+    1.219,
+    1.873,
+    2.04,
+    2.326
+   ]
+  },
+  "0ee9fe4a": {
+   "text": "So ∠1 and ∠3 must be equal.",
+   "seconds": 3.74,
+   "words": [
+    0.373,
+    0.552,
+    1.445,
+    1.6,
+    2.302,
+    2.528,
+    2.671
+   ]
+  },
+  "4abdfcab": {
+   "text": "Can you find the other three angles if ∠1 is 68°?",
+   "seconds": 5.22,
+   "words": [
+    0.35,
+    0.469,
+    0.623,
+    0.909,
+    0.992,
+    1.29,
+    1.528,
+    2.361,
+    2.564,
+    3.242,
+    3.421
+   ]
+  },
+  "87716fa8": {
+   "text": "Let’s recall what we studied today.",
+   "seconds": 2.76,
+   "words": [
+    0.373,
+    0.635,
+    1.135,
+    1.266,
+    1.373,
+    1.778
+   ]
+  },
+  "f9bbd765": {
+   "text": "Amazing work! You know all about angles now!",
+   "seconds": 3.52,
+   "words": [
+    0.373,
+    0.897,
+    1.445,
+    1.552,
+    1.707,
+    1.861,
+    2.147,
+    2.564
+   ]
+  },
+  "0a1a0fe6": {
+   "text": "Swipe each card to its side.",
+   "seconds": 2.45,
+   "words": [
+    0.373,
+    0.659,
+    0.873,
+    1.135,
+    1.266,
+    1.397
+   ]
+  },
+  "af335174": {
+   "text": "Drag point C.",
+   "seconds": 1.98,
+   "words": [
+    0.445,
+    0.754,
+    1.04
+   ]
+  },
+  "5d864adf": {
+   "text": "the two adjacent angles formed add up to 180°.",
+   "seconds": 4.66,
+   "words": [
+    0.06,
+    0.203,
+    0.501,
+    1.072,
+    1.548,
+    2.191,
+    2.429,
+    2.584,
+    2.703
+   ]
+  },
+  "f343dbfe": {
+   "text": "Tap it on the diagram.",
+   "seconds": 2.14,
+   "words": [
+    0.35,
+    0.635,
+    0.719,
+    0.814,
+    0.897
+   ]
+  },
+  "0d0efa4c": {
+   "text": "Drag the line.",
+   "seconds": 1.98,
+   "words": [
+    0.445,
+    0.742,
+    0.85
+   ]
+  },
+  "f289d921": {
+   "text": "they are equal to each other.",
+   "seconds": 2.26,
+   "words": [
+    0.35,
+    0.492,
+    0.647,
+    0.992,
+    1.111,
+    1.338
+   ]
+  },
+  "2c9c4fc8": {
+   "text": "Choose a type for each angle to go on.",
+   "seconds": 2.93,
+   "words": [
+    0.373,
+    0.576,
+    0.659,
+    1.016,
+    1.159,
+    1.397,
+    1.73,
+    1.826,
+    1.992
+   ]
+  },
+  "4d83384c": {
+   "text": "Add the two angles and pick the total.",
+   "seconds": 2.91,
+   "words": [
+    0.397,
+    0.576,
+    0.671,
+    0.885,
+    1.433,
+    1.564,
+    1.802,
+    1.897
+   ]
+  },
+  "146bb5c1": {
+   "text": "Tap the pair that adds up to 90°.",
+   "seconds": 3.26,
+   "words": [
+    0.35,
+    0.611,
+    0.707,
+    1.016,
+    1.195,
+    1.457,
+    1.611,
+    1.73
+   ]
+  },
+  "a1584191": {
+   "text": "Tap the pair that adds up to 180°.",
+   "seconds": 3.88,
+   "words": [
+    0.35,
+    0.611,
+    0.719,
+    1.135,
+    1.314,
+    1.623,
+    1.778,
+    1.897
+   ]
+  },
+  "0bce12b5": {
+   "text": "Sort all four pairs to go on.",
+   "seconds": 2.6,
+   "words": [
+    0.373,
+    0.611,
+    0.814,
+    1.064,
+    1.373,
+    1.469,
+    1.635
+   ]
+  },
+  "0693b5bd": {
+   "text": "Tap the adjacent pair to go on.",
+   "seconds": 2.74,
+   "words": [
+    0.35,
+    0.611,
+    0.754,
+    1.254,
+    1.492,
+    1.588,
+    1.778
+   ]
+  },
+  "86f01ffe": {
+   "text": "These two angles are adjacent.",
+   "seconds": 2.64,
+   "words": [
+    0.35,
+    0.6,
+    0.814,
+    1.23,
+    1.35
+   ]
+  },
+  "d60352b6": {
+   "text": "The angles add up to 180°.",
+   "seconds": 3.55,
+   "words": [
+    0.35,
+    0.492,
+    1.064,
+    1.314,
+    1.469,
+    1.588
+   ]
+  },
+  "ca40d7c6": {
+   "text": "Drag point C to go on.",
+   "seconds": 2.26,
+   "words": [
+    0.373,
+    0.683,
+    0.945,
+    1.1,
+    1.171,
+    1.326
+   ]
+  },
+  "98d6eb94": {
+   "text": "Pick the missing angle to go on.",
+   "seconds": 2.6,
+   "words": [
+    0.35,
+    0.564,
+    0.683,
+    1.028,
+    1.397,
+    1.492,
+    1.683
+   ]
+  },
+  "2ff341e9": {
+   "text": "A linear pair always adds up to 180°.",
+   "seconds": 4.36,
+   "words": [
+    0.373,
+    0.445,
+    0.826,
+    1.409,
+    1.814,
+    2.123,
+    2.278,
+    2.397
+   ]
+  },
+  "3a58934b": {
+   "text": "Tap the pair that must form a linear pair.",
+   "seconds": 3.02,
+   "words": [
+    0.35,
+    0.576,
+    0.659,
+    0.969,
+    1.1,
+    1.338,
+    1.6,
+    1.659,
+    2.04
+   ]
+  },
+  "3c0fa94f": {
+   "text": "Tap the opposite angle to go on.",
+   "seconds": 2.86,
+   "words": [
+    0.35,
+    0.611,
+    0.778,
+    1.242,
+    1.611,
+    1.707,
+    1.897
+   ]
+  },
+  "08088006": {
+   "text": "Which angle is opposite ∠1?",
+   "seconds": 2.86,
+   "words": [
+    0.35,
+    0.564,
+    0.945,
+    1.111,
+    1.6
+   ]
+  },
+  "08088065": {
+   "text": "Which angle is opposite ∠2?",
+   "seconds": 2.91,
+   "words": [
+    0.35,
+    0.564,
+    0.945,
+    1.1,
+    1.576
+   ]
+  },
+  "761ebdfb": {
+   "text": "Pick what you notice to go on.",
+   "seconds": 2.43,
+   "words": [
+    0.35,
+    0.588,
+    0.73,
+    0.873,
+    1.207,
+    1.302,
+    1.492
+   ]
+  },
+  "97fcf9fe": {
+   "text": "Drag the line to go on.",
+   "seconds": 2.26,
+   "words": [
+    0.373,
+    0.671,
+    0.754,
+    1.04,
+    1.135,
+    1.326
+   ]
+  },
+  "14a1c8fb": {
+   "text": "Choose a value for each angle to go on.",
+   "seconds": 3.05,
+   "words": [
+    0.373,
+    0.647,
+    0.707,
+    1.088,
+    1.242,
+    1.504,
+    1.85,
+    1.945,
+    2.111
+   ]
+  },
+  "c72426ef": {
+   "text": "Linear pair: 180°.",
+   "seconds": 3.31,
+   "words": [
+    0.397,
+    0.778,
+    1.409
+   ]
+  },
+  "f4f8ef91": {
+   "text": "Opposite ∠1.",
+   "seconds": 2.22,
+   "words": [
+    0.421,
+    0.861
+   ]
+  },
+  "f4f8ef72": {
+   "text": "Opposite ∠2.",
+   "seconds": 2.22,
+   "words": [
+    0.421,
+    0.861
+   ]
+  },
+  "a503e29d": {
+   "text": "45° + 55° = 100°.",
+   "seconds": 5.31,
+   "words": [
+    0.373,
+    1.564,
+    1.826,
+    3.254,
+    3.635
+   ]
+  },
+  "c7e28864": {
+   "text": "We need a pair that adds up to 90°.",
+   "seconds": 3.48,
+   "words": [
+    0.35,
+    0.445,
+    0.623,
+    0.695,
+    1.135,
+    1.35,
+    1.623,
+    1.802,
+    1.921
+   ]
+  },
+  "35c94059": {
+   "text": "35° + 65° = 100°.",
+   "seconds": 5.38,
+   "words": [
+    0.373,
+    1.588,
+    1.861,
+    3.326,
+    3.707
+   ]
+  },
+  "05065d7b": {
+   "text": "85° + 85° = 170°.",
+   "seconds": 6.02,
+   "words": [
+    0.373,
+    1.671,
+    2.016,
+    3.564,
+    3.969
+   ]
+  },
+  "c3a94694": {
+   "text": "We need a pair that adds up to 180°.",
+   "seconds": 4.1,
+   "words": [
+    0.35,
+    0.445,
+    0.623,
+    0.719,
+    1.29,
+    1.516,
+    1.861,
+    2.016,
+    2.135
+   ]
+  },
+  "be54f44d": {
+   "text": "100° + 70° = 170°.",
+   "seconds": 5.04,
+   "words": [
+    0.373,
+    1.373,
+    1.659,
+    2.766,
+    3.135
+   ]
+  },
+  "529464c1": {
+   "text": "30° + 60° = 90°.",
+   "seconds": 4.41,
+   "words": [
+    0.373,
+    1.278,
+    1.552,
+    2.457,
+    2.838
+   ]
+  },
+  "0e8db722": {
+   "text": "125° + 55° = 180°.",
+   "seconds": 6.41,
+   "words": [
+    0.35,
+    2.1,
+    2.409,
+    3.921,
+    4.314
+   ]
+  },
+  "4c54beee": {
+   "text": "42° + 48° = 90°.",
+   "seconds": 4.93,
+   "words": [
+    0.373,
+    1.373,
+    1.671,
+    2.992,
+    3.373
+   ]
+  },
+  "fa652523": {
+   "text": "110° + 70° = 180°.",
+   "seconds": 5.74,
+   "words": [
+    0.373,
+    1.73,
+    2.016,
+    3.254,
+    3.647
+   ]
+  },
+  "854f727f": {
+   "text": "Complementary angles add up to 90°.",
+   "seconds": 3.74,
+   "words": [
+    0.35,
+    1.076,
+    1.671,
+    1.909,
+    2.088,
+    2.207
+   ]
+  },
+  "74f5e698": {
+   "text": "Supplementary angles add up to 180°.",
+   "seconds": 4.36,
+   "words": [
+    0.373,
+    1.052,
+    1.79,
+    2.028,
+    2.183,
+    2.302
+   ]
+  },
+  "e7d11940": {
+   "text": "Same vertex, but no common arm: there’s a gap between the two angles.",
+   "seconds": 5.07,
+   "words": [
+    0.397,
+    0.683,
+    1.254,
+    1.397,
+    1.623,
+    1.992,
+    2.707,
+    2.885,
+    2.98,
+    3.326,
+    3.623,
+    3.719,
+    3.933
+   ]
+  },
+  "0b9e7cb7": {
+   "text": "They share a vertex and an arm,",
+   "seconds": 2.31,
+   "words": [
+    0.35,
+    0.516,
+    0.766,
+    0.826,
+    1.469,
+    1.576,
+    1.695
+   ]
+  },
+  "75a38a54": {
+   "text": "but the orange angle covers the blue one: they overlap.",
+   "seconds": 4.02,
+   "words": [
+    0.06,
+    0.191,
+    0.346,
+    0.763,
+    1.167,
+    1.56,
+    1.656,
+    1.917,
+    2.596,
+    2.775
+   ]
+  },
+  "bfa0de1c": {
+   "text": "Not quite! Try again.",
+   "seconds": 2.24,
+   "words": [
+    0.373,
+    0.588,
+    0.969,
+    1.23
+   ]
+  },
+  "ccd54c0d": {
+   "text": "Not quite!",
+   "seconds": 1.79,
+   "words": [
+    0.469,
+    0.683
+   ]
+  },
+  "857aefa0": {
+   "text": "65° + 115° = 180°,",
+   "seconds": 5.62,
+   "words": [
+    0.373,
+    1.54,
+    1.802,
+    3.385,
+    3.766
+   ]
+  },
+  "829acf6f": {
+   "text": "but they aren’t adjacent: no shared vertex, no shared arm.",
+   "seconds": 4.97,
+   "words": [
+    0.06,
+    0.203,
+    0.369,
+    0.56,
+    1.798,
+    2.107,
+    2.417,
+    3.298,
+    3.643,
+    3.965
+   ]
+  },
+  "1a901644": {
+   "text": "They’re adjacent, but 65° + 95° = 160°,",
+   "seconds": 7.09,
+   "words": [
+    0.35,
+    0.54,
+    1.516,
+    1.707,
+    2.945,
+    3.254,
+    4.85,
+    5.23
+   ]
+  },
+  "4779c1f9": {
+   "text": "so the outer arms don’t make a straight line.",
+   "seconds": 3.01,
+   "words": [
+    0.06,
+    0.203,
+    0.358,
+    0.715,
+    1.203,
+    1.417,
+    1.584,
+    1.643,
+    1.953
+   ]
+  },
+  "96473da8": {
+   "text": "∠2 is next to ∠1: they share an arm.",
+   "seconds": 3.96,
+   "words": [
+    0.373,
+    1.076,
+    1.23,
+    1.48,
+    1.6,
+    2.588,
+    2.754,
+    3.04,
+    3.135
+   ]
+  },
+  "5e3e291a": {
+   "text": "Opposite angles only share the vertex.",
+   "seconds": 2.88,
+   "words": [
+    0.06,
+    0.536,
+    1.024,
+    1.346,
+    1.596,
+    1.679
+   ]
+  },
+  "520894ae": {
+   "text": "∠4 is next to ∠1: they share an arm.",
+   "seconds": 3.83,
+   "words": [
+    0.373,
+    1.1,
+    1.254,
+    1.504,
+    1.623,
+    2.564,
+    2.73,
+    3.004,
+    3.088
+   ]
+  },
+  "c780bfa4": {
+   "text": "Look straight across the vertex.",
+   "seconds": 2.18,
+   "words": [
+    0.06,
+    0.286,
+    0.56,
+    0.882,
+    0.977
+   ]
+  },
+  "530abca8": {
+   "text": "∠1 is next to ∠2: they share an arm.",
+   "seconds": 3.49,
+   "words": [
+    0.373,
+    0.969,
+    1.111,
+    1.361,
+    1.469,
+    2.302,
+    2.469,
+    2.742,
+    2.826
+   ]
+  },
+  "a612c25a": {
+   "text": "Look straight across O.",
+   "seconds": 1.82,
+   "words": [
+    0.06,
+    0.262,
+    0.536,
+    0.989
+   ]
+  },
+  "6a7336aa": {
+   "text": "∠3 is next to ∠2: they share an arm.",
+   "seconds": 3.61,
+   "words": [
+    0.373,
+    1.052,
+    1.207,
+    1.457,
+    1.564,
+    2.421,
+    2.588,
+    2.861,
+    2.945
+   ]
+  },
+  "58a56d92": {
+   "text": "55° and 125° are adjacent, but they are not equal.",
+   "seconds": 6.48,
+   "words": [
+    0.373,
+    1.647,
+    1.778,
+    3.361,
+    3.492,
+    4.588,
+    4.73,
+    4.957,
+    5.111,
+    5.373
+   ]
+  },
+  "0692d1bc": {
+   "text": "∠2 is next to ∠1, not opposite.",
+   "seconds": 3.8,
+   "words": [
+    0.373,
+    1.147,
+    1.302,
+    1.564,
+    1.695,
+    2.564,
+    2.778
+   ]
+  },
+  "6a12203e": {
+   "text": "Together they make a linear pair: 180°.",
+   "seconds": 4.06,
+   "words": [
+    0.06,
+    0.525,
+    0.668,
+    0.846,
+    0.941,
+    1.334,
+    2.013
+   ]
+  },
+  "1b2ad96a": {
+   "text": "68° + 122° = 190°.",
+   "seconds": 6.05,
+   "words": [
+    0.373,
+    1.48,
+    1.754,
+    3.54,
+    3.933
+   ]
+  },
+  "f52debfb": {
+   "text": "A linear pair makes exactly 180°.",
+   "seconds": 4.12,
+   "words": [
+    0.06,
+    0.191,
+    0.596,
+    1.179,
+    1.465,
+    2.096
+   ]
+  },
+  "9ae0e17d": {
+   "text": "That’s 90° − 68°.",
+   "seconds": 3.48,
+   "words": [
+    0.35,
+    0.647,
+    1.469,
+    2.421
+   ]
+  },
+  "27736faa": {
+   "text": "∠3 is opposite ∠1, so they’re equal.",
+   "seconds": 4.0,
+   "words": [
+    0.06,
+    0.834,
+    1.012,
+    1.477,
+    2.477,
+    2.679,
+    2.87
+   ]
+  },
+  "9f887c2b": {
+   "text": "112° would make a linear pair with ∠1.",
+   "seconds": 4.41,
+   "words": [
+    0.373,
+    1.85,
+    1.98,
+    2.147,
+    2.242,
+    2.647,
+    3.04,
+    3.219
+   ]
+  },
+  "da6d19bb": {
+   "text": "But ∠3 is opposite ∠1.",
+   "seconds": 3.28,
+   "words": [
+    0.06,
+    0.214,
+    1.131,
+    1.321,
+    1.917
+   ]
+  },
+  "0ea047b4": {
+   "text": "∠4 is opposite ∠2, not ∠1.",
+   "seconds": 4.24,
+   "words": [
+    0.373,
+    1.04,
+    1.195,
+    1.647,
+    2.659,
+    2.933
+   ]
+  },
+  "ada7ed41": {
+   "text": "68° + 132° = 200°.",
+   "seconds": 5.77,
+   "words": [
+    0.373,
+    1.445,
+    1.707,
+    3.6,
+    4.016
+   ]
+  },
+  "9d92b462": {
+   "text": "∠1 and ∠4 make a linear pair: 180°.",
+   "seconds": 5.43,
+   "words": [
+    0.06,
+    0.988,
+    1.191,
+    1.941,
+    2.131,
+    2.238,
+    2.631,
+    3.405
+   ]
+  },
+  "f78d4a9d": {
+   "text": "A right angle is exactly 90°, a square corner.",
+   "seconds": 4.3,
+   "words": [
+    0.373,
+    0.457,
+    0.79,
+    1.183,
+    1.326,
+    1.921,
+    3.064,
+    3.159,
+    3.469
+   ]
+  },
+  "f9010141": {
+   "text": "This one is smaller than that.",
+   "seconds": 2.1,
+   "words": [
+    0.06,
+    0.275,
+    0.406,
+    0.549,
+    1.001,
+    1.144
+   ]
+  },
+  "5256eea3": {
+   "text": "Obtuse angles are bigger than 90°.",
+   "seconds": 3.49,
+   "words": [
+    0.35,
+    0.897,
+    1.397,
+    1.564,
+    1.921,
+    2.111
+   ]
+  },
+  "b7d0a7ef": {
+   "text": "This one is smaller than a square corner.",
+   "seconds": 2.68,
+   "words": [
+    0.06,
+    0.286,
+    0.5,
+    0.667,
+    1.167,
+    1.274,
+    1.333,
+    1.643
+   ]
+  },
+  "7210b1cb": {
+   "text": "Acute angles are smaller than 90°.",
+   "seconds": 3.47,
+   "words": [
+    0.35,
+    0.707,
+    1.195,
+    1.385,
+    1.897,
+    2.064
+   ]
+  },
+  "7a24a9cc": {
+   "text": "This one makes a perfect square corner.",
+   "seconds": 2.65,
+   "words": [
+    0.06,
+    0.287,
+    0.453,
+    0.703,
+    0.799,
+    1.31,
+    1.62
+   ]
+  },
+  "24bc538a": {
+   "text": "This one is exactly a square corner.",
+   "seconds": 2.72,
+   "words": [
+    0.06,
+    0.286,
+    0.5,
+    0.643,
+    1.262,
+    1.358,
+    1.691
+   ]
+  },
+  "f70cf4d7": {
+   "text": "This one opens wider than a square corner.",
+   "seconds": 2.96,
+   "words": [
+    0.06,
+    0.286,
+    0.512,
+    1.012,
+    1.429,
+    1.536,
+    1.596,
+    1.929
+   ]
+  },
+  "a97b99f6": {
+   "text": "A right angle is exactly 90°.",
+   "seconds": 3.33,
+   "words": [
+    0.373,
+    0.457,
+    0.79,
+    1.219,
+    1.373,
+    2.004
+   ]
+  },
+  "e9c72379": {
+   "text": "This one opens wider than that.",
+   "seconds": 2.41,
+   "words": [
+    0.06,
+    0.286,
+    0.489,
+    0.929,
+    1.334,
+    1.477
+   ]
+  },
+  "3b1ea683": {
+   "text": "What do 52° and 38° add up to?",
+   "seconds": 4.48,
+   "words": [
+    0.35,
+    0.492,
+    0.671,
+    1.921,
+    2.1,
+    3.159,
+    3.385,
+    3.552
+   ]
+  },
+  "9083c77a": {
+   "text": "What do 120° and 60° add up to?",
+   "seconds": 4.67,
+   "words": [
+    0.35,
+    0.492,
+    0.635,
+    2.207,
+    2.397,
+    3.302,
+    3.528,
+    3.73
+   ]
+  },
+  "94a23352": {
+   "text": "Answer the question to go on.",
+   "seconds": 2.5,
+   "words": [
+    0.373,
+    0.695,
+    0.778,
+    1.278,
+    1.373,
+    1.564
+   ]
+  },
+  "616ca7a6": {
+   "text": "Great job!",
+   "seconds": 1.83,
+   "words": [
+    0.469,
+    0.73
+   ]
+  },
+  "95938716": {
+   "text": "Well done!",
+   "seconds": 1.74,
+   "words": [
+    0.469,
+    0.683
+   ]
+  },
+  "9f085352": {
+   "text": "Amazing work!",
+   "seconds": 1.98,
+   "words": [
+    0.445,
+    0.969
+   ]
+  }
+ }
+}

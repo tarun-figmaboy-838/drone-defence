@@ -1,0 +1,35 @@
+/* Buttons under the screen (POLYGON capsules; their art is in pills.css). */
+
+/* ---------------------------------------------------------------- buttons: the POLYGON capsule kit (3-slice, caps never stretch) */
+.bar { position: fixed; z-index: 2; left: var(--sx); width: var(--sw); top: calc(var(--sy) + var(--sh) + 18px);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 16px; padding: 0 2px; }   /* equal sides: the answers stand in the very middle */
+/* the POLYGON capsules: a left cap, a stretching middle and a right cap, as plain background layers */
+.pill { --cap: 27px;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .35em; height: 54px; min-width: 112px; margin: 0; padding: 0 calc(var(--cap) + 6px) 3px; cursor: pointer;
+  border: 0;
+  font: 700 clamp(19px, .9rem + .4vw, 23px)/1 var(--font-ui); color: #4a2600; letter-spacing: .01em;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); transition: transform .2s cubic-bezier(.34, 1.56, .64, 1), filter .15s ease, opacity .2s ease; }
+.pill > * { pointer-events: none; }
+@media (hover: hover) { .pill:hover:not(:disabled):not([aria-disabled="true"]) { transform: translateY(-2px); filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .4)) brightness(1.06); } }
+.pill:active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(2px) scale(.97); transition-duration: 60ms; }
+.pill:focus-visible { outline: 3px solid var(--holo); outline-offset: 4px; border-radius: 999px; }
+/* white labels on the blue, green and red capsules: a dark outline round each letter keeps them readable */
+.pill--blue, .pill.is-right, .pill.is-wrong { color: #ffffff; text-shadow: 0 0 2px var(--ink), 0 0 2px var(--ink), 0 2px 0 var(--ink); }
+.pill.is-right { pointer-events: none; animation: pop 420ms ease-out; }
+.pill.is-wrong { opacity: .85; cursor: default; }
+.pill.is-off { filter: grayscale(.9) brightness(.7); opacity: .75; pointer-events: none; }   /* greyed, not faded (fading turns gold muddy) */
+.pill .ico { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.back { min-width: 0; width: 66px; padding: 0; justify-self: start; }
+.back .ico { width: 24px; height: 24px; fill: none; stroke-width: 3.4; }
+.next { min-width: 150px; text-transform: uppercase; letter-spacing: .04em; }
+.next[aria-disabled="true"] { filter: grayscale(.85) brightness(.85); opacity: .7; cursor: not-allowed; }
+.next-wrap { justify-self: end; }
+.next-wrap.ready .next { filter: drop-shadow(0 0 10px rgba(127, 200, 255, .65)); animation: ready 1.8s ease-in-out infinite; }   /* glow steady, size pulsing: cheap */
+/* a Next that waited for its step (the recall's Launch mission) arrives: rises, overshoots and settles */
+.next-wrap.arrive { animation: next-arrive .75s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes next-arrive { from { opacity: 0; transform: translateY(18px) scale(.7); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .next-wrap.arrive { animation: none; } }
+@keyframes ready { 50% { transform: scale(1.05); } }
+.next-wrap.nope { animation: wiggle .5s ease; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; min-width: 0; }
+.shake { animation: shake .4s ease; }

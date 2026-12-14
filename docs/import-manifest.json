@@ -1,0 +1,3640 @@
+{
+ "files": [
+  {
+   "part": "lesson",
+   "from": "src/engine/audio.js",
+   "to": "js/lesson/engine/audio.js",
+   "bytes": 5747,
+   "sourceSha256": "da8fa43f9d04fbb487c42e79dd905bc679c755ff2566f4ec76a7fc18f90723c1",
+   "importedSha256": "da8fa43f9d04fbb487c42e79dd905bc679c755ff2566f4ec76a7fc18f90723c1",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/engine/dialogue.js",
+   "to": "js/lesson/engine/dialogue.js",
+   "bytes": 23311,
+   "sourceSha256": "b43da919ed1edc859c12092da7f49015b48380ea9edbd23b0883623ef158de28",
+   "importedSha256": "b43da919ed1edc859c12092da7f49015b48380ea9edbd23b0883623ef158de28",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/engine/figure.js",
+   "to": "js/lesson/engine/figure.js",
+   "bytes": 32900,
+   "sourceSha256": "eab695dc8218e428aa0567ba764dafb647e3153e1eff2181553027d53d8ae669",
+   "importedSha256": "a871f0678822c2163477d8c978ad17f9eb8f8995f2177ef0c9120905dac50f44",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "src/engine/scene.js",
+   "to": "js/lesson/engine/scene.js",
+   "bytes": 2726,
+   "sourceSha256": "aba5c8fdf18fcfc4c44417a7760a56f2aca745a92a88b017f60b75388d776cf4",
+   "importedSha256": "0dd22a99e14f5f38446fe94106223127453fb04ffc0d7cb3d326d543e055bb08",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "src/engine/ui.js",
+   "to": "js/lesson/engine/ui.js",
+   "bytes": 2559,
+   "sourceSha256": "3db24efee97d2c122dc10ded5392623585c24e1ba53981bfa538185360aff957",
+   "importedSha256": "3db24efee97d2c122dc10ded5392623585c24e1ba53981bfa538185360aff957",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/engine/voice.js",
+   "to": "js/lesson/engine/voice.js",
+   "bytes": 6949,
+   "sourceSha256": "1915becfe9c61d21e3ba0bc9ea4d08616e9400f6f6d8888a501739c3de7c80c6",
+   "importedSha256": "fee6981734850ba89dadea7520f7e37d7ce7ee7423f2575d79f252f92f4c8b26",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "src/intro/intro.js",
+   "to": "js/lesson/intro/intro.js",
+   "bytes": 22085,
+   "sourceSha256": "3e7cfe839b9bde3ab6924282edf5a7ca4aaf5432a0bff370fa8252f2251f828d",
+   "importedSha256": "702ff1ed862b875f6b0dd8e19217c0ff52be1f4365b0d0025f7f4eb31b2e6fec",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "src/lesson/steps.js",
+   "to": "js/lesson/lesson/steps.js",
+   "bytes": 145604,
+   "sourceSha256": "eac815eeafd315513ac307a7847dc918f06cd749c8b0795a4d58d92a36663f2e",
+   "importedSha256": "4e6a14bad95de77c21d541239df3e1a868481d8a52cf8afcc42879c42b74c557",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "src/main.js",
+   "to": "js/lesson/main.js",
+   "bytes": 38409,
+   "sourceSha256": "31c07ffcabe4dda424139d249af08ec17748fec3b88889ded5d4f1795f70ffd3",
+   "importedSha256": "7e053bea6a9807151d76ea2ff2f9c67d4600011e7fd24cd0b8b0b541dfee2cd6",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "src/styles/base.css",
+   "to": "css/lesson/base.css",
+   "bytes": 2291,
+   "sourceSha256": "2ef861128b8b85d3c89bfa555f198ca57b02ba8083d0f3b0afbcec9c1a6b08c3",
+   "importedSha256": "2ef861128b8b85d3c89bfa555f198ca57b02ba8083d0f3b0afbcec9c1a6b08c3",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/styles/buttons.css",
+   "to": "css/lesson/buttons.css",
+   "bytes": 3422,
+   "sourceSha256": "8d818a8f9006513d64ca70089a09ad37ab4643bdb723dfd7d5a141c3b1e434d6",
+   "importedSha256": "8d818a8f9006513d64ca70089a09ad37ab4643bdb723dfd7d5a141c3b1e434d6",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/styles/cards.css",
+   "to": "css/lesson/cards.css",
+   "bytes": 37868,
+   "sourceSha256": "09320c4f8f754cca44db52b6a50e18529eb2e6783377b662527ad33dc947f2df",
+   "importedSha256": "09320c4f8f754cca44db52b6a50e18529eb2e6783377b662527ad33dc947f2df",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/styles/hq.css",
+   "to": "css/lesson/hq.css",
+   "bytes": 7450,
+   "sourceSha256": "c13282990a6c035f556b8b076f6c14698a0ff47ec6a708481e496369772fe7b2",
+   "importedSha256": "c13282990a6c035f556b8b076f6c14698a0ff47ec6a708481e496369772fe7b2",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/styles/intro.css",
+   "to": "css/lesson/intro.css",
+   "bytes": 4599,
+   "sourceSha256": "4454c3dea1edfeb5999b29d2dc6c00ad130f32999d9d8a017b69da151ebf7e33",
+   "importedSha256": "4454c3dea1edfeb5999b29d2dc6c00ad130f32999d9d8a017b69da151ebf7e33",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/styles/narration.css",
+   "to": "css/lesson/narration.css",
+   "bytes": 8372,
+   "sourceSha256": "a282b3bf5b2aef41001a21c206b2b116ac00ef41768f86eea83141138637a476",
+   "importedSha256": "a282b3bf5b2aef41001a21c206b2b116ac00ef41768f86eea83141138637a476",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/styles/phone.css",
+   "to": "css/lesson/phone.css",
+   "bytes": 6326,
+   "sourceSha256": "76c22f065e8fac9d2cd9490a0f413f22b048f54942fb5554ddefdf14e24ab94a",
+   "importedSha256": "76c22f065e8fac9d2cd9490a0f413f22b048f54942fb5554ddefdf14e24ab94a",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/styles/pills.css",
+   "to": "css/lesson/pills.css",
+   "bytes": 38193,
+   "sourceSha256": "d76a6ac21d0c9b559f679297c4cdd5e15bda4b446a7035bf2391fa639aefa2a8",
+   "importedSha256": "d76a6ac21d0c9b559f679297c4cdd5e15bda4b446a7035bf2391fa639aefa2a8",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/styles/recall.css",
+   "to": "css/lesson/recall.css",
+   "bytes": 6405,
+   "sourceSha256": "cec9f38e63f5e41bc5be00edf27f81627e41fe4d4cd681a153cae7386fe965fd",
+   "importedSha256": "f036265438ae3259386e5fe68506faf81b0d1f8812d1836011b92f58cc5b3315",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "src/styles/stage.css",
+   "to": "css/lesson/stage.css",
+   "bytes": 11856,
+   "sourceSha256": "732ecc1ab2346040724ca66971390d2b1abf8ad6b1e1c3cba465417549538702",
+   "importedSha256": "732ecc1ab2346040724ca66971390d2b1abf8ad6b1e1c3cba465417549538702",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/styles/start.css",
+   "to": "css/lesson/start.css",
+   "bytes": 4784,
+   "sourceSha256": "85a23deb60c4aea339d083f048bdb0d71c9e588016897671b999df5f20434168",
+   "importedSha256": "85a23deb60c4aea339d083f048bdb0d71c9e588016897671b999df5f20434168",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "src/styles/tokens.css",
+   "to": "css/lesson/tokens.css",
+   "bytes": 3998,
+   "sourceSha256": "1611a1c0c3a3b81af44d097c75456a90b6e77788517ba950432c63dda3ae1316",
+   "importedSha256": "1611a1c0c3a3b81af44d097c75456a90b6e77788517ba950432c63dda3ae1316",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/bg/hq-tall.webp",
+   "to": "assets/images/lesson/bg/hq-tall.webp",
+   "bytes": 54736,
+   "sourceSha256": "36a8f452e5b3e6eb754761909e54fd71e00c69650e2317763e72dd37c3b955a1",
+   "importedSha256": "36a8f452e5b3e6eb754761909e54fd71e00c69650e2317763e72dd37c3b955a1",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/bg/hq-wide.webp",
+   "to": "assets/images/lesson/bg/hq-wide.webp",
+   "bytes": 73952,
+   "sourceSha256": "e5a7a3046c2b54091e86d859e619b7b0517b0842ded54ee67985476f3ff472d0",
+   "importedSha256": "e5a7a3046c2b54091e86d859e619b7b0517b0842ded54ee67985476f3ff472d0",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/drone/aqua.webp",
+   "to": "assets/images/lesson/drone/aqua.webp",
+   "bytes": 21066,
+   "sourceSha256": "75a34d83d285ec11c7a184e1d81cb6420d48cedab8f634c6fb4d06ac89abbcac",
+   "importedSha256": "75a34d83d285ec11c7a184e1d81cb6420d48cedab8f634c6fb4d06ac89abbcac",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/drone/tangerine.webp",
+   "to": "assets/images/lesson/drone/tangerine.webp",
+   "bytes": 21270,
+   "sourceSha256": "c3dd4336e8bde5a7d1b3d4983c03afea20b5a479dfc05c8c0772d1ef0445817b",
+   "importedSha256": "c3dd4336e8bde5a7d1b3d4983c03afea20b5a479dfc05c8c0772d1ef0445817b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/hall/projector.webp",
+   "to": "assets/images/lesson/hall/projector.webp",
+   "bytes": 89288,
+   "sourceSha256": "5a52ad335c58cf49f60fe5d209ba6184a493920430f24767f66beb59188834ac",
+   "importedSha256": "5a52ad335c58cf49f60fe5d209ba6184a493920430f24767f66beb59188834ac",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/hint/hand.webp",
+   "to": "assets/images/lesson/hint/hand.webp",
+   "bytes": 7100,
+   "sourceSha256": "dc3713557db523e886018ab0af9d89f003928d5fe5df798bfa1303c9949e7fd4",
+   "importedSha256": "dc3713557db523e886018ab0af9d89f003928d5fe5df798bfa1303c9949e7fd4",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/intro/corridor.webp",
+   "to": "assets/images/lesson/intro/corridor.webp",
+   "bytes": 112242,
+   "sourceSha256": "6c2eda28e75389a9fcc0bb6acdbda4c95c09038e0f85221679772b16687f365e",
+   "importedSha256": "6c2eda28e75389a9fcc0bb6acdbda4c95c09038e0f85221679772b16687f365e",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/intro/door-l.webp",
+   "to": "assets/images/lesson/intro/door-l.webp",
+   "bytes": 7904,
+   "sourceSha256": "5b16b790589b066b7b8006064661eebc1ad452c0dc11898572c40c53536eacd9",
+   "importedSha256": "5b16b790589b066b7b8006064661eebc1ad452c0dc11898572c40c53536eacd9",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/intro/door-r.webp",
+   "to": "assets/images/lesson/intro/door-r.webp",
+   "bytes": 7932,
+   "sourceSha256": "77d6d93524f5a3f5efc590d4fed7ca941009cb51a6bee6d421c4c48d25db18b5",
+   "importedSha256": "77d6d93524f5a3f5efc590d4fed7ca941009cb51a6bee6d421c4c48d25db18b5",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/intro/gate-frame.webp",
+   "to": "assets/images/lesson/intro/gate-frame.webp",
+   "bytes": 88870,
+   "sourceSha256": "a92639b5e424c21c4c9146657c2411e2c84aec88b5e43c65319c535cb8bdbe0a",
+   "importedSha256": "a92639b5e424c21c4c9146657c2411e2c84aec88b5e43c65319c535cb8bdbe0a",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/intro/hall-360.webp",
+   "to": "assets/images/lesson/intro/hall-360.webp",
+   "bytes": 422772,
+   "sourceSha256": "08c169b3fbdedb24ad08885488379faff60fb9713e3e23dbb8267f774a4e3ed5",
+   "importedSha256": "08c169b3fbdedb24ad08885488379faff60fb9713e3e23dbb8267f774a4e3ed5",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/recall/card.webp",
+   "to": "assets/images/lesson/recall/card.webp",
+   "bytes": 41994,
+   "sourceSha256": "f6fcae5dddbd911eb642c05b4f3bcb7769dbc83cb5a0e1ec210ec71f56975e0b",
+   "importedSha256": "f6fcae5dddbd911eb642c05b4f3bcb7769dbc83cb5a0e1ec210ec71f56975e0b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/start/banner.webp",
+   "to": "assets/images/lesson/start/banner.webp",
+   "bytes": 115618,
+   "sourceSha256": "d9dbc61bce81b7c6447990dfabaffbdf841678a599897491d3721ba9c66ea36d",
+   "importedSha256": "d9dbc61bce81b7c6447990dfabaffbdf841678a599897491d3721ba9c66ea36d",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/start/play.webp",
+   "to": "assets/images/lesson/start/play.webp",
+   "bytes": 19988,
+   "sourceSha256": "6733465f12b2786b4f586575f563012da60adc40bc9fd064b149a39da38a0fb5",
+   "importedSha256": "6733465f12b2786b4f586575f563012da60adc40bc9fd064b149a39da38a0fb5",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/ui/start/title.webp",
+   "to": "assets/images/lesson/start/title.webp",
+   "bytes": 90714,
+   "sourceSha256": "68893ef8a60b4be8bb96dae05ac91d8fbc25ff582f9fb2978f0a3619b8d3b2e2",
+   "importedSha256": "68893ef8a60b4be8bb96dae05ac91d8fbc25ff582f9fb2978f0a3619b8d3b2e2",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/01aae066.m4a",
+   "to": "assets/VO/en/lesson/01aae066.m4a",
+   "bytes": 30604,
+   "sourceSha256": "6b240f5499896427d736e797a45eeb46dc7fd58fbee241c999f7e554009ad970",
+   "importedSha256": "6b240f5499896427d736e797a45eeb46dc7fd58fbee241c999f7e554009ad970",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/04ed37ec.m4a",
+   "to": "assets/VO/en/lesson/04ed37ec.m4a",
+   "bytes": 42890,
+   "sourceSha256": "10d9240551037fb57e64c943546155f65296949cde2864ae66a8191a8a4c662c",
+   "importedSha256": "10d9240551037fb57e64c943546155f65296949cde2864ae66a8191a8a4c662c",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/04ee6ea5.m4a",
+   "to": "assets/VO/en/lesson/04ee6ea5.m4a",
+   "bytes": 36696,
+   "sourceSha256": "470f0b68cbf86ba819e577b3e9bd6e4c33cb8585348b3559b6c14765b5f4d0aa",
+   "importedSha256": "470f0b68cbf86ba819e577b3e9bd6e4c33cb8585348b3559b6c14765b5f4d0aa",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/05065d7b.m4a",
+   "to": "assets/VO/en/lesson/05065d7b.m4a",
+   "bytes": 53661,
+   "sourceSha256": "01f31c0d23d69cd8b135130553a80cd1793cb2b2050be78646cb7d2ce1473bc5",
+   "importedSha256": "01f31c0d23d69cd8b135130553a80cd1793cb2b2050be78646cb7d2ce1473bc5",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/0640014d.m4a",
+   "to": "assets/VO/en/lesson/0640014d.m4a",
+   "bytes": 23967,
+   "sourceSha256": "f7d99f19e48f33af67f1085e7ee941dd28f172571e855fd892aef816abc0fad6",
+   "importedSha256": "f7d99f19e48f33af67f1085e7ee941dd28f172571e855fd892aef816abc0fad6",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/0692d1bc.m4a",
+   "to": "assets/VO/en/lesson/0692d1bc.m4a",
+   "bytes": 37130,
+   "sourceSha256": "aa7f86d5e2f5deb00af3a389936c6d0c6feebce804868dc9131e1ebe86e8cb31",
+   "importedSha256": "aa7f86d5e2f5deb00af3a389936c6d0c6feebce804868dc9131e1ebe86e8cb31",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/0693b5bd.m4a",
+   "to": "assets/VO/en/lesson/0693b5bd.m4a",
+   "bytes": 25690,
+   "sourceSha256": "39e8e9d2c43a9fe934e824a06fd18a5c0123b8c85d6191350b8d7f014e23c97b",
+   "importedSha256": "39e8e9d2c43a9fe934e824a06fd18a5c0123b8c85d6191350b8d7f014e23c97b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/08088006.m4a",
+   "to": "assets/VO/en/lesson/08088006.m4a",
+   "bytes": 25208,
+   "sourceSha256": "d51fe7b144fc3b90921ba91f3705d7fce13b63bb0e9f27714f5a2d459247d69d",
+   "importedSha256": "d51fe7b144fc3b90921ba91f3705d7fce13b63bb0e9f27714f5a2d459247d69d",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/08088065.m4a",
+   "to": "assets/VO/en/lesson/08088065.m4a",
+   "bytes": 25744,
+   "sourceSha256": "843348192c54856d0d18f47f8526c675ff47e1b08b073585b0561577e1ea313b",
+   "importedSha256": "843348192c54856d0d18f47f8526c675ff47e1b08b073585b0561577e1ea313b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/0a1a0fe6.m4a",
+   "to": "assets/VO/en/lesson/0a1a0fe6.m4a",
+   "bytes": 23153,
+   "sourceSha256": "bba9a06a6abffef392864def1754ac42739da88222d87588d299d5e5ccd08cd1",
+   "importedSha256": "bba9a06a6abffef392864def1754ac42739da88222d87588d299d5e5ccd08cd1",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/0b9e7cb7.m4a",
+   "to": "assets/VO/en/lesson/0b9e7cb7.m4a",
+   "bytes": 23637,
+   "sourceSha256": "f99b9a9beb5df057ebfb82965e0a1319beb7478ec8889949c3d9a1d537980d14",
+   "importedSha256": "f99b9a9beb5df057ebfb82965e0a1319beb7478ec8889949c3d9a1d537980d14",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/0bce12b5.m4a",
+   "to": "assets/VO/en/lesson/0bce12b5.m4a",
+   "bytes": 22946,
+   "sourceSha256": "fbe8b3133b4895e76d3cbc9f1b7ba541cc6cbb8b069c9fa96212104f4ee4c56e",
+   "importedSha256": "fbe8b3133b4895e76d3cbc9f1b7ba541cc6cbb8b069c9fa96212104f4ee4c56e",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/0caefa9c.m4a",
+   "to": "assets/VO/en/lesson/0caefa9c.m4a",
+   "bytes": 20488,
+   "sourceSha256": "500ecf437c4e5ae9a4060f9fdef1391b128e217be2b59aec008043224ed5b918",
+   "importedSha256": "500ecf437c4e5ae9a4060f9fdef1391b128e217be2b59aec008043224ed5b918",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/0d0efa4c.m4a",
+   "to": "assets/VO/en/lesson/0d0efa4c.m4a",
+   "bytes": 18603,
+   "sourceSha256": "708d2443d4ce5f779198ac742ff4f27becc45e6c3bc91cf3d567116b58e3d3af",
+   "importedSha256": "708d2443d4ce5f779198ac742ff4f27becc45e6c3bc91cf3d567116b58e3d3af",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/0e8db722.m4a",
+   "to": "assets/VO/en/lesson/0e8db722.m4a",
+   "bytes": 55241,
+   "sourceSha256": "21b2301afa524419ec3d6bf9c95106232ec9549ba3922307c268406ba28741b6",
+   "importedSha256": "21b2301afa524419ec3d6bf9c95106232ec9549ba3922307c268406ba28741b6",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/0ea047b4.m4a",
+   "to": "assets/VO/en/lesson/0ea047b4.m4a",
+   "bytes": 38390,
+   "sourceSha256": "cb09018030acf6932e10a28781d14ac59cebeb45143ee4903c8af0310be1539b",
+   "importedSha256": "cb09018030acf6932e10a28781d14ac59cebeb45143ee4903c8af0310be1539b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/0ee9fe4a.m4a",
+   "to": "assets/VO/en/lesson/0ee9fe4a.m4a",
+   "bytes": 34411,
+   "sourceSha256": "90f8269bf93dcc1fd6a5afeb50802efd4466236085a3dfc61219366c8ae0152d",
+   "importedSha256": "90f8269bf93dcc1fd6a5afeb50802efd4466236085a3dfc61219366c8ae0152d",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/100b7c62.m4a",
+   "to": "assets/VO/en/lesson/100b7c62.m4a",
+   "bytes": 17613,
+   "sourceSha256": "5fe5193883204dc2cf7d31097a72bf0cbbcf2731bccb78a08ac22c8e6eba8204",
+   "importedSha256": "5fe5193883204dc2cf7d31097a72bf0cbbcf2731bccb78a08ac22c8e6eba8204",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/11fcf620.m4a",
+   "to": "assets/VO/en/lesson/11fcf620.m4a",
+   "bytes": 21901,
+   "sourceSha256": "e9a79a1fb66d025afba00e981ac3ee201ebe80088c652d3a06341d66f22cb2c1",
+   "importedSha256": "e9a79a1fb66d025afba00e981ac3ee201ebe80088c652d3a06341d66f22cb2c1",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/12e3d16c.m4a",
+   "to": "assets/VO/en/lesson/12e3d16c.m4a",
+   "bytes": 35711,
+   "sourceSha256": "949af4ca59e3c42cf0219f5a40dbc91454a241dbafdbde96ab53145fca1673ec",
+   "importedSha256": "949af4ca59e3c42cf0219f5a40dbc91454a241dbafdbde96ab53145fca1673ec",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/146bb5c1.m4a",
+   "to": "assets/VO/en/lesson/146bb5c1.m4a",
+   "bytes": 30545,
+   "sourceSha256": "241d6324ea02cb6a13ca10f059b50372b297d2ea0d887cc1bae22737e3804cf2",
+   "importedSha256": "241d6324ea02cb6a13ca10f059b50372b297d2ea0d887cc1bae22737e3804cf2",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/14a1c8fb.m4a",
+   "to": "assets/VO/en/lesson/14a1c8fb.m4a",
+   "bytes": 28561,
+   "sourceSha256": "19612e10641e5fd72ba0d7baf1fceec17ffcf24aed643ea16eef2e28500674ad",
+   "importedSha256": "19612e10641e5fd72ba0d7baf1fceec17ffcf24aed643ea16eef2e28500674ad",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/19638648.m4a",
+   "to": "assets/VO/en/lesson/19638648.m4a",
+   "bytes": 24678,
+   "sourceSha256": "76e73c98857057a8a603981f0c90e5374311822191b6e61cc68d6264db6d83f5",
+   "importedSha256": "76e73c98857057a8a603981f0c90e5374311822191b6e61cc68d6264db6d83f5",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/1970f655.m4a",
+   "to": "assets/VO/en/lesson/1970f655.m4a",
+   "bytes": 25820,
+   "sourceSha256": "5d0100ffef2526c54afcf576a88e69b3866c446be38dd261b9bf73cee5400765",
+   "importedSha256": "5d0100ffef2526c54afcf576a88e69b3866c446be38dd261b9bf73cee5400765",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/1a901644.m4a",
+   "to": "assets/VO/en/lesson/1a901644.m4a",
+   "bytes": 62038,
+   "sourceSha256": "8a0e6499cfabae8e4d27b8865bbaf2f400338a7b7b08261fe4955d24fa52e6d6",
+   "importedSha256": "8a0e6499cfabae8e4d27b8865bbaf2f400338a7b7b08261fe4955d24fa52e6d6",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/1ac9de9a.m4a",
+   "to": "assets/VO/en/lesson/1ac9de9a.m4a",
+   "bytes": 26834,
+   "sourceSha256": "a30cd83c477364513d442077656eaed14117f29570a0235f8025be6431d9e2ac",
+   "importedSha256": "a30cd83c477364513d442077656eaed14117f29570a0235f8025be6431d9e2ac",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/1b2ad96a.m4a",
+   "to": "assets/VO/en/lesson/1b2ad96a.m4a",
+   "bytes": 54047,
+   "sourceSha256": "0c2f20583ba9f0b6dcc2a09005c3e3e634b5ae7b5ced216f1abe2666b4b903f5",
+   "importedSha256": "0c2f20583ba9f0b6dcc2a09005c3e3e634b5ae7b5ced216f1abe2666b4b903f5",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/24bc538a.m4a",
+   "to": "assets/VO/en/lesson/24bc538a.m4a",
+   "bytes": 24148,
+   "sourceSha256": "fa1b4a061e6cb9b777d3469dfeb8b80246d87ddc6d4ab6a8364e37598f28b8a3",
+   "importedSha256": "fa1b4a061e6cb9b777d3469dfeb8b80246d87ddc6d4ab6a8364e37598f28b8a3",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/27736faa.m4a",
+   "to": "assets/VO/en/lesson/27736faa.m4a",
+   "bytes": 34163,
+   "sourceSha256": "b52a4ddfd6b83faf33206046f6d39f1613a498ff45238dd45764957539aeb375",
+   "importedSha256": "b52a4ddfd6b83faf33206046f6d39f1613a498ff45238dd45764957539aeb375",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/2c9c4fc8.m4a",
+   "to": "assets/VO/en/lesson/2c9c4fc8.m4a",
+   "bytes": 27518,
+   "sourceSha256": "e64d3c1af9f91361174179ba4d6cab9a85cab775ffcabd8a15639c79827299e6",
+   "importedSha256": "e64d3c1af9f91361174179ba4d6cab9a85cab775ffcabd8a15639c79827299e6",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/2f72cdaf.m4a",
+   "to": "assets/VO/en/lesson/2f72cdaf.m4a",
+   "bytes": 27734,
+   "sourceSha256": "d40b01e5727fddc3d7df415eb410073645dbf01ad567fa3bf755675ab17c3a3b",
+   "importedSha256": "d40b01e5727fddc3d7df415eb410073645dbf01ad567fa3bf755675ab17c3a3b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/2ff341e9.m4a",
+   "to": "assets/VO/en/lesson/2ff341e9.m4a",
+   "bytes": 39070,
+   "sourceSha256": "ab551b6c81c00cfd312a7d6958765fd7a84ad9fda74ce624c3f760134fc6fa43",
+   "importedSha256": "ab551b6c81c00cfd312a7d6958765fd7a84ad9fda74ce624c3f760134fc6fa43",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/30b95a92.m4a",
+   "to": "assets/VO/en/lesson/30b95a92.m4a",
+   "bytes": 30473,
+   "sourceSha256": "ae44167c879e5148c0fc4fec493910e323ea48daccaa00b783e5a3742a357bc3",
+   "importedSha256": "ae44167c879e5148c0fc4fec493910e323ea48daccaa00b783e5a3742a357bc3",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/35c94059.m4a",
+   "to": "assets/VO/en/lesson/35c94059.m4a",
+   "bytes": 47532,
+   "sourceSha256": "d38869b1c037b15494a8c1998afbcc5e76208db21157bee5a631625a1e41e454",
+   "importedSha256": "d38869b1c037b15494a8c1998afbcc5e76208db21157bee5a631625a1e41e454",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/361301ab.m4a",
+   "to": "assets/VO/en/lesson/361301ab.m4a",
+   "bytes": 27256,
+   "sourceSha256": "7266ad87d41a0850a03675b7b9ea2bb30a4568128c600174e8d8823ade280936",
+   "importedSha256": "7266ad87d41a0850a03675b7b9ea2bb30a4568128c600174e8d8823ade280936",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/3a58934b.m4a",
+   "to": "assets/VO/en/lesson/3a58934b.m4a",
+   "bytes": 28034,
+   "sourceSha256": "64e6a91a7b9283ec5e8fd49f9f8ac960bb8ca8ec429ee17337405d457d52d931",
+   "importedSha256": "64e6a91a7b9283ec5e8fd49f9f8ac960bb8ca8ec429ee17337405d457d52d931",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/3b1ea683.m4a",
+   "to": "assets/VO/en/lesson/3b1ea683.m4a",
+   "bytes": 39773,
+   "sourceSha256": "d33ac161fbb6fbc4df867a4a5a1345e64f87ecd62c778ee2b978c30f9bf7039b",
+   "importedSha256": "d33ac161fbb6fbc4df867a4a5a1345e64f87ecd62c778ee2b978c30f9bf7039b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/3bbb9473.m4a",
+   "to": "assets/VO/en/lesson/3bbb9473.m4a",
+   "bytes": 32739,
+   "sourceSha256": "b781e23b070dbfd7254f684e061092776784ba840cdfe68dc38a05acc3b70dd7",
+   "importedSha256": "b781e23b070dbfd7254f684e061092776784ba840cdfe68dc38a05acc3b70dd7",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/3c0fa94f.m4a",
+   "to": "assets/VO/en/lesson/3c0fa94f.m4a",
+   "bytes": 26858,
+   "sourceSha256": "9c1c94f521424f06b69b7616cddf5f008fd9890b031559984b22a9ed64f07abb",
+   "importedSha256": "9c1c94f521424f06b69b7616cddf5f008fd9890b031559984b22a9ed64f07abb",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/4175e776.m4a",
+   "to": "assets/VO/en/lesson/4175e776.m4a",
+   "bytes": 49341,
+   "sourceSha256": "e5aca7860f4194f8a4275e0f0cb55103e60c06a63f745ccfbca324bc04f33052",
+   "importedSha256": "e5aca7860f4194f8a4275e0f0cb55103e60c06a63f745ccfbca324bc04f33052",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/4779c1f9.m4a",
+   "to": "assets/VO/en/lesson/4779c1f9.m4a",
+   "bytes": 25341,
+   "sourceSha256": "a63367103e620e6643012a539b4d8573f6b0fed8d265f445d5676eaa7359da27",
+   "importedSha256": "a63367103e620e6643012a539b4d8573f6b0fed8d265f445d5676eaa7359da27",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/4abdfcab.m4a",
+   "to": "assets/VO/en/lesson/4abdfcab.m4a",
+   "bytes": 45808,
+   "sourceSha256": "c33c8eec63f171f74427065ae8f891b7a81bd98bad881781b601fe899e9df1c0",
+   "importedSha256": "c33c8eec63f171f74427065ae8f891b7a81bd98bad881781b601fe899e9df1c0",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/4b3e466c.m4a",
+   "to": "assets/VO/en/lesson/4b3e466c.m4a",
+   "bytes": 20180,
+   "sourceSha256": "2185523a16c7109ecc378fdb6f17468b7947fe2a0a8deb35504730a4fb61f664",
+   "importedSha256": "2185523a16c7109ecc378fdb6f17468b7947fe2a0a8deb35504730a4fb61f664",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/4c54beee.m4a",
+   "to": "assets/VO/en/lesson/4c54beee.m4a",
+   "bytes": 41588,
+   "sourceSha256": "4f64c032faeade9411f1c549430cae59408c90791c0ca7157cfb09ed7b6c52bd",
+   "importedSha256": "4f64c032faeade9411f1c549430cae59408c90791c0ca7157cfb09ed7b6c52bd",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/4d83384c.m4a",
+   "to": "assets/VO/en/lesson/4d83384c.m4a",
+   "bytes": 27464,
+   "sourceSha256": "499304d11eeafabee5584af5d8e63bbcbd75470f09e97829652d13316af16795",
+   "importedSha256": "499304d11eeafabee5584af5d8e63bbcbd75470f09e97829652d13316af16795",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/520894ae.m4a",
+   "to": "assets/VO/en/lesson/520894ae.m4a",
+   "bytes": 35949,
+   "sourceSha256": "b78923f9a7d6175da6148f3a28fccb03d9c3af3e593868e409c6ff8c6a5439a4",
+   "importedSha256": "b78923f9a7d6175da6148f3a28fccb03d9c3af3e593868e409c6ff8c6a5439a4",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/5256eea3.m4a",
+   "to": "assets/VO/en/lesson/5256eea3.m4a",
+   "bytes": 34342,
+   "sourceSha256": "39ca69ab819a94c938d6b2892d4b95bd46059780675b9db4e2edfeb0f5bcd8db",
+   "importedSha256": "39ca69ab819a94c938d6b2892d4b95bd46059780675b9db4e2edfeb0f5bcd8db",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/529464c1.m4a",
+   "to": "assets/VO/en/lesson/529464c1.m4a",
+   "bytes": 39979,
+   "sourceSha256": "3c08a1bbc82e984e724b681c2d1f728fc2ed652ff25d3aceff225a88d0e31160",
+   "importedSha256": "3c08a1bbc82e984e724b681c2d1f728fc2ed652ff25d3aceff225a88d0e31160",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/530abca8.m4a",
+   "to": "assets/VO/en/lesson/530abca8.m4a",
+   "bytes": 34683,
+   "sourceSha256": "1395576f70167be7bcba44b1314719f605e97774437186620a29be7265ae3b49",
+   "importedSha256": "1395576f70167be7bcba44b1314719f605e97774437186620a29be7265ae3b49",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/537df1a9.m4a",
+   "to": "assets/VO/en/lesson/537df1a9.m4a",
+   "bytes": 30327,
+   "sourceSha256": "2ab0369922f7bc9f50e7185545b506d4b590ca0e681348d3cc6c5a785baaa9c7",
+   "importedSha256": "2ab0369922f7bc9f50e7185545b506d4b590ca0e681348d3cc6c5a785baaa9c7",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/58a56d92.m4a",
+   "to": "assets/VO/en/lesson/58a56d92.m4a",
+   "bytes": 53354,
+   "sourceSha256": "d89c75bb8745d12d14ca122d0bebddabd053651e12ee8bca473f864a86c1bab2",
+   "importedSha256": "d89c75bb8745d12d14ca122d0bebddabd053651e12ee8bca473f864a86c1bab2",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/5bb3ab4b.m4a",
+   "to": "assets/VO/en/lesson/5bb3ab4b.m4a",
+   "bytes": 64493,
+   "sourceSha256": "beb487ecbf71f28fd3af186a9ce2dfed929213e3de76433be3af90b171980dd6",
+   "importedSha256": "beb487ecbf71f28fd3af186a9ce2dfed929213e3de76433be3af90b171980dd6",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/5d864adf.m4a",
+   "to": "assets/VO/en/lesson/5d864adf.m4a",
+   "bytes": 39432,
+   "sourceSha256": "db4db169f0a052e6a471f5287250a289c67320074d89d40bc623991bfa8de487",
+   "importedSha256": "db4db169f0a052e6a471f5287250a289c67320074d89d40bc623991bfa8de487",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/5e3e291a.m4a",
+   "to": "assets/VO/en/lesson/5e3e291a.m4a",
+   "bytes": 25019,
+   "sourceSha256": "a84898b6c48e419942665b5d379de0c2d02265dd5ccfce45bf567143d2033de8",
+   "importedSha256": "a84898b6c48e419942665b5d379de0c2d02265dd5ccfce45bf567143d2033de8",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/616ca7a6.m4a",
+   "to": "assets/VO/en/lesson/616ca7a6.m4a",
+   "bytes": 16830,
+   "sourceSha256": "58540a36b251c16edb3331433542d8995433218a9788da7e1386a7dfe0f2527b",
+   "importedSha256": "58540a36b251c16edb3331433542d8995433218a9788da7e1386a7dfe0f2527b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/6a12203e.m4a",
+   "to": "assets/VO/en/lesson/6a12203e.m4a",
+   "bytes": 34731,
+   "sourceSha256": "b140013a79b0c31502de3c5e930c01ad78bae5f5d3f8d9297f3a43356d72c9fd",
+   "importedSha256": "b140013a79b0c31502de3c5e930c01ad78bae5f5d3f8d9297f3a43356d72c9fd",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/6a7336aa.m4a",
+   "to": "assets/VO/en/lesson/6a7336aa.m4a",
+   "bytes": 34568,
+   "sourceSha256": "7fa6a02fc010a3e3a6871f208c1ac2283d825133ae972820b4f241b710b42739",
+   "importedSha256": "7fa6a02fc010a3e3a6871f208c1ac2283d825133ae972820b4f241b710b42739",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/6adcb033.m4a",
+   "to": "assets/VO/en/lesson/6adcb033.m4a",
+   "bytes": 23547,
+   "sourceSha256": "5c965456efbe7ca7ee6daf4086dfc9ff68255df47bce9747fa9e4978f544eb4e",
+   "importedSha256": "5c965456efbe7ca7ee6daf4086dfc9ff68255df47bce9747fa9e4978f544eb4e",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/6c4e643d.m4a",
+   "to": "assets/VO/en/lesson/6c4e643d.m4a",
+   "bytes": 24167,
+   "sourceSha256": "89b8fddb153a576b16aa9ffe43a6f90c937e121431803f2df2db74fb6ed6d236",
+   "importedSha256": "89b8fddb153a576b16aa9ffe43a6f90c937e121431803f2df2db74fb6ed6d236",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/71a551d9.m4a",
+   "to": "assets/VO/en/lesson/71a551d9.m4a",
+   "bytes": 26018,
+   "sourceSha256": "96287882ddb67ce5c5b3ae9ad8d6ab13ae3334888f541e13466aa10b2258aac9",
+   "importedSha256": "96287882ddb67ce5c5b3ae9ad8d6ab13ae3334888f541e13466aa10b2258aac9",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/7210b1cb.m4a",
+   "to": "assets/VO/en/lesson/7210b1cb.m4a",
+   "bytes": 34295,
+   "sourceSha256": "3c256e7f45be94291e5ba7ad43be9cd0a087ccb94ee5138a3acc0610b7e07fe4",
+   "importedSha256": "3c256e7f45be94291e5ba7ad43be9cd0a087ccb94ee5138a3acc0610b7e07fe4",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/74f5e698.m4a",
+   "to": "assets/VO/en/lesson/74f5e698.m4a",
+   "bytes": 39399,
+   "sourceSha256": "040200390fc3fea7c5290ba2ec96fd355c9ba301aa04d12eae40de0e6034864d",
+   "importedSha256": "040200390fc3fea7c5290ba2ec96fd355c9ba301aa04d12eae40de0e6034864d",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/75a38a54.m4a",
+   "to": "assets/VO/en/lesson/75a38a54.m4a",
+   "bytes": 33382,
+   "sourceSha256": "c8d67d143238511df64ed62041f58bd609412754336029a6d16f9faca79ab777",
+   "importedSha256": "c8d67d143238511df64ed62041f58bd609412754336029a6d16f9faca79ab777",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/761ebdfb.m4a",
+   "to": "assets/VO/en/lesson/761ebdfb.m4a",
+   "bytes": 23515,
+   "sourceSha256": "50b1b4e9909c7c1ca550723d00d73264a6533a3cb3eac7d5994cd14e91f0113b",
+   "importedSha256": "50b1b4e9909c7c1ca550723d00d73264a6533a3cb3eac7d5994cd14e91f0113b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/7a24a9cc.m4a",
+   "to": "assets/VO/en/lesson/7a24a9cc.m4a",
+   "bytes": 23200,
+   "sourceSha256": "d612ed737ddb87b9a077b3204edb7eb9bec4c5c65ebe85e3b9fd1e36f703f96b",
+   "importedSha256": "d612ed737ddb87b9a077b3204edb7eb9bec4c5c65ebe85e3b9fd1e36f703f96b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/806785af.m4a",
+   "to": "assets/VO/en/lesson/806785af.m4a",
+   "bytes": 22812,
+   "sourceSha256": "ad5b13d392588a112cf359289e64c0eca2273b2f148f5e705e816be233e09394",
+   "importedSha256": "ad5b13d392588a112cf359289e64c0eca2273b2f148f5e705e816be233e09394",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/829acf6f.m4a",
+   "to": "assets/VO/en/lesson/829acf6f.m4a",
+   "bytes": 41420,
+   "sourceSha256": "7275df4b0f1f43d5fd657ac69599badd509d5675e40d9854427a41bcc9a99bf7",
+   "importedSha256": "7275df4b0f1f43d5fd657ac69599badd509d5675e40d9854427a41bcc9a99bf7",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/82d0657d.m4a",
+   "to": "assets/VO/en/lesson/82d0657d.m4a",
+   "bytes": 26122,
+   "sourceSha256": "10b0f8283dbac5c6223673ef53af564ca1aa82d96bbacfc621ff78674f81f70e",
+   "importedSha256": "10b0f8283dbac5c6223673ef53af564ca1aa82d96bbacfc621ff78674f81f70e",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/854f727f.m4a",
+   "to": "assets/VO/en/lesson/854f727f.m4a",
+   "bytes": 34407,
+   "sourceSha256": "1cd6e67cabe60ed80b3cb2a270058ad3d710637fae2e4334b73000cff284b118",
+   "importedSha256": "1cd6e67cabe60ed80b3cb2a270058ad3d710637fae2e4334b73000cff284b118",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/857aefa0.m4a",
+   "to": "assets/VO/en/lesson/857aefa0.m4a",
+   "bytes": 52313,
+   "sourceSha256": "a9a50747fa4916a4d00f6472c1751fc5ef7f887ade01f74a97487e5716d357df",
+   "importedSha256": "a9a50747fa4916a4d00f6472c1751fc5ef7f887ade01f74a97487e5716d357df",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/86f01ffe.m4a",
+   "to": "assets/VO/en/lesson/86f01ffe.m4a",
+   "bytes": 24644,
+   "sourceSha256": "93df1fd650868f71b49d7cccadc6e63b2bc6f91be64b525df6ccea04223a61fa",
+   "importedSha256": "93df1fd650868f71b49d7cccadc6e63b2bc6f91be64b525df6ccea04223a61fa",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/87716fa8.m4a",
+   "to": "assets/VO/en/lesson/87716fa8.m4a",
+   "bytes": 26165,
+   "sourceSha256": "7e3b0fce7ec0a82a50290c607a3aa6480094aebc0af4d96c29ef4a3f846d0e02",
+   "importedSha256": "7e3b0fce7ec0a82a50290c607a3aa6480094aebc0af4d96c29ef4a3f846d0e02",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/8981f1cd.m4a",
+   "to": "assets/VO/en/lesson/8981f1cd.m4a",
+   "bytes": 21066,
+   "sourceSha256": "fc22ca830ed45b966ccf1b09c6d1cc76737e852188b3a0f32d2ad18b1a9e4b26",
+   "importedSha256": "fc22ca830ed45b966ccf1b09c6d1cc76737e852188b3a0f32d2ad18b1a9e4b26",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/9083c77a.m4a",
+   "to": "assets/VO/en/lesson/9083c77a.m4a",
+   "bytes": 40124,
+   "sourceSha256": "975f069b8fcdbe873a9ebfe50971cedbf72d91cc708e41bbbf631e39ba68a5c0",
+   "importedSha256": "975f069b8fcdbe873a9ebfe50971cedbf72d91cc708e41bbbf631e39ba68a5c0",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/90aa4d3e.m4a",
+   "to": "assets/VO/en/lesson/90aa4d3e.m4a",
+   "bytes": 22598,
+   "sourceSha256": "fe6b2400f3d37a5a7c6530cba985253bfa99f10227f74e0357d9d4078a4d020b",
+   "importedSha256": "fe6b2400f3d37a5a7c6530cba985253bfa99f10227f74e0357d9d4078a4d020b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/94a23352.m4a",
+   "to": "assets/VO/en/lesson/94a23352.m4a",
+   "bytes": 23877,
+   "sourceSha256": "55e06ab4122378adffc4387f3bf71c16dacca25de3d0a247d743e3ca1d472466",
+   "importedSha256": "55e06ab4122378adffc4387f3bf71c16dacca25de3d0a247d743e3ca1d472466",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/95938716.m4a",
+   "to": "assets/VO/en/lesson/95938716.m4a",
+   "bytes": 16188,
+   "sourceSha256": "fddb8517ae516dde77d9e439450090ab9a475c8e50f133f934ca5d9798aae68c",
+   "importedSha256": "fddb8517ae516dde77d9e439450090ab9a475c8e50f133f934ca5d9798aae68c",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/96473da8.m4a",
+   "to": "assets/VO/en/lesson/96473da8.m4a",
+   "bytes": 37510,
+   "sourceSha256": "1111d9d3f4f4f047a4ad31e8a7becef50dea9007c4c4b6890f05f5235e0b5456",
+   "importedSha256": "1111d9d3f4f4f047a4ad31e8a7becef50dea9007c4c4b6890f05f5235e0b5456",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/97fcf9fe.m4a",
+   "to": "assets/VO/en/lesson/97fcf9fe.m4a",
+   "bytes": 21684,
+   "sourceSha256": "80130f3137d2360ede46b72dedbeee8d8e3a532ff9766973f4d81e7e363fb43d",
+   "importedSha256": "80130f3137d2360ede46b72dedbeee8d8e3a532ff9766973f4d81e7e363fb43d",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/98be6b57.m4a",
+   "to": "assets/VO/en/lesson/98be6b57.m4a",
+   "bytes": 21952,
+   "sourceSha256": "a9c04a2ca6d963c479346d6f0f095ac36e8c191b0d42f1a848578648d435aecb",
+   "importedSha256": "a9c04a2ca6d963c479346d6f0f095ac36e8c191b0d42f1a848578648d435aecb",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/98d6eb94.m4a",
+   "to": "assets/VO/en/lesson/98d6eb94.m4a",
+   "bytes": 24893,
+   "sourceSha256": "4a7d9ef709d48935fab28e7a69e6942620859c0c58d4f4d7c58695c1f93a8a25",
+   "importedSha256": "4a7d9ef709d48935fab28e7a69e6942620859c0c58d4f4d7c58695c1f93a8a25",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/9ae0e17d.m4a",
+   "to": "assets/VO/en/lesson/9ae0e17d.m4a",
+   "bytes": 32942,
+   "sourceSha256": "4676b465e3614b1ef7286b3746786665c0fa46ee1d8f36fb990c4e6e8c3cf55f",
+   "importedSha256": "4676b465e3614b1ef7286b3746786665c0fa46ee1d8f36fb990c4e6e8c3cf55f",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/9bc1d1d1.m4a",
+   "to": "assets/VO/en/lesson/9bc1d1d1.m4a",
+   "bytes": 45827,
+   "sourceSha256": "a4857eb9ec749e9d4bc652c316e344333733ef49551e216f41846eb3f825fd80",
+   "importedSha256": "a4857eb9ec749e9d4bc652c316e344333733ef49551e216f41846eb3f825fd80",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/9d92b462.m4a",
+   "to": "assets/VO/en/lesson/9d92b462.m4a",
+   "bytes": 45516,
+   "sourceSha256": "a7064aa2bf649963c553842576f96e47feb82484cc0b38d79ad6af89167300b1",
+   "importedSha256": "a7064aa2bf649963c553842576f96e47feb82484cc0b38d79ad6af89167300b1",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/9e405912.m4a",
+   "to": "assets/VO/en/lesson/9e405912.m4a",
+   "bytes": 23477,
+   "sourceSha256": "2a58002f23bfacc731c1b77d3bc3cb1e4eb1eac0067cab006feb0b875874c97f",
+   "importedSha256": "2a58002f23bfacc731c1b77d3bc3cb1e4eb1eac0067cab006feb0b875874c97f",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/9f085352.m4a",
+   "to": "assets/VO/en/lesson/9f085352.m4a",
+   "bytes": 18590,
+   "sourceSha256": "4ab6121ec53a1e0dac09f0ec54609f6e2114a2ebebaa520fbcec93e94df89248",
+   "importedSha256": "4ab6121ec53a1e0dac09f0ec54609f6e2114a2ebebaa520fbcec93e94df89248",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/9f887c2b.m4a",
+   "to": "assets/VO/en/lesson/9f887c2b.m4a",
+   "bytes": 41953,
+   "sourceSha256": "481ecea7dd0b2e992646b92bc9fd6ffcd7326b4f89525b57db4c7c7b90840f69",
+   "importedSha256": "481ecea7dd0b2e992646b92bc9fd6ffcd7326b4f89525b57db4c7c7b90840f69",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/a1584191.m4a",
+   "to": "assets/VO/en/lesson/a1584191.m4a",
+   "bytes": 36050,
+   "sourceSha256": "5d3bf6e099b1d0e361e247257014c4d3978d51eb5ca6ee7a1862b876618a6bb6",
+   "importedSha256": "5d3bf6e099b1d0e361e247257014c4d3978d51eb5ca6ee7a1862b876618a6bb6",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/a503e29d.m4a",
+   "to": "assets/VO/en/lesson/a503e29d.m4a",
+   "bytes": 45078,
+   "sourceSha256": "f9ff37a5df48daa3853b6a9d45c0ee513432be8a79a8dd769d92c3adc5e74325",
+   "importedSha256": "f9ff37a5df48daa3853b6a9d45c0ee513432be8a79a8dd769d92c3adc5e74325",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/a5304083.m4a",
+   "to": "assets/VO/en/lesson/a5304083.m4a",
+   "bytes": 23458,
+   "sourceSha256": "f4cd2e7be35d3bf8f53b0199ef6898d55106456d4d3de98aea91ef5097a48d2f",
+   "importedSha256": "f4cd2e7be35d3bf8f53b0199ef6898d55106456d4d3de98aea91ef5097a48d2f",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/a612c25a.m4a",
+   "to": "assets/VO/en/lesson/a612c25a.m4a",
+   "bytes": 16156,
+   "sourceSha256": "2d3be3430281c7b06be26434767f01eb0d75fbd42c5b686d0cfbe86d4e8a7d79",
+   "importedSha256": "2d3be3430281c7b06be26434767f01eb0d75fbd42c5b686d0cfbe86d4e8a7d79",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/a8d65f20.m4a",
+   "to": "assets/VO/en/lesson/a8d65f20.m4a",
+   "bytes": 28568,
+   "sourceSha256": "d2314759c13989988fe36f086cc5d4f77797349610b24024092ab06cac6298ad",
+   "importedSha256": "d2314759c13989988fe36f086cc5d4f77797349610b24024092ab06cac6298ad",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/a97b99f6.m4a",
+   "to": "assets/VO/en/lesson/a97b99f6.m4a",
+   "bytes": 33384,
+   "sourceSha256": "abc369dff063d0b8d409d963557c60b6ba38d52fe479fc25e8e211645612552b",
+   "importedSha256": "abc369dff063d0b8d409d963557c60b6ba38d52fe479fc25e8e211645612552b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/ada7ed41.m4a",
+   "to": "assets/VO/en/lesson/ada7ed41.m4a",
+   "bytes": 51551,
+   "sourceSha256": "814a8901567ed991361e538d7ac3cef4b922bba6fd1297063cb16f3d528afec6",
+   "importedSha256": "814a8901567ed991361e538d7ac3cef4b922bba6fd1297063cb16f3d528afec6",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/af335174.m4a",
+   "to": "assets/VO/en/lesson/af335174.m4a",
+   "bytes": 18315,
+   "sourceSha256": "f554eaa3c51bcadbf8dfa6b1dd55a1670ce2448cfb7e8ddabbe18e5476ee9011",
+   "importedSha256": "f554eaa3c51bcadbf8dfa6b1dd55a1670ce2448cfb7e8ddabbe18e5476ee9011",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/af8ca950.m4a",
+   "to": "assets/VO/en/lesson/af8ca950.m4a",
+   "bytes": 36428,
+   "sourceSha256": "5becb42e5a81786951cac1c1ad8ee104bccc57f10210fb309667c3127df4c993",
+   "importedSha256": "5becb42e5a81786951cac1c1ad8ee104bccc57f10210fb309667c3127df4c993",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/afae6d65.m4a",
+   "to": "assets/VO/en/lesson/afae6d65.m4a",
+   "bytes": 20985,
+   "sourceSha256": "3c80f58600fee95fb78bc98376299cf871b3037ba6529fccf08873b8e0f21ffb",
+   "importedSha256": "3c80f58600fee95fb78bc98376299cf871b3037ba6529fccf08873b8e0f21ffb",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/b1391971.m4a",
+   "to": "assets/VO/en/lesson/b1391971.m4a",
+   "bytes": 18308,
+   "sourceSha256": "81790a00a4d03abc903788268719018ce95bfddd6abe4a278846960f4ba7b534",
+   "importedSha256": "81790a00a4d03abc903788268719018ce95bfddd6abe4a278846960f4ba7b534",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/b7d0a7ef.m4a",
+   "to": "assets/VO/en/lesson/b7d0a7ef.m4a",
+   "bytes": 23186,
+   "sourceSha256": "23885b949c64545bf1b85f65e646550534d5dfe5a6b5b5488d831258dc9a5ae7",
+   "importedSha256": "23885b949c64545bf1b85f65e646550534d5dfe5a6b5b5488d831258dc9a5ae7",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/be54f44d.m4a",
+   "to": "assets/VO/en/lesson/be54f44d.m4a",
+   "bytes": 45691,
+   "sourceSha256": "2c108e2c848a32e1bc17458674c08fd0ace11df240fc3032a06abc6cf4f8772b",
+   "importedSha256": "2c108e2c848a32e1bc17458674c08fd0ace11df240fc3032a06abc6cf4f8772b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/bee6e148.m4a",
+   "to": "assets/VO/en/lesson/bee6e148.m4a",
+   "bytes": 24779,
+   "sourceSha256": "3094703f746ec2b9e2ab2cf6b568a8d520310b2699cf20eb241bc41e22cf3895",
+   "importedSha256": "3094703f746ec2b9e2ab2cf6b568a8d520310b2699cf20eb241bc41e22cf3895",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/bfa0de1c.m4a",
+   "to": "assets/VO/en/lesson/bfa0de1c.m4a",
+   "bytes": 20009,
+   "sourceSha256": "7878fad46bfa950d71a211d80da3227d4d23cd80763249cb1a336cff0d1cd789",
+   "importedSha256": "7878fad46bfa950d71a211d80da3227d4d23cd80763249cb1a336cff0d1cd789",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/c3a1425c.m4a",
+   "to": "assets/VO/en/lesson/c3a1425c.m4a",
+   "bytes": 36386,
+   "sourceSha256": "a0839bb4aa6e32ac8fd08bf0c3beec8fc775a6558f91bcdc0b00d4173f5daaa4",
+   "importedSha256": "a0839bb4aa6e32ac8fd08bf0c3beec8fc775a6558f91bcdc0b00d4173f5daaa4",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/c3a94694.m4a",
+   "to": "assets/VO/en/lesson/c3a94694.m4a",
+   "bytes": 35481,
+   "sourceSha256": "8f047edd5b293c5382d3231eb289502c1819cc4466bbee7148d3ccd22fe65901",
+   "importedSha256": "8f047edd5b293c5382d3231eb289502c1819cc4466bbee7148d3ccd22fe65901",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/c72426ef.m4a",
+   "to": "assets/VO/en/lesson/c72426ef.m4a",
+   "bytes": 30116,
+   "sourceSha256": "2099eaa46a6bf7323dca03ff4cee7a2767b04ff488d21bf175e084a56556248c",
+   "importedSha256": "2099eaa46a6bf7323dca03ff4cee7a2767b04ff488d21bf175e084a56556248c",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/c780bfa4.m4a",
+   "to": "assets/VO/en/lesson/c780bfa4.m4a",
+   "bytes": 19038,
+   "sourceSha256": "c75192ab930ae971d577754d95e38b3acc05cb0290e65be9dff54be605d2ec37",
+   "importedSha256": "c75192ab930ae971d577754d95e38b3acc05cb0290e65be9dff54be605d2ec37",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/c7e28864.m4a",
+   "to": "assets/VO/en/lesson/c7e28864.m4a",
+   "bytes": 30584,
+   "sourceSha256": "818ec4ddfcfe6f9a1a8d23a6dd13bb9be4d5aa8d89b7137b21292964378e785b",
+   "importedSha256": "818ec4ddfcfe6f9a1a8d23a6dd13bb9be4d5aa8d89b7137b21292964378e785b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/ca40d7c6.m4a",
+   "to": "assets/VO/en/lesson/ca40d7c6.m4a",
+   "bytes": 21377,
+   "sourceSha256": "cca980d1e07fb683fcc2f57844e04770007b34602c9e011259d38f6a102a7d7c",
+   "importedSha256": "cca980d1e07fb683fcc2f57844e04770007b34602c9e011259d38f6a102a7d7c",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/cc025747.m4a",
+   "to": "assets/VO/en/lesson/cc025747.m4a",
+   "bytes": 22371,
+   "sourceSha256": "637c0fd9974209b0720821e60861afee74f54d5dd514c608a74dc5506197098b",
+   "importedSha256": "637c0fd9974209b0720821e60861afee74f54d5dd514c608a74dc5506197098b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/ccd54c0d.m4a",
+   "to": "assets/VO/en/lesson/ccd54c0d.m4a",
+   "bytes": 16853,
+   "sourceSha256": "68ff0a338d3dfc4c52874a721c6ff0d9065e17ff0c44211a28b73fca78a05b94",
+   "importedSha256": "68ff0a338d3dfc4c52874a721c6ff0d9065e17ff0c44211a28b73fca78a05b94",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/ccf0f604.m4a",
+   "to": "assets/VO/en/lesson/ccf0f604.m4a",
+   "bytes": 27323,
+   "sourceSha256": "fbaee05e59c7afb2b34692c1a7f6938a975472e549e0720cba1226b90d0eaa1d",
+   "importedSha256": "fbaee05e59c7afb2b34692c1a7f6938a975472e549e0720cba1226b90d0eaa1d",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/ce2ebc51.m4a",
+   "to": "assets/VO/en/lesson/ce2ebc51.m4a",
+   "bytes": 35808,
+   "sourceSha256": "7a6efe83c3ecc00624b30c6abf3b974d96f95e1d911e44c6af5df885ccf137d6",
+   "importedSha256": "7a6efe83c3ecc00624b30c6abf3b974d96f95e1d911e44c6af5df885ccf137d6",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/d217ba5a.m4a",
+   "to": "assets/VO/en/lesson/d217ba5a.m4a",
+   "bytes": 36520,
+   "sourceSha256": "0620b6e2021f9896f6f05544fbcecaf83e1cc14a8205cd52ac5e856837d0eeca",
+   "importedSha256": "0620b6e2021f9896f6f05544fbcecaf83e1cc14a8205cd52ac5e856837d0eeca",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/d60352b6.m4a",
+   "to": "assets/VO/en/lesson/d60352b6.m4a",
+   "bytes": 32851,
+   "sourceSha256": "ea92ed9012c93f8a37f2c91d4aed76106da83233e8a5c35d65b9352c94512835",
+   "importedSha256": "ea92ed9012c93f8a37f2c91d4aed76106da83233e8a5c35d65b9352c94512835",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/da6d19bb.m4a",
+   "to": "assets/VO/en/lesson/da6d19bb.m4a",
+   "bytes": 28060,
+   "sourceSha256": "454f67ae590c514ce7ba4f99d1250678fc557ea7e2fb4af219f7cd275b339971",
+   "importedSha256": "454f67ae590c514ce7ba4f99d1250678fc557ea7e2fb4af219f7cd275b339971",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/dac1f606.m4a",
+   "to": "assets/VO/en/lesson/dac1f606.m4a",
+   "bytes": 27264,
+   "sourceSha256": "4184be27a24281a99744d5eee5036de24abe963beaae4b8757e361084386b7a2",
+   "importedSha256": "4184be27a24281a99744d5eee5036de24abe963beaae4b8757e361084386b7a2",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/de5411c5.m4a",
+   "to": "assets/VO/en/lesson/de5411c5.m4a",
+   "bytes": 24394,
+   "sourceSha256": "1d219930745b52d971ce1bc5518a320863e9f2f326824a1286582ce5cf2d6a89",
+   "importedSha256": "1d219930745b52d971ce1bc5518a320863e9f2f326824a1286582ce5cf2d6a89",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/df631b30.m4a",
+   "to": "assets/VO/en/lesson/df631b30.m4a",
+   "bytes": 26306,
+   "sourceSha256": "f87eabf1ba1a77c5a33a9dd556f2f9530f3484a3ca498ece0924721400b577ba",
+   "importedSha256": "f87eabf1ba1a77c5a33a9dd556f2f9530f3484a3ca498ece0924721400b577ba",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/e426976f.m4a",
+   "to": "assets/VO/en/lesson/e426976f.m4a",
+   "bytes": 19728,
+   "sourceSha256": "a431b2506166b8fd3e8070fe1e0e6adabf0e943d8165b49590010a81c0bc92ee",
+   "importedSha256": "a431b2506166b8fd3e8070fe1e0e6adabf0e943d8165b49590010a81c0bc92ee",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/e7d11940.m4a",
+   "to": "assets/VO/en/lesson/e7d11940.m4a",
+   "bytes": 45311,
+   "sourceSha256": "1add64bb5f630ea829b550ce9a866bbb8cb94a5afcb0838b6b7d8f5005d7148b",
+   "importedSha256": "1add64bb5f630ea829b550ce9a866bbb8cb94a5afcb0838b6b7d8f5005d7148b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/e9b54d71.m4a",
+   "to": "assets/VO/en/lesson/e9b54d71.m4a",
+   "bytes": 26054,
+   "sourceSha256": "51304559d68f60310d40ae09d5ec67648c7fcc6d06a025dde59d5de0a07a9683",
+   "importedSha256": "51304559d68f60310d40ae09d5ec67648c7fcc6d06a025dde59d5de0a07a9683",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/e9c72379.m4a",
+   "to": "assets/VO/en/lesson/e9c72379.m4a",
+   "bytes": 21515,
+   "sourceSha256": "6587c4b9a7d070fbe66dc2c8f75265c47f5738600424070c75cb1dc9e4349b53",
+   "importedSha256": "6587c4b9a7d070fbe66dc2c8f75265c47f5738600424070c75cb1dc9e4349b53",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/edd007ee.m4a",
+   "to": "assets/VO/en/lesson/edd007ee.m4a",
+   "bytes": 34946,
+   "sourceSha256": "c150f5eb4f3c5cda6eec56d72aad7188f41977a6a7216bf4dce7c2a9d052c3fb",
+   "importedSha256": "c150f5eb4f3c5cda6eec56d72aad7188f41977a6a7216bf4dce7c2a9d052c3fb",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f289d921.m4a",
+   "to": "assets/VO/en/lesson/f289d921.m4a",
+   "bytes": 21524,
+   "sourceSha256": "e19f7894b6986b22488854e4d76cc4df584f5b52d58b63fd1051bd9a14a29351",
+   "importedSha256": "e19f7894b6986b22488854e4d76cc4df584f5b52d58b63fd1051bd9a14a29351",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f343dbfe.m4a",
+   "to": "assets/VO/en/lesson/f343dbfe.m4a",
+   "bytes": 19035,
+   "sourceSha256": "b80c9bc8d9f1f4cd65b6854e1a3a5795609629001bfb6494b7cc38f28ff615c8",
+   "importedSha256": "b80c9bc8d9f1f4cd65b6854e1a3a5795609629001bfb6494b7cc38f28ff615c8",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f4f8ef72.m4a",
+   "to": "assets/VO/en/lesson/f4f8ef72.m4a",
+   "bytes": 20678,
+   "sourceSha256": "294bc94bb67acd1c4f875a6c9c305166caa7e3d46ecdc4a6a28443d3a9aad8e0",
+   "importedSha256": "294bc94bb67acd1c4f875a6c9c305166caa7e3d46ecdc4a6a28443d3a9aad8e0",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f4f8ef91.m4a",
+   "to": "assets/VO/en/lesson/f4f8ef91.m4a",
+   "bytes": 21101,
+   "sourceSha256": "70a4fce743b87c6e560a418eb32772df9cc4217053e31573a9d7a72792baaae1",
+   "importedSha256": "70a4fce743b87c6e560a418eb32772df9cc4217053e31573a9d7a72792baaae1",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f52debfb.m4a",
+   "to": "assets/VO/en/lesson/f52debfb.m4a",
+   "bytes": 35226,
+   "sourceSha256": "02c01cb55a31cecd6a3479917258f460f4cc0add0fc3d03888fc6f4a1b2080fa",
+   "importedSha256": "02c01cb55a31cecd6a3479917258f460f4cc0add0fc3d03888fc6f4a1b2080fa",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f589ab63.m4a",
+   "to": "assets/VO/en/lesson/f589ab63.m4a",
+   "bytes": 33273,
+   "sourceSha256": "1429cb39fbe3df620b3e19a43f2a9941e6f333e28219e6f2aeeab26f467b4a44",
+   "importedSha256": "1429cb39fbe3df620b3e19a43f2a9941e6f333e28219e6f2aeeab26f467b4a44",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f6aac18c.m4a",
+   "to": "assets/VO/en/lesson/f6aac18c.m4a",
+   "bytes": 38392,
+   "sourceSha256": "aadf49c0d4816ef787ac6aa3a423fc4d930e76ab2a0c5a72b8549e7f6ae34820",
+   "importedSha256": "aadf49c0d4816ef787ac6aa3a423fc4d930e76ab2a0c5a72b8549e7f6ae34820",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f6abf583.m4a",
+   "to": "assets/VO/en/lesson/f6abf583.m4a",
+   "bytes": 18795,
+   "sourceSha256": "a4e6fb5724b6b32b6a344132395a26dc3bfb41e823763135886c8af5948603df",
+   "importedSha256": "a4e6fb5724b6b32b6a344132395a26dc3bfb41e823763135886c8af5948603df",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f70cf4d7.m4a",
+   "to": "assets/VO/en/lesson/f70cf4d7.m4a",
+   "bytes": 26021,
+   "sourceSha256": "dbc468dc0cae672964f855d7ae1635282a12a3ff8cbb34bb315efa94dce5476f",
+   "importedSha256": "dbc468dc0cae672964f855d7ae1635282a12a3ff8cbb34bb315efa94dce5476f",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f78d4a9d.m4a",
+   "to": "assets/VO/en/lesson/f78d4a9d.m4a",
+   "bytes": 40292,
+   "sourceSha256": "0a40cca5e849331a510303650cdb369c0363dce74457b913cae0a7786871c683",
+   "importedSha256": "0a40cca5e849331a510303650cdb369c0363dce74457b913cae0a7786871c683",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f9010141.m4a",
+   "to": "assets/VO/en/lesson/f9010141.m4a",
+   "bytes": 18225,
+   "sourceSha256": "0180bc1702f07006732547e222c4f23a66f031531943d1137d34571bca3e4d79",
+   "importedSha256": "0180bc1702f07006732547e222c4f23a66f031531943d1137d34571bca3e4d79",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f91b76c1.m4a",
+   "to": "assets/VO/en/lesson/f91b76c1.m4a",
+   "bytes": 44504,
+   "sourceSha256": "4a1f846d2fc19dd6d682f1f13e599c1cdb6e63588c4e41fc4c3ce6435c66ab17",
+   "importedSha256": "4a1f846d2fc19dd6d682f1f13e599c1cdb6e63588c4e41fc4c3ce6435c66ab17",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/f9bbd765.m4a",
+   "to": "assets/VO/en/lesson/f9bbd765.m4a",
+   "bytes": 32474,
+   "sourceSha256": "70b74d959cf8958572a6af9ecbc40ea52ab305898333cca5fa06082bfeddf447",
+   "importedSha256": "70b74d959cf8958572a6af9ecbc40ea52ab305898333cca5fa06082bfeddf447",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/fa652523.m4a",
+   "to": "assets/VO/en/lesson/fa652523.m4a",
+   "bytes": 50241,
+   "sourceSha256": "0accf4326ed398b6a7ba74a6271ad5708695b3bd30ef129516c254a4926733b6",
+   "importedSha256": "0accf4326ed398b6a7ba74a6271ad5708695b3bd30ef129516c254a4926733b6",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/fb0fff7c.m4a",
+   "to": "assets/VO/en/lesson/fb0fff7c.m4a",
+   "bytes": 29509,
+   "sourceSha256": "4f1d3a4a4fd48f9e441eba90f420aca4f9fd5e79b354681463a27f16db218277",
+   "importedSha256": "4f1d3a4a4fd48f9e441eba90f420aca4f9fd5e79b354681463a27f16db218277",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/fe4f5bb4.m4a",
+   "to": "assets/VO/en/lesson/fe4f5bb4.m4a",
+   "bytes": 48400,
+   "sourceSha256": "b97567904538fb1211874d831c33f711ac98fdf7f36f74023718fb81d094b654",
+   "importedSha256": "b97567904538fb1211874d831c33f711ac98fdf7f36f74023718fb81d094b654",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/vo/manifest.json",
+   "to": "assets/VO/en/lesson/manifest.json",
+   "bytes": 27217,
+   "sourceSha256": "f6e329d855b9297acf845158ea641462100e04d7e77fc612b985b27d80425a4e",
+   "importedSha256": "f6e329d855b9297acf845158ea641462100e04d7e77fc612b985b27d80425a4e",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/fonts/fredoka.woff2",
+   "to": "assets/fonts/fredoka.woff2",
+   "bytes": 29704,
+   "sourceSha256": "27d49d7c8362279bf81267c615481f4be9548d7568d58889aeb1a6395dd6c070",
+   "importedSha256": "27d49d7c8362279bf81267c615481f4be9548d7568d58889aeb1a6395dd6c070",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/fonts/lilita-one.woff2",
+   "to": "assets/fonts/lilita-one.woff2",
+   "bytes": 10676,
+   "sourceSha256": "8d6cd0f298738a92ca9bf6e13f54a9191afd06ce04ea00ebbf24499c017191b7",
+   "importedSha256": "8d6cd0f298738a92ca9bf6e13f54a9191afd06ce04ea00ebbf24499c017191b7",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "assets/fonts/noto-sans-math.woff2",
+   "to": "assets/fonts/noto-sans-math.woff2",
+   "bytes": 852,
+   "sourceSha256": "4ced63a4299361747af34d4931ec572e0bbbb344c8357ea04f9eaa20c96abb66",
+   "importedSha256": "4ced63a4299361747af34d4931ec572e0bbbb344c8357ea04f9eaa20c96abb66",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "tools/vo/make_vo.py",
+   "to": "tools/lesson/vo/make_vo.py",
+   "bytes": 9257,
+   "sourceSha256": "30af7732759338edefd3c98680df0d884ce2287ca2f4b8ab5b60e998b2ee273e",
+   "importedSha256": "88cd9dc955924f0f41ad7920c6ba96d83408e8425359739b92e44b2afc3681ef",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "tools/vo/split_vo.py",
+   "to": "tools/lesson/vo/split_vo.py",
+   "bytes": 9560,
+   "sourceSha256": "3c60c1c4ee55aebf4614abd5df4287e21ca3baac2aca953ddb290e9eb1ef9c21",
+   "importedSha256": "0ea1c6d306727abe45856ebd4fcbef2885d78becd05f185d35796fcfde17e3dd",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/cut_green.py",
+   "to": "tools/lesson/ui/cut_green.py",
+   "bytes": 2588,
+   "sourceSha256": "59338cbef844f69714b329e618e874b2cc0c5e12400bf5102ca8470054c6dfa4",
+   "importedSha256": "14e30c95187c1ddc74b14ed5eb7cc1cc44207b1279d4501f642dd724f1b1b9ac",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/encode_images.py",
+   "to": "tools/lesson/ui/encode_images.py",
+   "bytes": 3886,
+   "sourceSha256": "6519d5757e2cdbbffa2c2da4ef0cfcd3cf52e6ecdbce1731631d1b7db373387a",
+   "importedSha256": "4d4273503f86dae6688f45671cc3b64061c5296ea34b273db5001929cf87fa29",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/inline_pills.py",
+   "to": "tools/lesson/ui/inline_pills.py",
+   "bytes": 1870,
+   "sourceSha256": "37358a025ebe1a7809215aa3812a85cdaa0e876b8e8f78f2ce648ce2b7018d00",
+   "importedSha256": "c597d5277d587efb2bf9354461f4fb9218651a07513329aaf23f22afb5b0a6e3",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/plain_wall.py",
+   "to": "tools/lesson/ui/plain_wall.py",
+   "bytes": 4209,
+   "sourceSha256": "e0bc2f1184979cfd80fe1d424e6dfe773e5f4b157650f32b37bc51c99acabe92",
+   "importedSha256": "c9d0f0c4939a41d06afe99ba1eb88e0216be13a0a5da3607187c618aed34ce5f",
+   "rewritten": true
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/polygon/pill-blue-l.webp",
+   "to": "tools/lesson/ui/polygon/pill-blue-l.webp",
+   "bytes": 12118,
+   "sourceSha256": "1851eaabd168ed28ca86a5f91aabd70b4f136e0b83ab79c2057ee196c6d5acb2",
+   "importedSha256": "1851eaabd168ed28ca86a5f91aabd70b4f136e0b83ab79c2057ee196c6d5acb2",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/polygon/pill-blue-m.webp",
+   "to": "tools/lesson/ui/polygon/pill-blue-m.webp",
+   "bytes": 1136,
+   "sourceSha256": "6b6e7f3ebe602922c24c347bd724a0ae7bf38ed297a5da1bd690b02318b3e8aa",
+   "importedSha256": "6b6e7f3ebe602922c24c347bd724a0ae7bf38ed297a5da1bd690b02318b3e8aa",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/polygon/pill-blue-r.webp",
+   "to": "tools/lesson/ui/polygon/pill-blue-r.webp",
+   "bytes": 11380,
+   "sourceSha256": "50d4edec111774785509412b783fe780b26efb9f7a31520107bd1b1a27d5b4af",
+   "importedSha256": "50d4edec111774785509412b783fe780b26efb9f7a31520107bd1b1a27d5b4af",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/polygon/pill-gold-l.webp",
+   "to": "tools/lesson/ui/polygon/pill-gold-l.webp",
+   "bytes": 11926,
+   "sourceSha256": "8ff1ab156871e74c4b46ec7fb2c7192c76ef29551eac7aa089278ebe6cbfc89b",
+   "importedSha256": "8ff1ab156871e74c4b46ec7fb2c7192c76ef29551eac7aa089278ebe6cbfc89b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/polygon/pill-gold-m.webp",
+   "to": "tools/lesson/ui/polygon/pill-gold-m.webp",
+   "bytes": 1036,
+   "sourceSha256": "bc28a621fb52458c81778f3174c76f5aeee4a76796c67a868facc461a8adeeb2",
+   "importedSha256": "bc28a621fb52458c81778f3174c76f5aeee4a76796c67a868facc461a8adeeb2",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/polygon/pill-gold-r.webp",
+   "to": "tools/lesson/ui/polygon/pill-gold-r.webp",
+   "bytes": 11266,
+   "sourceSha256": "e9f335a51eead834d9112a98ec73e0a08a27ede693c4ebe3a7a8ac4e11b8de76",
+   "importedSha256": "e9f335a51eead834d9112a98ec73e0a08a27ede693c4ebe3a7a8ac4e11b8de76",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/polygon/pill-green-l.webp",
+   "to": "tools/lesson/ui/polygon/pill-green-l.webp",
+   "bytes": 11638,
+   "sourceSha256": "591b4ecd712e6d045e29600d5d9f7c2cf7508543ec4717c28b4f7f39364819a5",
+   "importedSha256": "591b4ecd712e6d045e29600d5d9f7c2cf7508543ec4717c28b4f7f39364819a5",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/polygon/pill-green-m.webp",
+   "to": "tools/lesson/ui/polygon/pill-green-m.webp",
+   "bytes": 1126,
+   "sourceSha256": "549cae88b01e3b26883297d66f2ac137c4382b5dbcf1b75898765d156e4e83b4",
+   "importedSha256": "549cae88b01e3b26883297d66f2ac137c4382b5dbcf1b75898765d156e4e83b4",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/polygon/pill-green-r.webp",
+   "to": "tools/lesson/ui/polygon/pill-green-r.webp",
+   "bytes": 10960,
+   "sourceSha256": "f6ceb4d682a447f3315c66191b5abe32d9770cd8fc6562c33300e024727c8e21",
+   "importedSha256": "f6ceb4d682a447f3315c66191b5abe32d9770cd8fc6562c33300e024727c8e21",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/polygon/pill-red-l.webp",
+   "to": "tools/lesson/ui/polygon/pill-red-l.webp",
+   "bytes": 11694,
+   "sourceSha256": "de4bf7f3942ac7b7783be4803919c0426bd1315e32aec77e489fecb3b0665b29",
+   "importedSha256": "de4bf7f3942ac7b7783be4803919c0426bd1315e32aec77e489fecb3b0665b29",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/polygon/pill-red-m.webp",
+   "to": "tools/lesson/ui/polygon/pill-red-m.webp",
+   "bytes": 960,
+   "sourceSha256": "ce444b72b8e660863f93cd3b60f8080248b0233682f26376283ce2b80a51de8d",
+   "importedSha256": "ce444b72b8e660863f93cd3b60f8080248b0233682f26376283ce2b80a51de8d",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "tools/ui/polygon/pill-red-r.webp",
+   "to": "tools/lesson/ui/polygon/pill-red-r.webp",
+   "bytes": 11018,
+   "sourceSha256": "d022fe8f590eb9a887e97c9d3d1d2058584994785abcc3593839f0d26bea441c",
+   "importedSha256": "d022fe8f590eb9a887e97c9d3d1d2058584994785abcc3593839f0d26bea441c",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "docs/lesson-design.md",
+   "to": "docs/sources/lesson/lesson-design.md",
+   "bytes": 28395,
+   "sourceSha256": "8612b4c9bb9807001a5075c94fbde60953ea6875ef8188563999c98b8c73ce2e",
+   "importedSha256": "8612b4c9bb9807001a5075c94fbde60953ea6875ef8188563999c98b8c73ce2e",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "docs/narration.md",
+   "to": "docs/sources/lesson/narration.md",
+   "bytes": 4942,
+   "sourceSha256": "31d75a378c46b4d2cd0a86fdb853c58b5cd9a74817ea598d8c896c95e002b4fa",
+   "importedSha256": "31d75a378c46b4d2cd0a86fdb853c58b5cd9a74817ea598d8c896c95e002b4fa",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "README.md",
+   "to": "docs/sources/lesson/README.md",
+   "bytes": 8874,
+   "sourceSha256": "c61a0dc3400cb1774e9146348c3bd6e5c5b9f7ebbaf544260bc26ba607f1b87b",
+   "importedSha256": "c61a0dc3400cb1774e9146348c3bd6e5c5b9f7ebbaf544260bc26ba607f1b87b",
+   "rewritten": false
+  },
+  {
+   "part": "lesson",
+   "from": "index.html",
+   "to": "docs/sources/lesson/index.source.html",
+   "bytes": 7170,
+   "sourceSha256": "c17d107d76f0f09e956df311a552fa599e88f467938800449c41db51d19759d0",
+   "importedSha256": "c17d107d76f0f09e956df311a552fa599e88f467938800449c41db51d19759d0",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/audio/audio.js",
+   "to": "js/game/audio/audio.js",
+   "bytes": 22305,
+   "sourceSha256": "868ecde6079b28d513f30093a6e0fd3a12b75b02d484e0717d03f35973c11e30",
+   "importedSha256": "9d3594db2599a7668813d2a193fcd14c5b41421132937337fab6f8c1e9212a3c",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/audio/vo.js",
+   "to": "js/game/audio/vo.js",
+   "bytes": 2916,
+   "sourceSha256": "1b946546fcfb549a9ff26bd25a485c327b30a730b5d6598b5e42b14d5fa35bdf",
+   "importedSha256": "04092f268b2a617196d459ad64bd5692a71614dba1312008ae074cd74e964388",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/combat/fx.js",
+   "to": "js/game/combat/fx.js",
+   "bytes": 16997,
+   "sourceSha256": "70aa4256febcaea4f49deee31185c49fff849a5f2f4297251f12497b4882bfdc",
+   "importedSha256": "6296aae95d132a04f5200ec299d882768798821bda6f1806f537375551e16960",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/combat/projectiles.js",
+   "to": "js/game/combat/projectiles.js",
+   "bytes": 5473,
+   "sourceSha256": "122383970aad5f46d4aa37768c4f7144f71669e0d9301a54962189c8a6b0b5d3",
+   "importedSha256": "a44abbdeab5bf0da3e43f886a3d3ffaff4984debcccad3d68aa86f28c2764b08",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/combat/trails.js",
+   "to": "js/game/combat/trails.js",
+   "bytes": 3877,
+   "sourceSha256": "d5e59bc03b7e5c22690f39aa7c49d32bf1228878bafc14e18af323aa9259a116",
+   "importedSha256": "5c743464787f33626b08bb5f73a4212a27ca82888a0b1343c5bdf4980376bf3a",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/core/cameraRig.js",
+   "to": "js/game/core/cameraRig.js",
+   "bytes": 5113,
+   "sourceSha256": "82b06deec740054b0b80535bbe5580bcccd3df5b060e73168589b59eb5831a3b",
+   "importedSha256": "28136e4197ca39475e847e1e9ac92e640eb3b8b9861fcc760d5eeaceda5ce524",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/core/input.js",
+   "to": "js/game/core/input.js",
+   "bytes": 2130,
+   "sourceSha256": "96edde59a87fa2f547b6adbac90f2345ad9b9f555cb8783720908800b55bcaad",
+   "importedSha256": "fa54034769c2a198402518e3e1bab47948f8b36159c48e8ca96720c0b9cd5163",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/core/math.js",
+   "to": "js/game/core/math.js",
+   "bytes": 2357,
+   "sourceSha256": "1fa7771104ceb0f7d5a7eeb070866313403767d7217dee5156b3efd07a0d00b8",
+   "importedSha256": "1fa7771104ceb0f7d5a7eeb070866313403767d7217dee5156b3efd07a0d00b8",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/core/renderer.js",
+   "to": "js/game/core/renderer.js",
+   "bytes": 4438,
+   "sourceSha256": "a6bec237b754e2c88ec2745196c5b19c231b8b72374ad55a12907f676a88f7f6",
+   "importedSha256": "acc8d1556a08fbb2a8ccaca39fa87c4891107634841345b66e913ce39be9de91",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/enemies/boss.js",
+   "to": "js/game/enemies/boss.js",
+   "bytes": 17134,
+   "sourceSha256": "6c48be60160db337d5b17f5a1262ddba279c31eb160c00e9e8ec9f7801acf367",
+   "importedSha256": "49887f96aec56c0905c53712d4a793462d24347d8d4b6e72cf5916deb7664294",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/enemies/droneKinds.js",
+   "to": "js/game/enemies/droneKinds.js",
+   "bytes": 834,
+   "sourceSha256": "e2be1eca321007d5bbb915202bc2e4fa1cd7ff4038d69d421517f656ecfb5b5c",
+   "importedSha256": "54a929ae21c9546035ffc9dea996f0c095d8892a9a2f5c80f425a9580b464dc9",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/enemies/droneParts.js",
+   "to": "js/game/enemies/droneParts.js",
+   "bytes": 2925,
+   "sourceSha256": "961de028fbf2a9661c7a25408094555989f7c3f3683b8aea243c35610e3e4ab5",
+   "importedSha256": "e349d193156cd9c30dea9df0c005dcf71a3055a084462946af05cffe1c410adf",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/enemies/look.js",
+   "to": "js/game/enemies/look.js",
+   "bytes": 1499,
+   "sourceSha256": "93e8b22dc556558e8d58b2718d5c2070a3e039ca9a087558211fe8c91a261cbd",
+   "importedSha256": "62039ac30bbe08bdfa85a295d91c101615423ece76785804e912f6b8fa90328b",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/enemies/phageDrone.js",
+   "to": "js/game/enemies/phageDrone.js",
+   "bytes": 3512,
+   "sourceSha256": "d5b155736858082bf1e4be67a40229e4f11ecf894187f767930fbd54e9024acd",
+   "importedSha256": "f0009567d5c03f6458f695690caba96e7a07d1d5ff2f1cfeeb399fd63f76d8a0",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/enemies/raiders.js",
+   "to": "js/game/enemies/raiders.js",
+   "bytes": 17862,
+   "sourceSha256": "aef60233475003fe7228e6a87d1979f1f91baede61c410a7d0bf0407c4042b92",
+   "importedSha256": "806f2bc6dd144ac969e4a725c1124041735865e1ff170b273978e7ebab8566a4",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/enemies/swarmDrone.js",
+   "to": "js/game/enemies/swarmDrone.js",
+   "bytes": 4255,
+   "sourceSha256": "507b53e269830d2626672412978fe9ffdfab02d064371e1cff182b2e420fc2c5",
+   "importedSha256": "72c1dca2e4a88ca93126a0d800cb3b260af284a00d8daee9d07d064f673174fd",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/enemies/virusDrone.js",
+   "to": "js/game/enemies/virusDrone.js",
+   "bytes": 5801,
+   "sourceSha256": "f4d821f0a4a442c3a5e6c459e295c0482ec7b5c67cd575384175a87d4b09cb75",
+   "importedSha256": "c8112ba89ac6d5633c86d90c0c19a1afb54b0ccd613a3b4793086820f3241537",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/enemies/wardenDrone.js",
+   "to": "js/game/enemies/wardenDrone.js",
+   "bytes": 15381,
+   "sourceSha256": "35d1cd94ba1360d97475c0522d92cf3c68c8f29d1dc66702f1b4eb366e0e3782",
+   "importedSha256": "13d2e0390e3bc856c315797d7c950b9153db70267c3c624e5a7678e357c97f89",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/game/angles.js",
+   "to": "js/game/game/angles.js",
+   "bytes": 6322,
+   "sourceSha256": "237b9142466f19368d354a02903169e7b3f60674b432736ce56b763885df375b",
+   "importedSha256": "237b9142466f19368d354a02903169e7b3f60674b432736ce56b763885df375b",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/game/banter.js",
+   "to": "js/game/game/banter.js",
+   "bytes": 7337,
+   "sourceSha256": "d83b848ad526aade990d56e0170185e47253a7eeae951010316b25b6d4ee2fbd",
+   "importedSha256": "d83b848ad526aade990d56e0170185e47253a7eeae951010316b25b6d4ee2fbd",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/game/campaign.js",
+   "to": "js/game/game/campaign.js",
+   "bytes": 9687,
+   "sourceSha256": "d5e7132853039a3b48a129272e060a921894e00eb90ce122142e835daba515fa",
+   "importedSha256": "d5e7132853039a3b48a129272e060a921894e00eb90ce122142e835daba515fa",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/game/director.js",
+   "to": "js/game/game/director.js",
+   "bytes": 4255,
+   "sourceSha256": "a796f86e1cc1018715584eb15d6b5068d50236614050d8c1838db3956e1e437e",
+   "importedSha256": "eeb4feccccf0790289dd44674a3f0d21e7f6bff70a49a03c91ec6da75b8dc022",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/game/intro.js",
+   "to": "js/game/game/intro.js",
+   "bytes": 19277,
+   "sourceSha256": "7e8afb0e9bf5453c3032754dd16cb49a90453147b6bfad035db1acff5fdc7f9f",
+   "importedSha256": "812fff4cc5d51515e808f5e6c9385e1f8bc10bf47410d2d90233576a379107e6",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/game/quiz.js",
+   "to": "js/game/game/quiz.js",
+   "bytes": 6754,
+   "sourceSha256": "46040383add531201b53740de40ac25e30642c5b3985d304fa90012011351cc8",
+   "importedSha256": "46040383add531201b53740de40ac25e30642c5b3985d304fa90012011351cc8",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/main.js",
+   "to": "js/game/main.js",
+   "bytes": 98685,
+   "sourceSha256": "cb4d7a5ae2814b65247216c3c9b3f6b1f56bb250fc3efa2782da710318967074",
+   "importedSha256": "06ca2357d3abb521de26cb41374f9bd40b1a8a32f0d9343b2d02eed26e92ed48",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/shaders/noise.js",
+   "to": "js/game/shaders/noise.js",
+   "bytes": 3379,
+   "sourceSha256": "76578a8f4c567aee6e63e6b418408968eabda6d80d48508cbcb0a1012df5be9c",
+   "importedSha256": "76578a8f4c567aee6e63e6b418408968eabda6d80d48508cbcb0a1012df5be9c",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/ship/engineFx.js",
+   "to": "js/game/ship/engineFx.js",
+   "bytes": 3032,
+   "sourceSha256": "7454c106d987c3b0edfb6a4124a7d8d6e7470ee27474b80b7eff482a153f0c9f",
+   "importedSha256": "2e305005cdbf56d771fae0218cc8d011e63325fdc4d089c65b0161d6b30caaef",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/ship/shield.js",
+   "to": "js/game/ship/shield.js",
+   "bytes": 3888,
+   "sourceSha256": "74d7bbf7607bc70aa60d4b91507b45819f3725cbc20211d02efc2793bed8300d",
+   "importedSha256": "831967b2ecee43ab469a57c123656bca6904ddda83dc2d94c3647db3e4843872",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/ship/ship.js",
+   "to": "js/game/ship/ship.js",
+   "bytes": 11294,
+   "sourceSha256": "15daf0cfe408b8e981417080a9c5b69212cdfaf324834514d7bc15d9d7cc9a79",
+   "importedSha256": "a3577db18eac04a65c86e51b0fd2fcf37aaf6c439587d6d4f52e374cf4b34950",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/ship/turret.js",
+   "to": "js/game/ship/turret.js",
+   "bytes": 4005,
+   "sourceSha256": "5776e5fd0b66847edc194b251f6939e9143b2a55c4f126362c07fa3bc432f03f",
+   "importedSha256": "e3281cab46d2edd2aa786e31ae32d07faf27e8ed319e1111d7981609ad67884d",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/ship/vitals.js",
+   "to": "js/game/ship/vitals.js",
+   "bytes": 1760,
+   "sourceSha256": "2e84be80027123c9e3200278d6898d89b1e07710ee3fef970a2dc20c3208575d",
+   "importedSha256": "2e84be80027123c9e3200278d6898d89b1e07710ee3fef970a2dc20c3208575d",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/style.css",
+   "to": "css/game/style.css",
+   "bytes": 39951,
+   "sourceSha256": "339e979206ff183348bf1e26cc6dd72e49135cd8e70c166b102666d36a9bb8c7",
+   "importedSha256": "339e979206ff183348bf1e26cc6dd72e49135cd8e70c166b102666d36a9bb8c7",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/ui/coach.js",
+   "to": "js/game/ui/coach.js",
+   "bytes": 8087,
+   "sourceSha256": "f2bff9a8878473c54312543bf104394bd46c98543b78dcf487497a110bc50d94",
+   "importedSha256": "51724f25a09efae068a50fb65bf3bda0d0c03e751a1e25f9861d1581fc34cac6",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/ui/controls.js",
+   "to": "js/game/ui/controls.js",
+   "bytes": 3325,
+   "sourceSha256": "2d9848441bb5c23aac4fe7b50cc8a92dd5ad6ef88ebbb306192221b55e80cd83",
+   "importedSha256": "2d9848441bb5c23aac4fe7b50cc8a92dd5ad6ef88ebbb306192221b55e80cd83",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/ui/devPanel.js",
+   "to": "js/game/ui/devPanel.js",
+   "bytes": 3124,
+   "sourceSha256": "e7598c82e949960aeb50d4a5b6aac3723916517180eb967c05be383f5b14d37f",
+   "importedSha256": "e7598c82e949960aeb50d4a5b6aac3723916517180eb967c05be383f5b14d37f",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/ui/dialogue.js",
+   "to": "js/game/ui/dialogue.js",
+   "bytes": 4910,
+   "sourceSha256": "2e8ee5c6499435146819a070973aae162f2db3f87e1eefeae751d4a60d549412",
+   "importedSha256": "3225f71c2806e6f187a4f8aa2962b0abf4487a1570434c5738bc00a0bda92bb3",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/ui/hud.js",
+   "to": "js/game/ui/hud.js",
+   "bytes": 5921,
+   "sourceSha256": "af7ba80a1df1b14da31ac125db688f4570b1669390d58037eb143fee1fdf13ff",
+   "importedSha256": "d32625327cd3734d7e6a29e51a231f5ebc4f674055badd941b645749722caf2d",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/LICENSE",
+   "to": "js/vendor/three/LICENSE",
+   "bytes": 1081,
+   "sourceSha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+   "importedSha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/build/three.module.min.js",
+   "to": "js/vendor/three/build/three.module.min.js",
+   "bytes": 691648,
+   "sourceSha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+   "importedSha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/examples/jsm/loaders/GLTFLoader.js",
+   "to": "js/vendor/three/examples/jsm/loaders/GLTFLoader.js",
+   "bytes": 110302,
+   "sourceSha256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+   "importedSha256": "5d1696e320580d02d672a818266f185e9115caa396579e24a562ca01f65f889d",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+   "to": "js/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+   "bytes": 4680,
+   "sourceSha256": "d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669",
+   "importedSha256": "fa91986d75cf418cfcfa1760a863f3174ec2711d6a0a8daa4e9e32f4f62a7454",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/examples/jsm/postprocessing/MaskPass.js",
+   "to": "js/vendor/three/examples/jsm/postprocessing/MaskPass.js",
+   "bytes": 2231,
+   "sourceSha256": "328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f",
+   "importedSha256": "328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/examples/jsm/postprocessing/OutputPass.js",
+   "to": "js/vendor/three/examples/jsm/postprocessing/OutputPass.js",
+   "bytes": 2553,
+   "sourceSha256": "32f879d2179087676631c799857a885586b3cdd13b9731bd3b13f06428bd58b7",
+   "importedSha256": "12845f7d367bef93ba864bef860bfd4a10ea5af9166b9b714d358307b05d88fb",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/examples/jsm/postprocessing/Pass.js",
+   "to": "js/vendor/three/examples/jsm/postprocessing/Pass.js",
+   "bytes": 1735,
+   "sourceSha256": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92",
+   "importedSha256": "917e0ef213e1a0230c868928f15bf60b5a82675a24424af7486de3933d18bb92",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+   "to": "js/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+   "bytes": 1970,
+   "sourceSha256": "6c9b8a539ea16e898f65e4760f14937ef9ea94043bd9842c141e0301f41903e8",
+   "importedSha256": "d5d85b05b19ddc7aef886ae43de436592515d06af40af9ba650dccc28cdede4d",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/examples/jsm/postprocessing/ShaderPass.js",
+   "to": "js/vendor/three/examples/jsm/postprocessing/ShaderPass.js",
+   "bytes": 1605,
+   "sourceSha256": "3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781",
+   "importedSha256": "98756965bdc17275b439f666fa9cf94028f77560ec2dc1c564bb23f4e2f9fe28",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js",
+   "to": "js/vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js",
+   "bytes": 12439,
+   "sourceSha256": "3bd23a1097af75c7002d0ffc21a6c14f45c4dd701dbaf737030dfc61fb7c64d9",
+   "importedSha256": "4ccb6f1010f5b47b8829e154b4c8b68d3244a04a1ef4b4b08e7f092ca1c506f3",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/examples/jsm/shaders/CopyShader.js",
+   "to": "js/vendor/three/examples/jsm/shaders/CopyShader.js",
+   "bytes": 571,
+   "sourceSha256": "4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d",
+   "importedSha256": "4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js",
+   "to": "js/vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js",
+   "bytes": 1176,
+   "sourceSha256": "9f4866f9abb2d96fd83eec46ba4bf2165b22155a7a37ff425c0f60eba18007cb",
+   "importedSha256": "82b669cf9fb8e1adb78db8d41491feb9a28baf92151f7c8c64fdb471c51627b1",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/examples/jsm/shaders/OutputShader.js",
+   "to": "js/vendor/three/examples/jsm/shaders/OutputShader.js",
+   "bytes": 1490,
+   "sourceSha256": "4944cecd49c0d4d1520a4d927bde8a590fd43f041ee913252b9451855a01d0f0",
+   "importedSha256": "4944cecd49c0d4d1520a4d927bde8a590fd43f041ee913252b9451855a01d0f0",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "src/vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+   "to": "js/vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+   "bytes": 31797,
+   "sourceSha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+   "importedSha256": "88cd6d094e1c6bb02ea22540da4b88492b2948d9b6a41421a7a0bf196f1e03c3",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/angleOverlay.js",
+   "to": "js/game/world/angleOverlay.js",
+   "bytes": 17017,
+   "sourceSha256": "7dd6122a09f1bb431fa333a5aca66135dc22bd4cf6a8ece4f9229800cb023c95",
+   "importedSha256": "ab848fc55286bc112a0d4c3483525cb9fefa70e4ec160be310e838b171d00fe0",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/asteroids.js",
+   "to": "js/game/world/asteroids.js",
+   "bytes": 14078,
+   "sourceSha256": "05dffb990930d621d8240af0c18422d198248893b770151b1380d4c5b25f1fd5",
+   "importedSha256": "87d100f0868520f410c3b0c762ca021f8f902bb480b39029969cd115982986ae",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/blackhole.js",
+   "to": "js/game/world/blackhole.js",
+   "bytes": 6994,
+   "sourceSha256": "7e1a350646531a7ca8fe4a84e41c14e4ca797f1d7f15ab08e57f17e93827f19d",
+   "importedSha256": "3f080dfc7d8cf1f6dc0dfb77331b66e9a80472cec0ce96656012ccf91749478d",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/brokenPlanet.js",
+   "to": "js/game/world/brokenPlanet.js",
+   "bytes": 11214,
+   "sourceSha256": "347e3d2cfe81df92b78ac281d41da85c310a2ee54a585c85076670710bf4162e",
+   "importedSha256": "e2ce1e924919d181d7ec7f271db9229c61fd56bc1d74d13b2192a538eb73e00d",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/caveGate.js",
+   "to": "js/game/world/caveGate.js",
+   "bytes": 4604,
+   "sourceSha256": "88a2b210a727146935e0cdc3828592c36dd45264309eecbf146a290a41a36865",
+   "importedSha256": "0b62cab4eaf8b77f8e7210f7e24e51193fec1b78a5c4602049ea48ec953e93f6",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/dust.js",
+   "to": "js/game/world/dust.js",
+   "bytes": 2286,
+   "sourceSha256": "88d517f0e8e9f6f7d4625a6b106e77faa5c39c42ac3c3aaf57572c8ce8b0126f",
+   "importedSha256": "241a2462bd0139d0196cce41b79acbb9966b741805ee824c1b9310d1f05f7300",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/gateBase.js",
+   "to": "js/game/world/gateBase.js",
+   "bytes": 2665,
+   "sourceSha256": "fac9cb8c77309caa99aa83d1e5b9139f285f00ad919d1dfeae892baafb9ff252",
+   "importedSha256": "12c3e7000053a29714e103050b308f16607eff7588af4336be7d7d2b9185f65b",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/planet.js",
+   "to": "js/game/world/planet.js",
+   "bytes": 10903,
+   "sourceSha256": "c34ac176ace58f655ac65b48f4614d96e415423f90227d07d87d103db82248c4",
+   "importedSha256": "e9adca1fe69d96b4aa16ee32230cf95c757dcffc5b495ce4868d84133615a805",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/portal.js",
+   "to": "js/game/world/portal.js",
+   "bytes": 7891,
+   "sourceSha256": "2edbe06af63ce4d301907a2b071986dee363aa6ed6c02a57f50013b4dbef5dc9",
+   "importedSha256": "254b4d1bc4a26af4fed754084436c4eda14e4a1cadc1e0f8304c98cdd51202f5",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/props.js",
+   "to": "js/game/world/props.js",
+   "bytes": 10999,
+   "sourceSha256": "9b9d3dfa0dba542e5dd75f69565aaaea9717bc713769f3e0ee042e26a6d910d8",
+   "importedSha256": "43422ccd3fd985b68604c3b703116d0887ef46130b9db0ac9eb08440f9a8f8fe",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/ringGate.js",
+   "to": "js/game/world/ringGate.js",
+   "bytes": 6420,
+   "sourceSha256": "066908e8395cd330efaf20ad5802a343d2b2e3cfc900aaa343afc77beda5cf69",
+   "importedSha256": "1da2f91984c7466bd51f90b316db12d8acbb3e64e7a0d16cbedef2d534545992",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/shootingStars.js",
+   "to": "js/game/world/shootingStars.js",
+   "bytes": 6654,
+   "sourceSha256": "5969740aadadbce632be836384f1b684d670ef56a3a8572fe561238f9505ca22",
+   "importedSha256": "fa144bc54c5e154d1c8bd92fce5351d0408c56db1cf42b5b34f82a17e2e092ff",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/sky.js",
+   "to": "js/game/world/sky.js",
+   "bytes": 10550,
+   "sourceSha256": "dfecf4718269e4ae96f39895de25518e8cdbe5c30e0f8e61cefcf3e48e4e76f2",
+   "importedSha256": "b29e2c1850b091e99b05a1b2808c9782d74802c4103fdf5be0d8cf539cd3f463",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/stars.js",
+   "to": "js/game/world/stars.js",
+   "bytes": 3157,
+   "sourceSha256": "f87cd86d80e78f727bec31fff8378334397f8f70ec8fa132148f89c21d61408d",
+   "importedSha256": "c6de22fe891c3e6c6aa44c23e1ef3777591911def156553bba5acba7b9ab628b",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/stationGate.js",
+   "to": "js/game/world/stationGate.js",
+   "bytes": 6709,
+   "sourceSha256": "d3a01d6b9c4a4d1725fc9fffc44b0f33508df49a34bdbb88642ea86541243b80",
+   "importedSha256": "6bb4fbb49de6729f8370bed3316837da10c49876cd04d392d711d9ad02497194",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/sun.js",
+   "to": "js/game/world/sun.js",
+   "bytes": 3226,
+   "sourceSha256": "e6fbd59a4c6777c78296ba68f96dfa8914a783d168f98146a3442cfe277e1ee4",
+   "importedSha256": "299ba23091838b7dc6582f1c1139b8d6d05c6c1ccfb3cd0f5289f9eb31d72b26",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/trash.js",
+   "to": "js/game/world/trash.js",
+   "bytes": 3941,
+   "sourceSha256": "087ff1db58b95077c746239198ed2f5370d8a93282e216b0c0327bc816ceecbf",
+   "importedSha256": "01c0d6fa93697d17b189a60215c45f623e494539c39fce7088c709d93888485f",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/wormhole.js",
+   "to": "js/game/world/wormhole.js",
+   "bytes": 7369,
+   "sourceSha256": "1989a66cb5ea8509c65ef4d96fad3b8f8155be1a05aa95243d3f2efc9ac4cd98",
+   "importedSha256": "75346448748f08b90bbb034ca7242821847cd564384db8c8319cb79d95ac5b42",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "src/world/wreckGate.js",
+   "to": "js/game/world/wreckGate.js",
+   "bytes": 5227,
+   "sourceSha256": "a027b54f0bb0e46ecddddc640f6fec0d88abe33f09e5368c22e9596584910b1a",
+   "importedSha256": "087f5d5b975e43a65ab0ce5ef3a4c61d838683a392244fd96286735d3dc03f8d",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/apple-touch-icon.png",
+   "to": "assets/images/game/apple-touch-icon.png",
+   "bytes": 48348,
+   "sourceSha256": "986a7c8f8aa66553638a95d03054a0e47d91f7e0448929f21a8cab028b4697ba",
+   "importedSha256": "986a7c8f8aa66553638a95d03054a0e47d91f7e0448929f21a8cab028b4697ba",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/btn-fire.webp",
+   "to": "assets/images/game/btn-fire.webp",
+   "bytes": 20886,
+   "sourceSha256": "8f3c990620d1f92a0f33e3f53d5bc555526860804be53679535fc3ab19e1e559",
+   "importedSha256": "8f3c990620d1f92a0f33e3f53d5bc555526860804be53679535fc3ab19e1e559",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/btn-home.webp",
+   "to": "assets/images/game/btn-home.webp",
+   "bytes": 14610,
+   "sourceSha256": "e7e2b763650ae28f15889e9080096d5a139feeb9cd5dc6298d83c55aa62a31b5",
+   "importedSha256": "e7e2b763650ae28f15889e9080096d5a139feeb9cd5dc6298d83c55aa62a31b5",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/btn-pause.webp",
+   "to": "assets/images/game/btn-pause.webp",
+   "bytes": 14016,
+   "sourceSha256": "200b1161b1b0c1db271aac114daa3a1ce504302a22a515bf617a779bdd496b0c",
+   "importedSha256": "200b1161b1b0c1db271aac114daa3a1ce504302a22a515bf617a779bdd496b0c",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/btn-play.webp",
+   "to": "assets/images/game/btn-play.webp",
+   "bytes": 20348,
+   "sourceSha256": "f6bf6bd59fc31f080c0dac1c401fa27a4765b3a0f383534e311b8f84c6c8fc22",
+   "importedSha256": "f6bf6bd59fc31f080c0dac1c401fa27a4765b3a0f383534e311b8f84c6c8fc22",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/btn-retry.webp",
+   "to": "assets/images/game/btn-retry.webp",
+   "bytes": 21898,
+   "sourceSha256": "133a092104ab711b27bd7af8afecff79f5114a948995047dda29cea394f1f096",
+   "importedSha256": "133a092104ab711b27bd7af8afecff79f5114a948995047dda29cea394f1f096",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/btn-skip.webp",
+   "to": "assets/images/game/btn-skip.webp",
+   "bytes": 15874,
+   "sourceSha256": "06273f7c23403682db1feb99e098106fc8098a13227905e69a3bae5d787eccde",
+   "importedSha256": "06273f7c23403682db1feb99e098106fc8098a13227905e69a3bae5d787eccde",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/cockpit.webp",
+   "to": "assets/images/game/cockpit.webp",
+   "bytes": 158570,
+   "sourceSha256": "7fb22e3371e965226adb62d02eea5b9fbb02d042204593851594625ef1830fa6",
+   "importedSha256": "7fb22e3371e965226adb62d02eea5b9fbb02d042204593851594625ef1830fa6",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/face-crew.webp",
+   "to": "assets/images/game/face-crew.webp",
+   "bytes": 11402,
+   "sourceSha256": "53420611c97c1ca5c280be0afda6aeb0f57fe88d044d951e6cf86f2b5e230252",
+   "importedSha256": "53420611c97c1ca5c280be0afda6aeb0f57fe88d044d951e6cf86f2b5e230252",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/face-drone.webp",
+   "to": "assets/images/game/face-drone.webp",
+   "bytes": 12238,
+   "sourceSha256": "12918b3fe87d2ba9ac022794e5cf654009440e57f84c1ffe325a850104134322",
+   "importedSha256": "12918b3fe87d2ba9ac022794e5cf654009440e57f84c1ffe325a850104134322",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/face-phage.webp",
+   "to": "assets/images/game/face-phage.webp",
+   "bytes": 13016,
+   "sourceSha256": "c1940601da76be479e60358099d9f28398150a8d8de3606fd3b9bded169c5e6e",
+   "importedSha256": "c1940601da76be479e60358099d9f28398150a8d8de3606fd3b9bded169c5e6e",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/face-raider.webp",
+   "to": "assets/images/game/face-raider.webp",
+   "bytes": 12480,
+   "sourceSha256": "9b0ad9d1fa7fd921b5ce31c48933e0a2d8cded9427552f6e0033b5af01f26fae",
+   "importedSha256": "9b0ad9d1fa7fd921b5ce31c48933e0a2d8cded9427552f6e0033b5af01f26fae",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/face-swarm.webp",
+   "to": "assets/images/game/face-swarm.webp",
+   "bytes": 10964,
+   "sourceSha256": "db67a462d59530f9a7a8c52fdab2776c85920b6e35fd5362af640bf00a5efd4a",
+   "importedSha256": "db67a462d59530f9a7a8c52fdab2776c85920b6e35fd5362af640bf00a5efd4a",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/face-warden-drone.webp",
+   "to": "assets/images/game/face-warden-drone.webp",
+   "bytes": 17868,
+   "sourceSha256": "b2c7300ce9cc8effd93847824b4a6295577c4f84316c91c0b108fdd8f8cddd1c",
+   "importedSha256": "b2c7300ce9cc8effd93847824b4a6295577c4f84316c91c0b108fdd8f8cddd1c",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/face-warden.webp",
+   "to": "assets/images/game/face-warden.webp",
+   "bytes": 12552,
+   "sourceSha256": "649a75aae4009c3774703aaba279b606b1f85aa51b7bce823a79b7f98517c682",
+   "importedSha256": "649a75aae4009c3774703aaba279b606b1f85aa51b7bce823a79b7f98517c682",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/icon-192.png",
+   "to": "assets/images/game/icon-192.png",
+   "bytes": 60426,
+   "sourceSha256": "35cd2b67e8be24988823363ef292c515f5f399bbde5e2803e04b546e543b014e",
+   "importedSha256": "35cd2b67e8be24988823363ef292c515f5f399bbde5e2803e04b546e543b014e",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/ui/title.webp",
+   "to": "assets/images/game/title.webp",
+   "bytes": 35950,
+   "sourceSha256": "494d5e371f8a3aa1cd1221f9b8b6421dd82a1cc833b164e52e1ee942d2967f49",
+   "importedSha256": "494d5e371f8a3aa1cd1221f9b8b6421dd82a1cc833b164e52e1ee942d2967f49",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "favicon.ico",
+   "to": "assets/images/game/favicon.ico",
+   "bytes": 10050,
+   "sourceSha256": "b9dc9fa0270ee74eb72cfb5aecc8365f91372c76a1901c145fb4f202f5846d9a",
+   "importedSha256": "b9dc9fa0270ee74eb72cfb5aecc8365f91372c76a1901c145fb4f202f5846d9a",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/models/asteroids.glb",
+   "to": "assets/models/asteroids.glb",
+   "bytes": 563836,
+   "sourceSha256": "fb425e970332a176f877f33bdf859d51b81b45730cc2203f11911af4e71af470",
+   "importedSha256": "fb425e970332a176f877f33bdf859d51b81b45730cc2203f11911af4e71af470",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/models/boss.glb",
+   "to": "assets/models/boss.glb",
+   "bytes": 112180,
+   "sourceSha256": "d13d0fb07b3fb260aefb3a7c9454362b4b76b74cfd3e5d95f2d70219d71c5111",
+   "importedSha256": "d13d0fb07b3fb260aefb3a7c9454362b4b76b74cfd3e5d95f2d70219d71c5111",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/models/raider.glb",
+   "to": "assets/models/raider.glb",
+   "bytes": 88960,
+   "sourceSha256": "573be7600b132a5deae73b77d41ae8de8a1c6d93f86c5fa054a8534c2d323586",
+   "importedSha256": "573be7600b132a5deae73b77d41ae8de8a1c6d93f86c5fa054a8534c2d323586",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/models/ship.glb",
+   "to": "assets/models/ship.glb",
+   "bytes": 454448,
+   "sourceSha256": "c9331640b83ec365a16c0214f6a475d3f46901378be494c2ddf6d568eb4dca50",
+   "importedSha256": "c9331640b83ec365a16c0214f6a475d3f46901378be494c2ddf6d568eb4dca50",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/models/station.glb",
+   "to": "assets/models/station.glb",
+   "bytes": 532876,
+   "sourceSha256": "df33884326a9db403740f7931232306c704d4703a1f3af1f4256d6413fdb26d4",
+   "importedSha256": "df33884326a9db403740f7931232306c704d4703a1f3af1f4256d6413fdb26d4",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/0954cd84.m4a",
+   "to": "assets/VO/en/game/0954cd84.m4a",
+   "bytes": 32351,
+   "sourceSha256": "3bb3fc08c9098e1178c6a17e8209642a7f0be80b37dd9b6783266d4b4bbe29a2",
+   "importedSha256": "3bb3fc08c9098e1178c6a17e8209642a7f0be80b37dd9b6783266d4b4bbe29a2",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/0f26444d.m4a",
+   "to": "assets/VO/en/game/0f26444d.m4a",
+   "bytes": 20780,
+   "sourceSha256": "dec1e496effc8cde77cc6dbc08fa4ff92d5fd2251a30a313db60cf49da4e7860",
+   "importedSha256": "dec1e496effc8cde77cc6dbc08fa4ff92d5fd2251a30a313db60cf49da4e7860",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/1360c92a.m4a",
+   "to": "assets/VO/en/game/1360c92a.m4a",
+   "bytes": 28526,
+   "sourceSha256": "b4de53ab0d1f305642771e402b4d3457458085e9520ea6a213f251cc9de060ba",
+   "importedSha256": "b4de53ab0d1f305642771e402b4d3457458085e9520ea6a213f251cc9de060ba",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/149af039.m4a",
+   "to": "assets/VO/en/game/149af039.m4a",
+   "bytes": 24037,
+   "sourceSha256": "cbc54e9764dd428c16d08ecec0347c00441817a1cb4ddbed067f1ab6e5e9c342",
+   "importedSha256": "cbc54e9764dd428c16d08ecec0347c00441817a1cb4ddbed067f1ab6e5e9c342",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/1d0502ea.m4a",
+   "to": "assets/VO/en/game/1d0502ea.m4a",
+   "bytes": 41414,
+   "sourceSha256": "2d6ff0a123c2cc268e2f0145dfc7053e06b83d724945af49ab93466377ebb5c6",
+   "importedSha256": "2d6ff0a123c2cc268e2f0145dfc7053e06b83d724945af49ab93466377ebb5c6",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/1d4804b1.m4a",
+   "to": "assets/VO/en/game/1d4804b1.m4a",
+   "bytes": 32117,
+   "sourceSha256": "f14b0291469b405928e7b63ad2914452a75153c12cf2919cefa2fc7153bf4049",
+   "importedSha256": "f14b0291469b405928e7b63ad2914452a75153c12cf2919cefa2fc7153bf4049",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/1fe63ed9.m4a",
+   "to": "assets/VO/en/game/1fe63ed9.m4a",
+   "bytes": 20574,
+   "sourceSha256": "aaa7bd8f74810178b60621ea7a609dcea2ec5a6220da64ab39b09d6b27c1aced",
+   "importedSha256": "aaa7bd8f74810178b60621ea7a609dcea2ec5a6220da64ab39b09d6b27c1aced",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/2b2bea1f.m4a",
+   "to": "assets/VO/en/game/2b2bea1f.m4a",
+   "bytes": 19472,
+   "sourceSha256": "a41b7cfc8532aad6a4b3fcb93e85ca4a8de1cfa68cce72863491a5771b7d177b",
+   "importedSha256": "a41b7cfc8532aad6a4b3fcb93e85ca4a8de1cfa68cce72863491a5771b7d177b",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/2b3b8949.m4a",
+   "to": "assets/VO/en/game/2b3b8949.m4a",
+   "bytes": 35086,
+   "sourceSha256": "39d0bd652cc7ccd08e872d73c199f70a332a3aae6f3ef092ba4f07af2fa2bf7c",
+   "importedSha256": "39d0bd652cc7ccd08e872d73c199f70a332a3aae6f3ef092ba4f07af2fa2bf7c",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/2d6b6ad4.m4a",
+   "to": "assets/VO/en/game/2d6b6ad4.m4a",
+   "bytes": 21554,
+   "sourceSha256": "4570df4d058dd7fdc8a075ef2a0f53a6236385d3b1fd3d46ff774da74f3f87cd",
+   "importedSha256": "4570df4d058dd7fdc8a075ef2a0f53a6236385d3b1fd3d46ff774da74f3f87cd",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/2df8c4e4.m4a",
+   "to": "assets/VO/en/game/2df8c4e4.m4a",
+   "bytes": 17290,
+   "sourceSha256": "1d8fd9b51669e072eed2224a6a5a996685ac54f18c9724cf38062465e9520907",
+   "importedSha256": "1d8fd9b51669e072eed2224a6a5a996685ac54f18c9724cf38062465e9520907",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/3118763a.m4a",
+   "to": "assets/VO/en/game/3118763a.m4a",
+   "bytes": 24895,
+   "sourceSha256": "3ce51bbf13bbb5ad33894a371f84135d0245075adc97bf849666479b032d9407",
+   "importedSha256": "3ce51bbf13bbb5ad33894a371f84135d0245075adc97bf849666479b032d9407",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/319f1708.m4a",
+   "to": "assets/VO/en/game/319f1708.m4a",
+   "bytes": 21171,
+   "sourceSha256": "533cc39dc54673395a14f11e3c01711a648b91434bbd30d4b82dc78534686d62",
+   "importedSha256": "533cc39dc54673395a14f11e3c01711a648b91434bbd30d4b82dc78534686d62",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/31a449b4.m4a",
+   "to": "assets/VO/en/game/31a449b4.m4a",
+   "bytes": 19330,
+   "sourceSha256": "7b9a98cbb2daba326cb88f1ad34bf9a0104ef0844a850fca28f860c792d2a579",
+   "importedSha256": "7b9a98cbb2daba326cb88f1ad34bf9a0104ef0844a850fca28f860c792d2a579",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/34ede49d.m4a",
+   "to": "assets/VO/en/game/34ede49d.m4a",
+   "bytes": 34954,
+   "sourceSha256": "7a358307150d627db378edd1056a3429c53188bd5754907f5b69a41f4b257c3c",
+   "importedSha256": "7a358307150d627db378edd1056a3429c53188bd5754907f5b69a41f4b257c3c",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/36dbce5e.m4a",
+   "to": "assets/VO/en/game/36dbce5e.m4a",
+   "bytes": 21294,
+   "sourceSha256": "df1820d79dfe2c9e28cd5cfd72c173cb477345c58a351da3b1a6e9513fb50c54",
+   "importedSha256": "df1820d79dfe2c9e28cd5cfd72c173cb477345c58a351da3b1a6e9513fb50c54",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/3c7b6cf7.m4a",
+   "to": "assets/VO/en/game/3c7b6cf7.m4a",
+   "bytes": 28071,
+   "sourceSha256": "a731fce95cd67229cc1b9970d3ba3e8a853c3fc90e9a258c83c0df24d48961f0",
+   "importedSha256": "a731fce95cd67229cc1b9970d3ba3e8a853c3fc90e9a258c83c0df24d48961f0",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/3d601b64.m4a",
+   "to": "assets/VO/en/game/3d601b64.m4a",
+   "bytes": 24176,
+   "sourceSha256": "753df920cf61b220071ca2a1ff3327c45187c00450698fb20af60a5e8aa52810",
+   "importedSha256": "753df920cf61b220071ca2a1ff3327c45187c00450698fb20af60a5e8aa52810",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/3dec912e.m4a",
+   "to": "assets/VO/en/game/3dec912e.m4a",
+   "bytes": 19344,
+   "sourceSha256": "acba88d04e3d6f41479b3a4fa08f3f614ada701461e3eed9b5c7b714b289114f",
+   "importedSha256": "acba88d04e3d6f41479b3a4fa08f3f614ada701461e3eed9b5c7b714b289114f",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/409f8a99.m4a",
+   "to": "assets/VO/en/game/409f8a99.m4a",
+   "bytes": 19383,
+   "sourceSha256": "12855928b24f7f59647820895df58f40cb054e7e8257d1f66f3450c42231d8f7",
+   "importedSha256": "12855928b24f7f59647820895df58f40cb054e7e8257d1f66f3450c42231d8f7",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/4136b98f.m4a",
+   "to": "assets/VO/en/game/4136b98f.m4a",
+   "bytes": 23049,
+   "sourceSha256": "89920e4764fd646718465a92a042925563e52d5934705a8b7882c50b51292a23",
+   "importedSha256": "89920e4764fd646718465a92a042925563e52d5934705a8b7882c50b51292a23",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/41e03600.m4a",
+   "to": "assets/VO/en/game/41e03600.m4a",
+   "bytes": 26761,
+   "sourceSha256": "f25d62ccb25c9faab0ceaa996cf8130da6cb4761eac122efee5d798439f39e0a",
+   "importedSha256": "f25d62ccb25c9faab0ceaa996cf8130da6cb4761eac122efee5d798439f39e0a",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/42b955d7.m4a",
+   "to": "assets/VO/en/game/42b955d7.m4a",
+   "bytes": 19589,
+   "sourceSha256": "3ea4c42d5690791d68d532b7adb1f36de87a09f2da7fddffd21ae9000b8f2b7e",
+   "importedSha256": "3ea4c42d5690791d68d532b7adb1f36de87a09f2da7fddffd21ae9000b8f2b7e",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/44149d51.m4a",
+   "to": "assets/VO/en/game/44149d51.m4a",
+   "bytes": 23915,
+   "sourceSha256": "3e51f5f9ef14dc31440cecf72b2d075ed684826fd8df63ae85e56eeb2fc9704a",
+   "importedSha256": "3e51f5f9ef14dc31440cecf72b2d075ed684826fd8df63ae85e56eeb2fc9704a",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/44b35eb5.m4a",
+   "to": "assets/VO/en/game/44b35eb5.m4a",
+   "bytes": 34311,
+   "sourceSha256": "ff95a062d33f3ee641692b78b12a2abde4af2c70b264a9fbea92c7771f05bc42",
+   "importedSha256": "ff95a062d33f3ee641692b78b12a2abde4af2c70b264a9fbea92c7771f05bc42",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/45f03086.m4a",
+   "to": "assets/VO/en/game/45f03086.m4a",
+   "bytes": 20491,
+   "sourceSha256": "4f2e52e29539ca9c8a65373845688106b99bf0a9ba3c62e38c331d0193cd1f60",
+   "importedSha256": "4f2e52e29539ca9c8a65373845688106b99bf0a9ba3c62e38c331d0193cd1f60",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/49c7c7a1.m4a",
+   "to": "assets/VO/en/game/49c7c7a1.m4a",
+   "bytes": 31008,
+   "sourceSha256": "6bf93620be3b836a8843fb6be17dbf4893d27691f28a930844d515f5e409c779",
+   "importedSha256": "6bf93620be3b836a8843fb6be17dbf4893d27691f28a930844d515f5e409c779",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/4ed4a305.m4a",
+   "to": "assets/VO/en/game/4ed4a305.m4a",
+   "bytes": 26402,
+   "sourceSha256": "a1dbafd2618454e7f536974535e368e938602246210d3462892e3938f17195ef",
+   "importedSha256": "a1dbafd2618454e7f536974535e368e938602246210d3462892e3938f17195ef",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/51404b76.m4a",
+   "to": "assets/VO/en/game/51404b76.m4a",
+   "bytes": 20711,
+   "sourceSha256": "1dd85efe6aea42ff32468e0acb07dc85283b7d2c3d9730bdfb92bed0007cc2cc",
+   "importedSha256": "1dd85efe6aea42ff32468e0acb07dc85283b7d2c3d9730bdfb92bed0007cc2cc",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/53afba0e.m4a",
+   "to": "assets/VO/en/game/53afba0e.m4a",
+   "bytes": 16306,
+   "sourceSha256": "747725347e7abb0982aaa6ce1a815988d1490afc890290a6eec9eee4223d67f7",
+   "importedSha256": "747725347e7abb0982aaa6ce1a815988d1490afc890290a6eec9eee4223d67f7",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/54f2f2ca.m4a",
+   "to": "assets/VO/en/game/54f2f2ca.m4a",
+   "bytes": 19007,
+   "sourceSha256": "375d3c52584b13ee15e4533fb8a05e86208b7d8a361387f832809f89e6ff101a",
+   "importedSha256": "375d3c52584b13ee15e4533fb8a05e86208b7d8a361387f832809f89e6ff101a",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/55ef0ee2.m4a",
+   "to": "assets/VO/en/game/55ef0ee2.m4a",
+   "bytes": 24979,
+   "sourceSha256": "bee0bfdf68a24259089ad69f605647ad3a0e5a73125fc02ed1bd3bb9812c2eef",
+   "importedSha256": "bee0bfdf68a24259089ad69f605647ad3a0e5a73125fc02ed1bd3bb9812c2eef",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/5c7eec45.m4a",
+   "to": "assets/VO/en/game/5c7eec45.m4a",
+   "bytes": 23453,
+   "sourceSha256": "c85bd00b91574b8d823dc51e168ddc64d7d13a7f189662386f72704d11170ce2",
+   "importedSha256": "c85bd00b91574b8d823dc51e168ddc64d7d13a7f189662386f72704d11170ce2",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/5d2282b9.m4a",
+   "to": "assets/VO/en/game/5d2282b9.m4a",
+   "bytes": 29022,
+   "sourceSha256": "5f51d1f5e465fcb92a39a28a95ccd28783bcbd02eede6167f40139385660296d",
+   "importedSha256": "5f51d1f5e465fcb92a39a28a95ccd28783bcbd02eede6167f40139385660296d",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/5f87f2be.m4a",
+   "to": "assets/VO/en/game/5f87f2be.m4a",
+   "bytes": 23797,
+   "sourceSha256": "b2cb783b999e46e3acd0161ca2af04bdfe012220d8b5b0c6854245227c76b8c9",
+   "importedSha256": "b2cb783b999e46e3acd0161ca2af04bdfe012220d8b5b0c6854245227c76b8c9",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/671008fe.m4a",
+   "to": "assets/VO/en/game/671008fe.m4a",
+   "bytes": 24770,
+   "sourceSha256": "b886161a3b77b646d7a8bd172088736c95b0851f0ce7612dd2a230c5673ff28b",
+   "importedSha256": "b886161a3b77b646d7a8bd172088736c95b0851f0ce7612dd2a230c5673ff28b",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/671da6ea.m4a",
+   "to": "assets/VO/en/game/671da6ea.m4a",
+   "bytes": 21429,
+   "sourceSha256": "77c6b447f59f8c6f9b3679409e691281dbea71ab2761ce015df13d92702d6517",
+   "importedSha256": "77c6b447f59f8c6f9b3679409e691281dbea71ab2761ce015df13d92702d6517",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/67b7c132.m4a",
+   "to": "assets/VO/en/game/67b7c132.m4a",
+   "bytes": 23011,
+   "sourceSha256": "1d4402b805d66dafaef11d378b965b9977d67ea9e67d5eea9ac60c98c766a5f5",
+   "importedSha256": "1d4402b805d66dafaef11d378b965b9977d67ea9e67d5eea9ac60c98c766a5f5",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/72ca8c61.m4a",
+   "to": "assets/VO/en/game/72ca8c61.m4a",
+   "bytes": 18160,
+   "sourceSha256": "fcfd3bf8e9100305ba62356d76e4da16d705c120832dd78dc271dee14e593fe1",
+   "importedSha256": "fcfd3bf8e9100305ba62356d76e4da16d705c120832dd78dc271dee14e593fe1",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/767a26b5.m4a",
+   "to": "assets/VO/en/game/767a26b5.m4a",
+   "bytes": 18707,
+   "sourceSha256": "c400d5f0907e3873ab0a48dde4102119403cbcc332e0b72d700ac1ea6eab2726",
+   "importedSha256": "c400d5f0907e3873ab0a48dde4102119403cbcc332e0b72d700ac1ea6eab2726",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/77b472ae.m4a",
+   "to": "assets/VO/en/game/77b472ae.m4a",
+   "bytes": 22858,
+   "sourceSha256": "feefd9d2a043545f9e5f97c9e1de6286369fa4e0c0df6f809bfa019a74179e7b",
+   "importedSha256": "feefd9d2a043545f9e5f97c9e1de6286369fa4e0c0df6f809bfa019a74179e7b",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/7b1b1063.m4a",
+   "to": "assets/VO/en/game/7b1b1063.m4a",
+   "bytes": 23562,
+   "sourceSha256": "087ae93f0f196442405956c2c27730e44ebdbce208cb4bc91d58422b8be823d6",
+   "importedSha256": "087ae93f0f196442405956c2c27730e44ebdbce208cb4bc91d58422b8be823d6",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/7e380f6f.m4a",
+   "to": "assets/VO/en/game/7e380f6f.m4a",
+   "bytes": 28456,
+   "sourceSha256": "73c7146f83259a42906c03946eb619899975bff0e1b5c4f23c47571936f3036f",
+   "importedSha256": "73c7146f83259a42906c03946eb619899975bff0e1b5c4f23c47571936f3036f",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/83d4003c.m4a",
+   "to": "assets/VO/en/game/83d4003c.m4a",
+   "bytes": 26060,
+   "sourceSha256": "ea87096c0cc826284a645a1e7ad3150b5fc20774c6a15b8f2e359dfafb3e294e",
+   "importedSha256": "ea87096c0cc826284a645a1e7ad3150b5fc20774c6a15b8f2e359dfafb3e294e",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/89af518b.m4a",
+   "to": "assets/VO/en/game/89af518b.m4a",
+   "bytes": 22154,
+   "sourceSha256": "e1496f9fe90d6b9689dda4795d172925027ec6cab831856cce82803ab16aeace",
+   "importedSha256": "e1496f9fe90d6b9689dda4795d172925027ec6cab831856cce82803ab16aeace",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/8b2aa153.m4a",
+   "to": "assets/VO/en/game/8b2aa153.m4a",
+   "bytes": 28075,
+   "sourceSha256": "2fb7fe14d1947ec3947ab7355c274425941643b86d337cc93ae3f462d29a681c",
+   "importedSha256": "2fb7fe14d1947ec3947ab7355c274425941643b86d337cc93ae3f462d29a681c",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/8c508200.m4a",
+   "to": "assets/VO/en/game/8c508200.m4a",
+   "bytes": 24203,
+   "sourceSha256": "512952c207dc5e63feebe8f7dde26c5b87460bc9924af1a5af10039807902b98",
+   "importedSha256": "512952c207dc5e63feebe8f7dde26c5b87460bc9924af1a5af10039807902b98",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/8c91f15e.m4a",
+   "to": "assets/VO/en/game/8c91f15e.m4a",
+   "bytes": 27426,
+   "sourceSha256": "8b331e96177345c1922f41cb0807e4c68daf5c8e51c26de91802ed33a825e0b7",
+   "importedSha256": "8b331e96177345c1922f41cb0807e4c68daf5c8e51c26de91802ed33a825e0b7",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/8d685ffe.m4a",
+   "to": "assets/VO/en/game/8d685ffe.m4a",
+   "bytes": 28892,
+   "sourceSha256": "b37729ea0f8a30bf1046c762410f07cd42778a8b8263bf670145009c50aa000a",
+   "importedSha256": "b37729ea0f8a30bf1046c762410f07cd42778a8b8263bf670145009c50aa000a",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/8f7417e0.m4a",
+   "to": "assets/VO/en/game/8f7417e0.m4a",
+   "bytes": 33059,
+   "sourceSha256": "7bf48041394055c101a46ea489bb98ec3664698a4e20a21b4372cc2328ca6d57",
+   "importedSha256": "7bf48041394055c101a46ea489bb98ec3664698a4e20a21b4372cc2328ca6d57",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/908ed677.m4a",
+   "to": "assets/VO/en/game/908ed677.m4a",
+   "bytes": 21775,
+   "sourceSha256": "2d161d784de12c301e76b6fe841d5fa48f801ae31fe6b418d3507e6f1560370a",
+   "importedSha256": "2d161d784de12c301e76b6fe841d5fa48f801ae31fe6b418d3507e6f1560370a",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/919df25b.m4a",
+   "to": "assets/VO/en/game/919df25b.m4a",
+   "bytes": 28319,
+   "sourceSha256": "df0e018d03bcaf103631030abfe10ec823f0db689a64b0e3ff3f3e51bd910ec8",
+   "importedSha256": "df0e018d03bcaf103631030abfe10ec823f0db689a64b0e3ff3f3e51bd910ec8",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/975a3a6a.m4a",
+   "to": "assets/VO/en/game/975a3a6a.m4a",
+   "bytes": 23715,
+   "sourceSha256": "be5bbc3edf914bd1f1b1715c8ace2792ad53a3d673b733e3870e6359c9ed4bc8",
+   "importedSha256": "be5bbc3edf914bd1f1b1715c8ace2792ad53a3d673b733e3870e6359c9ed4bc8",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/9e589899.m4a",
+   "to": "assets/VO/en/game/9e589899.m4a",
+   "bytes": 14705,
+   "sourceSha256": "7cb88085fd573c37f15d5d47a010351db8530df961045dd5e63140bfb2186a5b",
+   "importedSha256": "7cb88085fd573c37f15d5d47a010351db8530df961045dd5e63140bfb2186a5b",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/9f0a8f9b.m4a",
+   "to": "assets/VO/en/game/9f0a8f9b.m4a",
+   "bytes": 22118,
+   "sourceSha256": "597442e6b17960247df59d603af621256a308e5d9e03c40d0456d3d54959970d",
+   "importedSha256": "597442e6b17960247df59d603af621256a308e5d9e03c40d0456d3d54959970d",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/a2072841.m4a",
+   "to": "assets/VO/en/game/a2072841.m4a",
+   "bytes": 22348,
+   "sourceSha256": "7a0649251a755ae55a618cef745deeaffef9faafba6dedc49c5cf4aa7961c67e",
+   "importedSha256": "7a0649251a755ae55a618cef745deeaffef9faafba6dedc49c5cf4aa7961c67e",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/a29c3a1b.m4a",
+   "to": "assets/VO/en/game/a29c3a1b.m4a",
+   "bytes": 24888,
+   "sourceSha256": "aaaf7fc50e504475349a78e8e578c8369d8eeb418cf7272092b0b32ab4f39213",
+   "importedSha256": "aaaf7fc50e504475349a78e8e578c8369d8eeb418cf7272092b0b32ab4f39213",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/a32218ad.m4a",
+   "to": "assets/VO/en/game/a32218ad.m4a",
+   "bytes": 30501,
+   "sourceSha256": "7a556b5850c3df007c4bcce782bff68c6d09f85204e0fa3ed89b9b96d87ad6c5",
+   "importedSha256": "7a556b5850c3df007c4bcce782bff68c6d09f85204e0fa3ed89b9b96d87ad6c5",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/a3c727bf.m4a",
+   "to": "assets/VO/en/game/a3c727bf.m4a",
+   "bytes": 21274,
+   "sourceSha256": "4b35ba046aab38d0d1c5354ca566c81fbe20714d4547ad05371e53847b654db4",
+   "importedSha256": "4b35ba046aab38d0d1c5354ca566c81fbe20714d4547ad05371e53847b654db4",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/a3e52fb0.m4a",
+   "to": "assets/VO/en/game/a3e52fb0.m4a",
+   "bytes": 25333,
+   "sourceSha256": "dab42b89c86a0722052e9f9fd9d855f15080cb9eae95a30b7999185a009c504c",
+   "importedSha256": "dab42b89c86a0722052e9f9fd9d855f15080cb9eae95a30b7999185a009c504c",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/a80ce945.m4a",
+   "to": "assets/VO/en/game/a80ce945.m4a",
+   "bytes": 25991,
+   "sourceSha256": "98af9a3a4754007a7747cb2481c2d473d4bdc1ab46744cefa34f4efe5fe633a0",
+   "importedSha256": "98af9a3a4754007a7747cb2481c2d473d4bdc1ab46744cefa34f4efe5fe633a0",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/a928d1be.m4a",
+   "to": "assets/VO/en/game/a928d1be.m4a",
+   "bytes": 18161,
+   "sourceSha256": "4aa43e853df29902d91b1f38f6cb6e7be31e24d84b69c65b95c3726e1263644c",
+   "importedSha256": "4aa43e853df29902d91b1f38f6cb6e7be31e24d84b69c65b95c3726e1263644c",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/aa97b645.m4a",
+   "to": "assets/VO/en/game/aa97b645.m4a",
+   "bytes": 22857,
+   "sourceSha256": "60913f0605ec247985bfd459eba2aa02b7e2d105791c49865ef39bb7a1068a95",
+   "importedSha256": "60913f0605ec247985bfd459eba2aa02b7e2d105791c49865ef39bb7a1068a95",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/abcf4e61.m4a",
+   "to": "assets/VO/en/game/abcf4e61.m4a",
+   "bytes": 18311,
+   "sourceSha256": "bc2fbea5b92e71e8163c1bb13aed3eea3ac1204e616e0d47a80c42e1b930b372",
+   "importedSha256": "bc2fbea5b92e71e8163c1bb13aed3eea3ac1204e616e0d47a80c42e1b930b372",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/ad624b1c.m4a",
+   "to": "assets/VO/en/game/ad624b1c.m4a",
+   "bytes": 30473,
+   "sourceSha256": "92498eb39227ebfe1d4457f9816809fbd617da4710cc0203e9a13979dc96d157",
+   "importedSha256": "92498eb39227ebfe1d4457f9816809fbd617da4710cc0203e9a13979dc96d157",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/ae3ead8d.m4a",
+   "to": "assets/VO/en/game/ae3ead8d.m4a",
+   "bytes": 20330,
+   "sourceSha256": "09db411e5eed32cd41e910d8c1e6a765a26a128f35a458e6c8608088b898a0c6",
+   "importedSha256": "09db411e5eed32cd41e910d8c1e6a765a26a128f35a458e6c8608088b898a0c6",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/aee4e3b0.m4a",
+   "to": "assets/VO/en/game/aee4e3b0.m4a",
+   "bytes": 21371,
+   "sourceSha256": "4a49222f243de67348b8318c94b88d695558e4c523f49c6c953595ed5bc1b478",
+   "importedSha256": "4a49222f243de67348b8318c94b88d695558e4c523f49c6c953595ed5bc1b478",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/b0dbada0.m4a",
+   "to": "assets/VO/en/game/b0dbada0.m4a",
+   "bytes": 26414,
+   "sourceSha256": "9e3a8c2565e56d667be1f35241eb270b9542c5d9930e7f7f29a4c0edb3a12160",
+   "importedSha256": "9e3a8c2565e56d667be1f35241eb270b9542c5d9930e7f7f29a4c0edb3a12160",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/b5647a98.m4a",
+   "to": "assets/VO/en/game/b5647a98.m4a",
+   "bytes": 29482,
+   "sourceSha256": "7a434141df629f68eef3c2fc535c9474d6a17dfc3f28e03568fd1a36b1901c0a",
+   "importedSha256": "7a434141df629f68eef3c2fc535c9474d6a17dfc3f28e03568fd1a36b1901c0a",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/b6d48628.m4a",
+   "to": "assets/VO/en/game/b6d48628.m4a",
+   "bytes": 29470,
+   "sourceSha256": "624c4049ed891edf36e485c38585681032462fe0ddcd953c06af7759e9b5fbe7",
+   "importedSha256": "624c4049ed891edf36e485c38585681032462fe0ddcd953c06af7759e9b5fbe7",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/b9a14b8f.m4a",
+   "to": "assets/VO/en/game/b9a14b8f.m4a",
+   "bytes": 22185,
+   "sourceSha256": "a6a8c83d212027b01372b3ef5d007c12bdff65d650e6d337739a639f928ed1b2",
+   "importedSha256": "a6a8c83d212027b01372b3ef5d007c12bdff65d650e6d337739a639f928ed1b2",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/bc525efd.m4a",
+   "to": "assets/VO/en/game/bc525efd.m4a",
+   "bytes": 23455,
+   "sourceSha256": "47f77b3b87d09a0c1c240b90c5287159ba40155e7eb8c93f92c912c0224f44b2",
+   "importedSha256": "47f77b3b87d09a0c1c240b90c5287159ba40155e7eb8c93f92c912c0224f44b2",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/bd72f8ac.m4a",
+   "to": "assets/VO/en/game/bd72f8ac.m4a",
+   "bytes": 21654,
+   "sourceSha256": "3b59fedc46832ed2b83ac0de3e831adad367d0709b1a942b3481d86b075bb245",
+   "importedSha256": "3b59fedc46832ed2b83ac0de3e831adad367d0709b1a942b3481d86b075bb245",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/be8fa385.m4a",
+   "to": "assets/VO/en/game/be8fa385.m4a",
+   "bytes": 19745,
+   "sourceSha256": "50534cf5e0ecd3b8fc809aa93e146eda4d7a9c5dbe43bff7ee0a658e5e90b031",
+   "importedSha256": "50534cf5e0ecd3b8fc809aa93e146eda4d7a9c5dbe43bff7ee0a658e5e90b031",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/bfc3d0af.m4a",
+   "to": "assets/VO/en/game/bfc3d0af.m4a",
+   "bytes": 23796,
+   "sourceSha256": "4b9d5ae44652e91ef5aec3dc339f7ae5a9d8f27585897438bac0a368ca481cba",
+   "importedSha256": "4b9d5ae44652e91ef5aec3dc339f7ae5a9d8f27585897438bac0a368ca481cba",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/c083f539.m4a",
+   "to": "assets/VO/en/game/c083f539.m4a",
+   "bytes": 19419,
+   "sourceSha256": "7936e5c53e8cbcde95c93f48418f6ab46bba7d66bc7d0b4617cb8bd6cd1cd058",
+   "importedSha256": "7936e5c53e8cbcde95c93f48418f6ab46bba7d66bc7d0b4617cb8bd6cd1cd058",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/c753c01e.m4a",
+   "to": "assets/VO/en/game/c753c01e.m4a",
+   "bytes": 36857,
+   "sourceSha256": "5a7cd09f219ee3e9cfd2569217ad610e91321c7bff37bab19d5a749179085d0c",
+   "importedSha256": "5a7cd09f219ee3e9cfd2569217ad610e91321c7bff37bab19d5a749179085d0c",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/c78d22f5.m4a",
+   "to": "assets/VO/en/game/c78d22f5.m4a",
+   "bytes": 26164,
+   "sourceSha256": "e446390c1b82f986326a9965e0887ae86f4b15fc74d8f65d673fe943e5b7fddc",
+   "importedSha256": "e446390c1b82f986326a9965e0887ae86f4b15fc74d8f65d673fe943e5b7fddc",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/cb7fd8da.m4a",
+   "to": "assets/VO/en/game/cb7fd8da.m4a",
+   "bytes": 23635,
+   "sourceSha256": "acb2fd36bbb94cbac2bfa65fcbeb7b7439ee23fcbc225466379c92de9c4c1581",
+   "importedSha256": "acb2fd36bbb94cbac2bfa65fcbeb7b7439ee23fcbc225466379c92de9c4c1581",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/cc6ade00.m4a",
+   "to": "assets/VO/en/game/cc6ade00.m4a",
+   "bytes": 26628,
+   "sourceSha256": "37f12a834561e4090d07d2e7a5142fdc5f49a89e4664b4c72cfa1458175fa217",
+   "importedSha256": "37f12a834561e4090d07d2e7a5142fdc5f49a89e4664b4c72cfa1458175fa217",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/ceee2228.m4a",
+   "to": "assets/VO/en/game/ceee2228.m4a",
+   "bytes": 27411,
+   "sourceSha256": "12388d514366da3613bde3e618d6cdbc505cb9ba15ddbefdd24cc4ad80cc40aa",
+   "importedSha256": "12388d514366da3613bde3e618d6cdbc505cb9ba15ddbefdd24cc4ad80cc40aa",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/cf0a9197.m4a",
+   "to": "assets/VO/en/game/cf0a9197.m4a",
+   "bytes": 15157,
+   "sourceSha256": "336913bfd0d4b230ae98cd5b8830279c514976c3ce7f71d9b396a8794543a8d8",
+   "importedSha256": "336913bfd0d4b230ae98cd5b8830279c514976c3ce7f71d9b396a8794543a8d8",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/d2037f59.m4a",
+   "to": "assets/VO/en/game/d2037f59.m4a",
+   "bytes": 30076,
+   "sourceSha256": "1ff9e9d112c4b6d078ba19c975a0764abfbb160be14c4dc4fe8a6d45b44e0c38",
+   "importedSha256": "1ff9e9d112c4b6d078ba19c975a0764abfbb160be14c4dc4fe8a6d45b44e0c38",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/d26c626f.m4a",
+   "to": "assets/VO/en/game/d26c626f.m4a",
+   "bytes": 25210,
+   "sourceSha256": "f777ad299cc33af5a3228ef78f51c37f426c1d332ddeff0a16ac110134cc3f0e",
+   "importedSha256": "f777ad299cc33af5a3228ef78f51c37f426c1d332ddeff0a16ac110134cc3f0e",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/d78f5017.m4a",
+   "to": "assets/VO/en/game/d78f5017.m4a",
+   "bytes": 24503,
+   "sourceSha256": "3ee95ff5338eb9705d61f1c1c8a97ef1fdf9b15ea36a49059320cf2ae6881a59",
+   "importedSha256": "3ee95ff5338eb9705d61f1c1c8a97ef1fdf9b15ea36a49059320cf2ae6881a59",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/dc4f2dea.m4a",
+   "to": "assets/VO/en/game/dc4f2dea.m4a",
+   "bytes": 23181,
+   "sourceSha256": "aa80d1bee09b5f39c47d4c554b589a1c339261274f3f1956ed1df123cfce82cf",
+   "importedSha256": "aa80d1bee09b5f39c47d4c554b589a1c339261274f3f1956ed1df123cfce82cf",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/deb898ad.m4a",
+   "to": "assets/VO/en/game/deb898ad.m4a",
+   "bytes": 23521,
+   "sourceSha256": "10ee9ddeeee264ca46085ef470908c2b2ab7d2bedc3c2e2b5de9bbc652a76353",
+   "importedSha256": "10ee9ddeeee264ca46085ef470908c2b2ab7d2bedc3c2e2b5de9bbc652a76353",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/e11da9bc.m4a",
+   "to": "assets/VO/en/game/e11da9bc.m4a",
+   "bytes": 16487,
+   "sourceSha256": "56036545d69550aa865b8d0b1bdb543a3f49f5693a25cbf121bf31e0087be346",
+   "importedSha256": "56036545d69550aa865b8d0b1bdb543a3f49f5693a25cbf121bf31e0087be346",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/e13d09e5.m4a",
+   "to": "assets/VO/en/game/e13d09e5.m4a",
+   "bytes": 30899,
+   "sourceSha256": "d79a581554793fde691eab492f3dc2ddafddbd8e33579592834507385e07868d",
+   "importedSha256": "d79a581554793fde691eab492f3dc2ddafddbd8e33579592834507385e07868d",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/e3efbfb9.m4a",
+   "to": "assets/VO/en/game/e3efbfb9.m4a",
+   "bytes": 22650,
+   "sourceSha256": "7b1764818e0bac49b66fab8bd4c7486607d02ebfbf12aa52889341b27b80032e",
+   "importedSha256": "7b1764818e0bac49b66fab8bd4c7486607d02ebfbf12aa52889341b27b80032e",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/e4dfbd32.m4a",
+   "to": "assets/VO/en/game/e4dfbd32.m4a",
+   "bytes": 24428,
+   "sourceSha256": "e5e4970132aff6621d9620ad1a8442e2e8f2ce2226c158f9c2e8e5d604460016",
+   "importedSha256": "e5e4970132aff6621d9620ad1a8442e2e8f2ce2226c158f9c2e8e5d604460016",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/f5ac015d.m4a",
+   "to": "assets/VO/en/game/f5ac015d.m4a",
+   "bytes": 19595,
+   "sourceSha256": "c86d7f973baf41e830700dc113c902327742822a98dbe80f01563f61cf789740",
+   "importedSha256": "c86d7f973baf41e830700dc113c902327742822a98dbe80f01563f61cf789740",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/f601d707.m4a",
+   "to": "assets/VO/en/game/f601d707.m4a",
+   "bytes": 20520,
+   "sourceSha256": "1368b6d18a986f7a21f4bf3143489a49d46d68a4fb2197a3d05b6dbc546f0a5b",
+   "importedSha256": "1368b6d18a986f7a21f4bf3143489a49d46d68a4fb2197a3d05b6dbc546f0a5b",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/f748d3d7.m4a",
+   "to": "assets/VO/en/game/f748d3d7.m4a",
+   "bytes": 17801,
+   "sourceSha256": "0a6724e02f40fafe94bc2c2af6ef2e1cbb62e8f6a764750f967063c3d41777be",
+   "importedSha256": "0a6724e02f40fafe94bc2c2af6ef2e1cbb62e8f6a764750f967063c3d41777be",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/vo/manifest.json",
+   "to": "assets/VO/en/game/manifest.json",
+   "bytes": 11189,
+   "sourceSha256": "60c6bad6c4139ec13bef02502121a3f7dab565097a881b3d12561fe9e26958cc",
+   "importedSha256": "60c6bad6c4139ec13bef02502121a3f7dab565097a881b3d12561fe9e26958cc",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/fonts/inter.woff2",
+   "to": "assets/fonts/inter.woff2",
+   "bytes": 38924,
+   "sourceSha256": "0c3779c080a822e4f6148782fec07e15451c9e04996357247019a633eaf67c16",
+   "importedSha256": "0c3779c080a822e4f6148782fec07e15451c9e04996357247019a633eaf67c16",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "assets/fonts/orbitron.woff2",
+   "to": "assets/fonts/orbitron.woff2",
+   "bytes": 11824,
+   "sourceSha256": "a042f1d8291c21b62d2aba9d90b738a09956f8476e0747622ff0548a8b2ba57a",
+   "importedSha256": "a042f1d8291c21b62d2aba9d90b738a09956f8476e0747622ff0548a8b2ba57a",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "blender/build_all.sh",
+   "to": "tools/blender/build_all.sh",
+   "bytes": 845,
+   "sourceSha256": "d762182fd43130f3f47c16d4ed193c7108c3a0484316c7ce560d0c4b06c81d6e",
+   "importedSha256": "92ee4f4dcc2145064f2cd2c47d9e96e02a41baab6b235a7d893d9936f78fa654",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "blender/build_asteroids.py",
+   "to": "tools/blender/build_asteroids.py",
+   "bytes": 3476,
+   "sourceSha256": "5d31a7187a75e0072f9c240994b91177fef577484bbe87b8a48c5675f3faf378",
+   "importedSha256": "5d31a7187a75e0072f9c240994b91177fef577484bbe87b8a48c5675f3faf378",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "blender/build_boss.py",
+   "to": "tools/blender/build_boss.py",
+   "bytes": 6422,
+   "sourceSha256": "bf40d859c7748b1bce692c735b143011b4f79952dfaadc8cf10a865982edbabd",
+   "importedSha256": "bf40d859c7748b1bce692c735b143011b4f79952dfaadc8cf10a865982edbabd",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "blender/build_raider.py",
+   "to": "tools/blender/build_raider.py",
+   "bytes": 4685,
+   "sourceSha256": "eb1238c8691bfcd6cad159249ec7a9500255cab9f93e53b2fc91e1416ba6b85e",
+   "importedSha256": "eb1238c8691bfcd6cad159249ec7a9500255cab9f93e53b2fc91e1416ba6b85e",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "blender/build_ship.py",
+   "to": "tools/blender/build_ship.py",
+   "bytes": 12790,
+   "sourceSha256": "fc0e84b382c5b1ea7b91a4e6762fad619c1564b4db16a1152b16b2445e2d2078",
+   "importedSha256": "fc0e84b382c5b1ea7b91a4e6762fad619c1564b4db16a1152b16b2445e2d2078",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "blender/build_station.py",
+   "to": "tools/blender/build_station.py",
+   "bytes": 10602,
+   "sourceSha256": "34298498e38aa279680a9b499d49510e6b0c494879888c84fed776e7cb9e5207",
+   "importedSha256": "34298498e38aa279680a9b499d49510e6b0c494879888c84fed776e7cb9e5207",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "blender/common.py",
+   "to": "tools/blender/common.py",
+   "bytes": 11025,
+   "sourceSha256": "039ad58b64022fc16dc326bf6c44277bbd2c04dc8b7dcb66cbb1600a51ecc953",
+   "importedSha256": "039ad58b64022fc16dc326bf6c44277bbd2c04dc8b7dcb66cbb1600a51ecc953",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "blender/compact_glb.py",
+   "to": "tools/blender/compact_glb.py",
+   "bytes": 5745,
+   "sourceSha256": "a6a45240227200732dd35d0b9240b4b09978c132be2878bf74056aaf2249733f",
+   "importedSha256": "a6a45240227200732dd35d0b9240b4b09978c132be2878bf74056aaf2249733f",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "tools/vo/make_vo.py",
+   "to": "tools/game/vo/make_vo.py",
+   "bytes": 11436,
+   "sourceSha256": "4a2eedd67b0d55b941b7d5a295d45cb09f9e576a146d7c1efba8867904117228",
+   "importedSha256": "20d5f6e7e0d87e6cd175437aca49ab6fd628f49e9c59c7f0f4199af036dd4f92",
+   "rewritten": true
+  },
+  {
+   "part": "game",
+   "from": "README.md",
+   "to": "docs/sources/game/README.md",
+   "bytes": 14493,
+   "sourceSha256": "d1c89739c8e53764af05f75eb1224d8e9602f85cfd93168444d7a2369d489eeb",
+   "importedSha256": "d1c89739c8e53764af05f75eb1224d8e9602f85cfd93168444d7a2369d489eeb",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "PLAN.md",
+   "to": "docs/sources/game/PLAN.md",
+   "bytes": 4762,
+   "sourceSha256": "68ec78ff24652978a8556e8013fb96bd5eb5eaad8fb5636d71274da449d3152e",
+   "importedSha256": "68ec78ff24652978a8556e8013fb96bd5eb5eaad8fb5636d71274da449d3152e",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "index.html",
+   "to": "docs/sources/game/index.source.html",
+   "bytes": 9496,
+   "sourceSha256": "0435df8d38e320c524fcb8758986019a53a907ba73ead6b324c2c49ebb82ab09",
+   "importedSha256": "0435df8d38e320c524fcb8758986019a53a907ba73ead6b324c2c49ebb82ab09",
+   "rewritten": false
+  },
+  {
+   "part": "game",
+   "from": "vercel.json",
+   "to": "docs/sources/game/vercel.source.json",
+   "bytes": 526,
+   "sourceSha256": "be6c74243ebd81af40871ccfe8cb8873c27321a2c63abd25d14c7af3f333b4b5",
+   "importedSha256": "be6c74243ebd81af40871ccfe8cb8873c27321a2c63abd25d14c7af3f333b4b5",
+   "rewritten": false
+  }
+ ]
+}

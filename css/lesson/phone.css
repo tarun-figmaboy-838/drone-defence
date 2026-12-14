@@ -1,0 +1,84 @@
+/* Phones (the tall picture): answers under the screen, then Back / Next; reduced motion. */
+
+/* ---------------------------------------------------------------- phones (tall picture): answers under the screen, then Back / Next */
+.is-tall .bar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ctl ctl ctl" "back . next"; row-gap: 14px; }
+.is-tall .controls { grid-area: ctl; }
+.is-tall .back { grid-area: back; }
+.is-tall .next-wrap { grid-area: next; }
+.is-tall .stage { padding: 14px 8px 12px; row-gap: 10px; }
+.is-tall .caption { --cut: 16px; --tab: 64px; column-gap: 12px; padding: 6px 66px 6px 12px; }
+.is-tall .mute { top: calc(var(--sy) + 14px + (18px * 3.75 + 12px - 40px) / 2); left: calc(var(--sx) + var(--sw) - 8px - 34px - 20px); width: 40px; height: 40px; }
+.is-tall .voice { width: 44px; height: 44px; gap: 2px; }
+.is-tall .caption { min-height: calc(18px * 3.75 + 12px); }   /* three lines' height kept on phones */
+.is-tall .caption h1 { text-wrap: balance; }                 /* lines of even length: a phone's sentence takes two or three */
+.is-tall { --pw: 124px; }
+/* a panel beside the figure goes under it */
+.is-tall .view.is-side { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; row-gap: 10px; }
+.is-tall .view.is-side > .custom { grid-area: 2 / 1; }                     /* the projector, between Back and Next */
+.is-tall .pill { --cap: 25px; height: 50px; min-width: 84px; font-size: 19px; padding: 0 calc(var(--cap) + 2px) 3px; }
+.is-tall .back { width: 60px; }
+/* answers that are sentences stand side by side, their words on two lines, so Back and Next stay on screen */
+.is-tall .controls > span:has(.ans--long) { flex: 1 1 0; min-width: 0; display: flex; }
+.is-tall .ans--long { width: 100%; min-width: 0; padding: 0 calc(var(--cap) - 6px) 3px; font-size: 15px; line-height: 1.05; text-align: center; }
+.is-tall .ans--long .v { white-space: normal; }
+.is-tall .next { min-width: 130px; }
+/* the angle types: one angle a row, its list beside it; the types open in a row under the list's capsule,
+   lined up with its right edge (smaller, so the row fits the card) */
+.is-tall .tcards { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); gap: 10px; padding: 2px 6px; }
+.is-tall .tcard { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 6px 12px 6px 6px; }
+.is-tall .tcard__mini { align-self: stretch; }
+.is-tall .pick__btn { min-width: 136px; }
+.is-tall .tcard .pick__menu { left: auto; right: 0; transform: translateY(-6px) scale(.96); transform-origin: 100% 0; gap: 5px; }
+.is-tall .tcard .pick.is-open .pick__menu { transform: none; }
+.is-tall .pick__opt.pill { --cap: 19px; height: 38px; font-size: 16px; }
+/* the panel on phones: compact, so the drawing above keeps most of the room */
+.is-tall .side-col { row-gap: 10px; }
+.is-tall .eqs { padding: 6px; border-radius: 16px; }
+.is-tall .eqs__row { padding: 6px 12px; }
+.is-tall .eqs__row + .eqs__row { margin-top: 4px; }
+.is-tall .eqs__row + .eqs__row::before { top: -3px; left: 12px; right: 12px; }
+.is-tall .eqs .eqs__row.is-later { margin-top: 0; padding-top: 0; padding-bottom: 0; }
+.is-tall .proof .eqs__row { padding: 5px 12px; column-gap: 8px; }
+.is-tall .proof .eqs__l, .is-tall .proof .eqs__r, .is-tall .proof .eqs__is { font-size: 19px; }
+.is-tall .eqs__row.pair { padding: 8px 12px; }
+.is-tall .pair__eq { font-size: 20px; gap: 10px; }
+.is-tall .pair__opts { margin-top: 10px; gap: 8px; }
+.is-tall .pair__opt.pill { --cap: 18px; height: 38px; min-width: 62px; font-size: 16px; }
+.is-tall .nametag { font-size: 16px; padding: 6px 16px 7px; }
+.is-tall .cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); align-items: stretch; gap: 12px; padding: 2px 6px; }
+.is-tall .cards > span { aspect-ratio: auto; height: 100%; }
+.is-tall .cards.solved > span.kept { grid-column: 1; grid-row: 2; }
+.is-tall .cards.fill { grid-auto-rows: none; grid-template-rows: minmax(0, 1fr); }
+.is-tall .cards.fill > span.kept { grid-row: 1; }
+/* the swipe game: the pile of cards on top, the two holders under it, side by side (left and right still); their
+   places are short, the cards in them show their sums alone. The drones over them are small */
+.is-tall .swipe { grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: center; align-content: center; row-gap: clamp(12px, 3cqh, 24px); column-gap: 10px;
+  --cw: min(86cqw, calc((100cqh - 290px) * 1.348), 360px); }
+.is-tall .sside { --sw: min(calc(50cqw - 30px), 180px); --sh: 54px; --dw: 52px; --gap: 6px; grid-row: 2; }
+.is-tall .sbeam { bottom: -10px; }
+.is-tall .swcard.is-kept .swcard__fig { display: none; }          /* (its place is short: its sum alone) */
+.is-tall .swcard.is-kept { grid-template-rows: auto; align-content: center; }
+.is-tall .swcard.is-kept .swcard__sum { font-size: 11cqw; align-self: center; }
+.is-tall .sholder__slots { grid-template-columns: auto; }
+.is-tall .swipe__deck { grid-column: 1 / -1; grid-row: 1; }
+.is-tall .sholder { padding: 0 8px 8px; row-gap: 6px; border-radius: 16px; }
+.is-tall .sholder__head { padding: 9px 0 0; }
+.is-tall .sholder__slots { row-gap: 6px; }
+.is-tall .sholder__name { font-size: 17px; letter-spacing: .03em; }
+.is-tall .swipe.is-done { grid-template-columns: auto auto; grid-template-rows: auto; }
+/* the total of a sum chosen in the sum: its slot keeps its own width (not a list's) */
+.is-tall .pick--slot .pick__btn { min-width: 2.6em; }
+.is-tall .pick--slot .pick__btn.is-right { min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen::after, .screen .fig, .projector__glow, .view.is-side > .custom, .view.is-side .eqs__row { animation: none !important; }
+  .enter, .caption h1 .w.on { animation: none !important; opacity: 1; }
+  .fig-svg .hint-hand, .fig-svg .hint-hand-wrap, .taphand img { animation: none; }
+  .taphand i { animation: none; opacity: .6; }
+  .pick--slot .pick__btn { animation: none; }
+  .fig-svg .hand-ripple { animation: none; opacity: .6; }
+  .fig-svg .knob-arrow { animation: none !important; }
+  .fig-svg .tap-arc { animation: none; opacity: .9; }
+  .fig-svg .tap-ripple { animation: none; }
+  .fig-svg .glow-t { animation: none; }
+}
