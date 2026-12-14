@@ -49,13 +49,13 @@ From `python3 tools/audit_changes.py` (full lists in `docs/change-audit.json`):
 | Moved (three icons → `assets/images/app/`; one lesson voice clip renamed, see below) | 4 | 0.15 MB |
 | **Edited by hand** | **14** | 0.43 MB |
 | Removed | 0 | — |
-| **New** | 88 | 0.98 MB |
+| **New** | 88 | 0.99 MB |
 
 ### The 14 imported files edited by hand
 
 | File | What changed | Why |
 |---|---|---|
-| `js/lesson/main.js` | Mission mode: Play on the banner starts the mission; `step` and `lessonComplete` events; the recall's own Launch button is hidden in the mission; shell commands (`muted`, `idle`, `hush`, `freeze`, `goto`, `arm`, `concepts`, `unlocked`); labels through `I18n.tr`. On the 15 steps with a question or a task, Next now stays out of sight until the answer is given, then arrives (before, it was shown locked beside the question); the Back button is never shown; a step left early no longer reports its own stop signal as a console error | Connect the lesson to the flow; the Next and Back changes were asked for by the user |
+| `js/lesson/main.js` | Mission mode: Play on the banner starts the mission; `step` and `lessonComplete` events; the recall's own Launch button is hidden in the mission; shell commands (`muted`, `idle`, `hush`, `freeze`, `goto`, `arm`, `concepts`, `unlocked`); labels through `I18n.tr`. On the 15 steps with a question or a task, Next now stays out of sight until the answer is given, then arrives (before, it was shown locked beside the question); on every step Next is out of sight and inactive until the step is over; the Back button is never shown; a step left early no longer reports its own stop signal as a console error | Connect the lesson to the flow; the Next and Back changes were asked for by the user |
 | `js/lesson/engine/audio.js` | Uses the shell's audio context and output when embedded | One sound |
 | `js/lesson/engine/voice.js` | Voice bus connects to the lesson's output; works with the context view | One sound |
 | `js/lesson/engine/dialogue.js` | A line passes through `I18n.tr` as it is queued (2 lines) | Localization |
@@ -68,7 +68,7 @@ From `python3 tools/audit_changes.py` (full lists in `docs/change-audit.json`):
 | `tools/blender/build_all.sh` | Paths for the new folders | Folder rule |
 
 Run alone (`?solo`), both parts behave as the sources did, with two differences asked for by the user: the
-lesson's Next button is hidden on its question steps until answered, and its Back button is gone. This is tested.
+lesson's Next button appears only once a step is over, and its Back button is gone. This is tested.
 
 ### New files (88)
 
@@ -135,7 +135,7 @@ and portraits. The HQ scenes use the lesson's own banner, fonts, narration bar a
 | "Make the HQ alert design better, with better animation and less text" | Redesigned: one status line (Warning → the threat → Defense mission activated) and two equal round dials low at the sides, so the whole station is seen. Captions, the "Satellite HQ" tag, "Worlds taken" and the two bottom stamps are gone |
 | "Add the picture of the planets and the drones" | The radar's signals are the drones' portraits; the map shows the film's own planets, and the two taken ones turn red |
 | "Fix the clearance too" | One row (the radar dial, two ticks), the message set as a headline and a line, the Launch Mission button. The radar's box, its caption and the third tick (it repeated the message) are gone. The message's words are unchanged |
-| "Remove the Next button where it is not needed" | In the lesson, Next is hidden on the 15 question steps until the answer is given |
+| "Remove the Next button where it is not needed", then "Next before and after each question, not active until all is done" | Next comes before and after each question (every explaining step leads into one) and only once the step is over: its narration and animation, and on a question the answer and its feedback. Until then it is out of sight and does nothing; → and Enter wait too |
 | "Make sure the grammar is correct" | Every line on screen was read. Two fixes: the story's fourth line is now in the past tense like the lines before it ("They blasted the asteroids and turned the empty worlds red, one by one.", recorded again with Kokoro), and the lesson caption above. The game's lines keep their British spellings (maths, favourite, mum), as in the source |
 | "Remove the Back button too" | The lesson has no Back button on any step; it goes forward only. The button keeps its place in the bar, out of sight, so the answers stay centred. The ← key still steps back |
 

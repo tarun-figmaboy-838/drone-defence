@@ -1,14 +1,14 @@
 {
  "stages": {
-  "frontInteractiveSeconds": 0.11,
-  "storyReadySeconds": 0.33,
+  "frontInteractiveSeconds": 0.1,
+  "storyReadySeconds": 0.32,
   "storyFilm": {
    "ratio": 1,
-   "fps": 60,
-   "worstMs": 29,
+   "fps": 59.8,
+   "worstMs": 37,
    "changes": 0,
-   "frames": 2559,
-   "t": 42.648,
+   "frames": 2560,
+   "t": 42.665,
    "calls": 1,
    "triangles": 1
   },
@@ -18,11 +18,11 @@
   "bytes": {
    "front": {
     "files": 112,
-    "bytes": 3654088,
+    "bytes": 3655364,
     "kinds": {
      "html": 18454,
      "css": 220855,
-     "js": 1658674,
+     "js": 1659950,
      "woff2": 93436,
      "webp": 1071616,
      "json": 27217,
@@ -31,10 +31,10 @@
    },
    "story + HQ alert": {
     "files": 163,
-    "bytes": 4806952,
+    "bytes": 4809707,
     "kinds": {
      "webp": 140442,
-     "m4a": 4606084,
+     "m4a": 4608839,
      "png": 60426
     }
    },
@@ -47,11 +47,10 @@
     }
    },
    "game (clearance -> play)": {
-    "files": 238,
-    "bytes": 6324441,
+    "files": 216,
+    "bytes": 6201630,
     "kinds": {
-     "js": 110573,
-     "webp": 54086,
+     "webp": 41848,
      "woff2": 133508,
      "json": 11189,
      "m4a": 5954659,
@@ -61,13 +60,13 @@
   },
   "memory": {
    "front": {
-    "jsHeapMB": 8.4,
+    "jsHeapMB": 8.5,
     "nodes": 595,
     "listeners": 48,
     "documents": 4
    },
    "story": {
-    "jsHeapMB": 12.7,
+    "jsHeapMB": 12.8,
     "nodes": 606,
     "listeners": 137,
     "documents": 4
@@ -79,9 +78,9 @@
     "documents": 3
    },
    "game": {
-    "jsHeapMB": 17.1,
-    "nodes": 975,
-    "listeners": 138,
+    "jsHeapMB": 17.4,
+    "nodes": 980,
+    "listeners": 140,
     "documents": 2
    }
   },
@@ -94,10 +93,10 @@
   },
   "gamePlay": {
    "ratio": 1,
-   "fps": 59.9,
-   "worstMs": 29,
+   "fps": 60,
+   "worstMs": 37,
    "changes": 0,
-   "frames": 2280,
+   "frames": 2281,
    "mode": "play",
    "level": 0,
    "calls": 1,
@@ -106,32 +105,32 @@
   "webglCanvasesInGame": 1,
   "gamePlayCpu4x": {
    "ratio": 1,
-   "fps": 60.1,
-   "worstMs": 29,
+   "fps": 60,
+   "worstMs": 37,
    "changes": 0,
-   "frames": 3140,
+   "frames": 3141,
    "mode": "play",
    "level": 0,
    "calls": 1,
    "triangles": 1
   },
   "gamePlayCpu6x": {
-   "ratio": 1,
-   "fps": 60,
-   "worstMs": 29,
-   "changes": 0,
-   "frames": 3980,
+   "ratio": 0.85,
+   "fps": 30.3,
+   "worstMs": 37,
+   "changes": 1,
+   "frames": 3919,
    "mode": "play",
    "level": 0,
    "calls": 1,
    "triangles": 1
   },
   "gamePlayAfterThrottle": {
-   "ratio": 1,
-   "fps": 60.3,
-   "worstMs": 29,
-   "changes": 0,
-   "frames": 4580,
+   "ratio": 0.66,
+   "fps": 30,
+   "worstMs": 37,
+   "changes": 3,
+   "frames": 4219,
    "mode": "play",
    "level": 0,
    "calls": 1,
@@ -148,27 +147,23 @@
  "network": {
   "Slow 4G (1.6 Mbps, 562 ms)": {
    "playCanBeTappedSeconds": 12.4,
-   "bytesUntilThen": 1955136,
-   "storyReadySeconds": 25.8,
+   "bytesUntilThen": 1955143,
+   "storyReadySeconds": 22.1,
    "log": {
     "errors": [],
     "warnings": [],
-    "failed": [
-     "http://127.0.0.1:8130/assets/models/asteroids.glb (net::ERR_ABORTED)"
-    ],
+    "failed": [],
     "external": []
    }
   },
   "Slow 3G (400 kbps, 2000 ms)": {
    "playCanBeTappedSeconds": 41.2,
-   "bytesUntilThen": 1404286,
-   "storyReadySeconds": 92.8,
+   "bytesUntilThen": 1403098,
+   "storyReadySeconds": 79.4,
    "log": {
     "errors": [],
     "warnings": [],
-    "failed": [
-     "http://127.0.0.1:8130/assets/models/asteroids.glb (net::ERR_ABORTED)"
-    ],
+    "failed": [],
     "external": []
    }
   }
@@ -178,12 +173,12 @@
    {
     "cycle": 1,
     "inGame": {
-     "jsHeapMB": 18.5,
+     "jsHeapMB": 18.2,
      "nodes": 974,
      "listeners": 130,
      "documents": 2
     },
-    "gameFps": 60.1,
+    "gameFps": 60.3,
     "backAtFront": {
      "jsHeapMB": 10.0,
      "nodes": 944,
@@ -208,7 +203,7 @@
      "listeners": 130,
      "documents": 2
     },
-    "gameFps": 60,
+    "gameFps": 60.3,
     "backAtFront": {
      "jsHeapMB": 10.0,
      "nodes": 944,
@@ -228,9 +223,9 @@
    {
     "cycle": 3,
     "inGame": {
-     "jsHeapMB": 18.4,
+     "jsHeapMB": 18.3,
      "nodes": 974,
-     "listeners": 132,
+     "listeners": 130,
      "documents": 2
     },
     "gameFps": 60.3,
@@ -253,12 +248,12 @@
    {
     "cycle": 4,
     "inGame": {
-     "jsHeapMB": 18.4,
+     "jsHeapMB": 17.8,
      "nodes": 974,
      "listeners": 130,
      "documents": 2
     },
-    "gameFps": 60,
+    "gameFps": 30,
     "backAtFront": {
      "jsHeapMB": 10.1,
      "nodes": 944,

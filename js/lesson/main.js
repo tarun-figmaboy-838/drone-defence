@@ -154,14 +154,14 @@ function updateNext() {
   els.next.title = locked ? I18n.tr(s.lockHint || 'Answer the question to go on.') : '';
   const ready = !!token?.ready && !locked;
   els.nextWrap.classList.toggle('ready', ready);
-  // a step keeps its Next out of sight until it is done, and then it arrives: the recall's Launch mission, and
-  // every step with a question or a task (gate). While the answer is still owed there is nothing to tap Next
-  // for, so no locked button is shown beside the question (→ and Enter still say what is asked: next())
-  const waiting = (!!s.nextAfter || !!s.gate) && !memory[cur].done;
-  const hide = s.next === null || waiting || (inMission && !!s.launch);
+  // Next before and after each question (asked for by the user), and only once the step is over: out of sight and
+  // not active until everything in it is done (its narration and animation, and on a question or a task the
+  // answer and what is said about it). Then it arrives. No locked button sits beside an open question. The
+  // recall's Launch mission shows on the lesson's own page; in the mission the clearance follows by itself.
+  const hide = s.next === null || !memory[cur].done || !token?.ready || (inMission && !!s.launch);
   // the last step is done (its closing line has been said): the mission's clearance may begin
   if (inMission && s.launch && memory[cur].done && token?.ready && !token.told) { token.told = true; M.event('lessonComplete', { step: cur }); }
-  if (!hide && els.nextWrap.classList.contains('gone') && (s.nextAfter || s.gate)) {
+  if (!hide && els.nextWrap.classList.contains('gone')) {
     els.nextWrap.classList.remove('arrive'); void els.nextWrap.offsetWidth; els.nextWrap.classList.add('arrive');
   }
   els.nextWrap.classList.toggle('gone', hide);
@@ -615,7 +615,7 @@ async function go(i, { dir = 1 } = {}) {
   }
   try {
     await STEPS[i].run(c);
-    await c.said();                                      // Next lights up once the narration has finished
+    await c.said();                                      // done once the narration has finished
     if (!tk.dead) c.ready();
   } catch (e) {
     if (e !== CANCEL) console.error(e);
@@ -634,6 +634,7 @@ function next() {
     dialogue.play([{ text: s.lockHint || 'Answer the question to go on.', mood: 'hint' }]);
     return;
   }
+  if (!token?.ready) return;                             // the step is not over yet: → and Enter wait too
   if (s.launch) { launch(); return; }
   if (cur < STEPS.length - 1) { sound.tap(); go(cur + 1, { dir: 1 }); }
 }

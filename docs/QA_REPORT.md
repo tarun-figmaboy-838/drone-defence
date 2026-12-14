@@ -23,7 +23,7 @@ To repeat a test: `python3 tools/serve.py`, then `python3 tools/qa/<name>.py`.
 | Both source projects still run alone | `baseline_parts.py` | Pass |
 | Front page → story → HQ alert → lesson | `smoke_flow.py` | Pass |
 | The lesson, all 25 steps, answered with the mouse | `lesson_walk.py` | Pass |
-| The lesson's Next button out of sight on the 15 question steps until answered; no Back button | `next_button.py` | Pass |
+| The lesson's Next button: out of sight and inactive until the step is over; no Back button | `next_button.py`, `lesson_walk.py` | Pass |
 | Clearance → Launch Mission → craft release → play | `smoke_launch.py`, `lesson_walk.py` | Pass |
 | The game: four levels, two meteor fields, the Warden, victory | `game_tour.py` | Pass |
 | One session: sound, pause, relaunch, hidden page, game over, new mission, the gate, reduced motion | `session_flow.py` | Pass, 32 of 32 checks |
@@ -96,12 +96,14 @@ game's frame was made when step 25 (the recall) had finished and the clearance o
 The clearance then showed all seven concepts: Angles, Complementary angles, Supplementary angles, Adjacent
 angles, Linear pair, Linear pair converse, Vertically opposite angles.
 
-**Next button.** On the 15 steps with a question or a task, the Next button is now out of sight until the answer
-is given, and then it slides in (asked for by the user: a locked Next beside a question only got in the way).
-`next_button.py` opens every step and checks: Next hidden on 15 of 15 question steps, on screen on the 9 steps
-that only explain, hidden on the recall (inside the mission the clearance follows by itself). The Back button
-(also removed at the user's request) is out of sight on all 25 steps. `lesson_walk.py`
-shows the other half: on every question step Next appeared once the step was done and was tapped then.
+**Next button.** As the user asked, Next comes before and after each question, and only once the step is over:
+on a step that explains (each of the nine leads into a question), when its narration and animation are over; on
+one of the 15 question steps, when the answer is given and what is said about it is over. Until then it is out of
+sight and does nothing, and → and Enter wait too. No locked button sits beside an open question. The Back button
+is gone (also asked for). `next_button.py` opens every step and checks that Next and Back are out of sight while
+the step runs (25 of 25; the recall has no Next inside the mission, where the clearance follows by itself).
+`lesson_walk.py` shows the other half: on every step Next arrived only once the step was over, and was tapped
+then; it was never seen earlier.
 
 Not checked by this test: that each voice clip is audible and in step with its caption (the test reads captions,
 it does not listen), and the lesson's own film before step 1 (skipped in this run; it plays in `smoke_flow.py`).
@@ -208,7 +210,7 @@ lesson step 1 (correct caption, sound running) → clearance → launch → play
 | | WebKit 26.4 | Firefox 159 |
 |---|---|---|
 | Story, first 5.6 s | 59.9 fps | 59.9 fps |
-| Game in play | 54.7 fps | see `docs/qa/firefox-smoke.json` |
+| Game in play | 54.7 fps | 59.8 fps |
 | Errors | 0 | 0 |
 | Warnings | 3 | one kind, repeated |
 
@@ -252,6 +254,8 @@ server, the browser asked for nothing else.
 | HQ alert: the radar and map covered the station; the map was oval (reported by the user) | Two equal round dials, low at the sides |
 | "Virus drones!" ran into the first drone's line | Moved 2 s earlier |
 | Leaving lesson step 10 early (a developer's jump) left an unhandled "cancel" in the console | The lesson's own stop signal is no longer reported as an error |
+| The story film waited for the asteroid model (564 KB) before it was ready, so on Slow 4G it was ready 4.5 s later than before the asteroids were added | The film is ready without it; the rocks and their sounds join the moment it is in (checked on Slow 4G: they are in 3.7 s after the film is ready, more than 10 s before they are seen) |
+| Grammar (asked for by the user): story line 4 switched to the present tense; a lesson caption that continues a sentence began with a capital | "They blasted … and turned …"; "we can subtract ∠2 from both sides." The new story recording plays in its scene (voice test); the lesson finds its recording for the corrected text (checked in the page) |
 
 Four faults were in the tests, not in the game, and were corrected: the voice test compared Firefox's
 recordings with their listed length (Firefox decodes them 0.1 s longer); the slow-network test waited for the page's load event, which also waits for the story film (it reported 21 s where the player waits 12 s); the

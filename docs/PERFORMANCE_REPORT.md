@@ -21,16 +21,16 @@ compresses code and text, so real transfers of code will be smaller. Pictures, m
 
 | Scene | Frame rate | Slowest frame | Render scale changes |
 |---|---|---|---|
-| Story film, played to the end | 60.1 fps | 35 ms | 0 |
+| Story film, played to the end | 59.8 fps | 37 ms | 0 |
 | Story film, second run (`smoke_flow.py`) | 60.5 fps | 36 ms | 0 |
-| Game, first flight | 60.0 fps | 55 ms | 0 |
-| Game, processor slowed 4× | 60.1 fps | 55 ms | 0 |
-| Game, processor slowed 6× | 55.7 fps | 199 ms | 0 |
+| Game, first flight | 60.0 fps | 37 ms | 0 |
+| Game, processor slowed 4× | 60.0 fps | 37 ms | 0 |
+| Game, processor slowed 6× | 30.3 fps | 37 ms | 1 (scale 1 → 0.85) |
 | Game, levels 1–4, meteor fields and the Warden (`game_tour.py`, another test browser running at the same time) | 51–60 fps | 151 ms | 0 |
 | Game in WebKit (`webkit_smoke.py`) | 54.7 fps | 86 ms | 0 |
 | Story film in WebKit, first 5.6 s | 59.9 fps | 19 ms | 0 |
-| Story film in Firefox, first 5.6 s (`webkit_smoke.py firefox`) | FFSTORY | 0 |
-| Game in Firefox | FFGAME | 0 |
+| Story film in Firefox, first 5.6 s (`webkit_smoke.py firefox`) | 59.8 fps | 27 ms | 0 |
+| Game in Firefox | 59.8 fps | 89 ms | 0 |
 
 Game frame rate by window size (`responsive.py`):
 
@@ -66,8 +66,11 @@ a frame ends its loop; the flat memory figures in section 6 agree with that.
 `js/shared/performanceManager.js` lowers the render scale one step after 1.5 s under 48 fps and raises it after
 6 s of fast frames, never above the scale the source game already used (the device's scale, at most 1.75).
 
-**It was never triggered in a real run**: the test machine held 60 fps everywhere (the "changes" column above is
-0 throughout). The rule itself was checked by feeding it made-up frame times:
+**It was triggered once in a real run**: with the processor slowed 6× the game fell to 30 fps and the scale
+stepped down by itself, once (1 → 0.85). In the run before this one, on the same game code, the game held 55.7 fps
+at 6× and the scale did not move; the two runs differ more than the code does, so treat the 6× row as variable.
+Everywhere else the test machine held 60 fps (the "changes" column is 0). The rule itself was also checked by
+feeding it made-up frame times:
 
 | Fed | Scale |
 |---|---|
@@ -82,8 +85,8 @@ So the logic works as written, but how the game looks and runs at a lowered scal
 
 | Stage | Files | Size | Mostly |
 |---|---|---|---|
-| Front page, with the story film loaded behind it | 106 | 2.92 MB | code 1.50 MB (three.js 0.86 MB), pictures 1.07 MB, CSS 0.22 MB, fonts 0.09 MB |
-| After Play, during the story and HQ alert | 140 | 4.40 MB | the lesson's voice, 4.34 MB, in the background |
+| Front page, with the story film loaded behind it | 112 | 3.66 MB | code 1.66 MB (three.js 0.86 MB), pictures 1.07 MB, the asteroid model 0.56 MB (after the film is ready), CSS 0.22 MB, fonts 0.09 MB |
+| After Play, during the story and HQ alert | 163 | 4.81 MB | voice 4.61 MB: the lesson's, in the background, and the story's seven lines |
 | The game's own files (`final_checks.py`) | 152 | 4.76 MB | voice 1.63 MB, models 1.55 MB, three.js 0.86 MB, code 0.54 MB, pictures 0.17 MB |
 
 The game's three.js is the copy the story already downloaded, so a browser that keeps files does not fetch it
@@ -91,7 +94,7 @@ twice. (The test server forbids keeping files, so the tests fetch it again.) Fro
 downloads the game's code and models quietly, one file at a time, so that Launch Mission wakes 5.4 s after the
 clearance opens (`lesson_walk.py`) instead of loading everything at that moment.
 
-The three rows add up to 12.1 MB uncompressed (11.2 MB when three.js is kept), of which 6.0 MB is voice. A
+The three rows add up to 13.2 MB uncompressed (12.4 MB when three.js is kept), of which 6.2 MB is voice. A
 whole mission was not measured as one total.
 
 ## 5. Slow connections
@@ -101,10 +104,14 @@ Chromium's network throttling, empty cache, uncompressed files:
 | Connection | Play can be tapped | Story film ready behind it |
 |---|---|---|
 | Local server, no throttling | 0.1 s | 0.3 s |
-| Slow 4G (1.4 Mbps down, 560 ms delay) | **12.3 s** | 21.3 s |
-| Slow 3G (400 kbps down, 2 s delay) | **41.1 s** | 76.2 s |
+| Slow 4G (1.4 Mbps down, 560 ms delay) | **12.4 s** | 22.1 s |
+| Slow 3G (400 kbps down, 2 s delay) | **41.2 s** | 79.4 s |
 
-The film's code is requested only after the front page reports that its pictures are in. A player who taps Play
+The film's code is requested only after the front page reports that its pictures are in. The film does not wait
+for the asteroid model (0.56 MB): with the asteroids added it first did, and was ready at 25.8 s on Slow 4G and
+92.8 s on Slow 3G; it now is ready without it and the rocks join when the model is in (on Slow 4G 3.7 s later,
+more than 10 s before they are seen). Chromium's throttling sometimes reports that model's finished download as
+"aborted"; the film had all its rocks each time this was checked. A player who taps Play
 before the film is ready sees the loading ring until it is, for at most 15 s; after that the mission goes on
 without the film. That 15 s case was not played through in a test.
 
@@ -121,22 +128,22 @@ JavaScript heap, measured after a forced garbage collection:
 
 | Stage | Heap | Page elements |
 |---|---|---|
-| Front page | 6.7 MB | 604 |
-| Story film | 9.8 MB | 614 |
-| Lesson | 4.0 MB | 635 |
-| Game | 17.6 MB | 984 |
+| Front page | 8.5 MB | 595 |
+| Story film | 12.8 MB | 606 |
+| Lesson | 4.0 MB | 626 |
+| Game | 17.4 MB | 980 |
 
 Four missions in a row in the same page (front → game → New mission → front):
 
 | Cycle | Heap in the game | Heap back at the front page |
 |---|---|---|
-| 1 | 18.5 MB | 8.3 MB |
-| 2 | 18.5 MB | 8.3 MB |
-| 3 | 18.5 MB | 8.3 MB |
-| 4 | 18.7 MB | 8.3 MB |
+| 1 | 18.2 MB | 10.0 MB |
+| 2 | 18.3 MB | 10.0 MB |
+| 3 | 18.3 MB | 10.0 MB |
+| 4 | 17.8 MB | 10.1 MB |
 
-No growth: the same 8.3 MB, 953 elements, 2 frames and 0 sound sources after every cycle, over 1,765 requests
-with no errors. Graphics memory (textures, buffers on the GPU) was **not** measured; the heap figures do not
+No growth: 10.0–10.1 MB, 944 elements, 2 frames and 0 sound sources after every cycle, with no errors. (The
+game's frame rate in cycle 4 read 30 fps: another test browser was started on the same machine during it.) Graphics memory (textures, buffers on the GPU) was **not** measured; the heap figures do not
 include it.
 
 ## 7. Timings of the scenes

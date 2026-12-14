@@ -131,6 +131,8 @@ with browser() as b:
         while True:
             s = pg.evaluate(STATE)
             now = time.time()
+            if not s['ready'] and not s['gone'] and not s['launch'] and 'Next shown early' not in str(out['problems'][-1:]):
+                out['problems'].append(f"step {i} ({s['id']}): Next shown early, before the step was done")
             if s['caption'] and (not captions or captions[-1] != s['caption']): captions.append(s['caption'])
             if wrong_before is None: wrong_before = s['wrong']
             peak_wrong = max(peak_wrong, s['wrong'] - wrong_before)
@@ -139,7 +141,7 @@ with browser() as b:
             if s['launch']:
                 if pg.evaluate(SCENE) == 'clearance': how = 'recall finished: the clearance began'; break
             elif not s['locked'] and s['ready'] and not s['gone']:
-                how = 'Next tapped when the step was done'; break
+                how = 'Next arrived when the step was done, and was tapped'; break
             if now - t0 > STEP_LIMIT:
                 how = 'TIMED OUT'; out['problems'].append(f"step {i} ({s['id']}) was not finished in {STEP_LIMIT}s"); break
             if s['gate'] and s['locked'] and quiet_since and now - quiet_since > 0.6:
@@ -163,8 +165,8 @@ with browser() as b:
         print(f"{i + 1:2d} {s['id']:<12} {rec['seconds']:6.1f}s  actions {len(actions):2d}  wrong {rec['wrongAnswersTried']}  lines {len(captions)}  {how}", flush=True)
         if s['launch']: break
         if how == 'TIMED OUT':
-            pg.evaluate("%s.lesson.go(%d)" % (L, i + 1))   # (go on with the rest; the step is reported as a problem)
-        else:
+            pg.evaluate("void %s.lesson.go(%d)" % (L, i + 1))   # (go on with the rest; the step is reported as a problem)
+        elif how.startswith('Next'):
             tap(pg, '#next', frame=lesson)
     out['gameFrameMadeAtStep'] = None if game_frame_at is None else game_frame_at + 1
     out['lessonSeconds'] = round(time.time() - T0, 1)

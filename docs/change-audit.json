@@ -2,7 +2,7 @@
  "summary": {
   "modified": {
    "files": 14,
-   "bytes": 425875
+   "bytes": 426018
   },
   "moved": {
    "files": 4,
@@ -18,15 +18,15 @@
   },
   "new": {
    "files": 88,
-   "bytes": 983600
+   "bytes": 987855
   },
   "qaEvidence": {
    "files": 147,
-   "bytes": 11950949
+   "bytes": 11941625
   },
   "project": {
    "files": 492,
-   "bytes": 13262445
+   "bytes": 13266843
   }
  },
  "folders": {
@@ -60,7 +60,7 @@
   },
   "docs": {
    "files": 18,
-   "bytes": 289586
+   "bytes": 293381
   },
   "index.html": {
    "files": 1,
@@ -68,7 +68,7 @@
   },
   "js": {
    "files": 101,
-   "bytes": 1868187
+   "bytes": 1868330
   },
   "locales": {
    "files": 3,
@@ -80,7 +80,7 @@
   },
   "tools": {
    "files": 52,
-   "bytes": 313894
+   "bytes": 314354
   },
   "vercel.json": {
    "files": 1,
@@ -121,7 +121,7 @@
    "from": "src/main.js",
    "to": "js/lesson/main.js",
    "bytes": 38409,
-   "bytesNow": 44306
+   "bytesNow": 44449
   },
   {
    "part": "lesson",
@@ -305,19 +305,19 @@
   },
   {
    "path": "docs/ASSET_OPTIMIZATION_REPORT.md",
-   "bytes": 6329
+   "bytes": 6771
   },
   {
    "path": "docs/INTEGRATION_REPORT.md",
-   "bytes": 16500
+   "bytes": 17743
   },
   {
    "path": "docs/PERFORMANCE_REPORT.md",
-   "bytes": 7535
+   "bytes": 8466
   },
   {
    "path": "docs/QA_REPORT.md",
-   "bytes": 17014
+   "bytes": 17882
   },
   {
    "path": "docs/README.md",
@@ -333,7 +333,7 @@
   },
   {
    "path": "docs/change-audit.json",
-   "bytes": 9107
+   "bytes": 9418
   },
   {
    "path": "docs/import-manifest.json",
@@ -501,7 +501,7 @@
   },
   {
    "path": "tools/qa/lesson_walk.py",
-   "bytes": 12833
+   "bytes": 13111
   },
   {
    "path": "tools/qa/narration_bar.py",
@@ -513,7 +513,7 @@
   },
   {
    "path": "tools/qa/next_button.py",
-   "bytes": 2916
+   "bytes": 3098
   },
   {
    "path": "tools/qa/perf.py",

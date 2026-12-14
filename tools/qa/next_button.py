@@ -1,4 +1,6 @@
-"""The lesson's Next and Back buttons, step by step. Back is never shown (the lesson goes forward only). on a step with a question or a task it must be out of sight while the
+"""The lesson's Next and Back buttons, step by step. Back is never shown (the lesson goes forward only). Next is
+out of sight until the step is done: on a question until it is answered, on a step that explains until its
+narration is over (lesson_walk.py shows that it then arrives and is tapped). on a step with a question or a task it must be out of sight while the
 answer is still owed (no locked button beside the question), and on a step that only explains it must be on
 screen. lesson_walk.py shows the other half: once the answer is given, Next arrives and can be tapped.
 Saves docs/qa/next-button.json."""
@@ -28,14 +30,14 @@ with browser() as b:
         wait_for(pg, f"{L}.lesson.index === {i}", timeout=10)
         time.sleep(1.6)
         r = pg.evaluate(LOOK)
-        # the last step (the recall) has no Next inside the mission: the clearance follows by itself
-        want_hidden = r['question'] or r['last']
+        # 1.6 s in, no step is done yet: Next is out of sight on every step (the recall's stays so in the mission)
+        want_hidden = True
         r['ok'] = (r['hidden'] == want_hidden) and not r['done'] and (not r['hidden'] or not r['taps']) and not r['backShown']
         rows.append(r)
         if not r['ok']: bad.append(r)
         print(f"{i + 1:2d} {r['id']:<12} question {str(r['question']):<5} Next hidden {str(r['hidden']):<5} Back shown {str(r['backShown']):<5} {'ok' if r['ok'] else 'WRONG'}", flush=True)
     out = {'steps': rows, 'questions': sum(1 for r in rows if r['question']), 'hiddenOnQuestions': sum(1 for r in rows if r['question'] and r['hidden']),
-           'shownOnOthers': sum(1 for r in rows if not r['question'] and not r['last'] and not r['hidden']), 'backShown': sum(1 for r in rows if r['backShown']), 'bad': bad, **log.report()}
+           'hiddenOnOthers': sum(1 for r in rows if not r['question'] and not r['last'] and r['hidden']), 'backShown': sum(1 for r in rows if r['backShown']), 'bad': bad, **log.report()}
     save('next-button.json', out)
-    print({k: out[k] for k in ('questions', 'hiddenOnQuestions', 'shownOnOthers', 'backShown', 'errors', 'failed', 'external')})
+    print({k: out[k] for k in ('questions', 'hiddenOnQuestions', 'hiddenOnOthers', 'backShown', 'errors', 'failed', 'external')})
 print('PASS' if not bad and log.clean() else 'FAIL')
