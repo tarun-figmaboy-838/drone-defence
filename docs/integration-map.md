@@ -46,8 +46,8 @@ hand**, none were removed.
 |---|---|---|---|
 | Front | — | The lesson's banner and Play button | `Mission.play()` in the bridge |
 | 1 | Peaceful galaxy | Game: sky, stars, sun, planets, renderer, bloom | `js/story/film.js`, `script.js` |
-| 2 | Virus drone invasion | Game: `makeVirusDrone`, `makeWardenDrone`, music moods, effects | `js/story/corruption.js` (the red cracks) |
-| 3 | Satellite HQ emergency | Lesson: banner picture, narration bar, fonts, colours | `js/shell/briefing.js`, `css/shell/hud.css` |
+| 2 | Virus drone invasion | Game: its three drone kinds (`DRONE_KINDS`), its asteroids (`AsteroidField`, `asteroids.glb`), `makeWardenDrone`, the enemy bolt look, music moods, effects, the drones' and the Warden's own recorded lines and portraits | `js/story/corruption.js` (the red cracks on the lifeless worlds) |
+| 3 | Satellite HQ emergency | Lesson: banner picture, narration bar, fonts, colours. Game: drone portraits on the radar. Story film: the planets' pictures on the map (`tools/story/make_world_icons.py`) | `js/shell/briefing.js`, `css/shell/hud.css` |
 | 4 | Lesson intro film | Lesson's own film, untouched | — |
 | 5 | 25 lesson steps | Lesson, untouched | events `step`, `lessonComplete` |
 | 6 | Mission clearance | Lesson: hall and projector stay on screen; lesson pill button | `js/shell/clearance.js` |
@@ -85,7 +85,7 @@ help us aim our shots correctly."* — the lesson then teaches exactly the four 
 | `play()` | Play was tapped on the banner (unlocks the sound) |
 | `event('step', {index, total})` | The lesson moved to a step |
 | `event('lessonComplete')` | The recall's last line has been said |
-| `event('line', {key})` / `event('lineOff')` | The story asks for a narration line |
+| `event('line', {key, who})` / `event('lineOff')` | The story asks for a line in the narration bar; `who` (drone, phage, swarm, warden) marks one of the enemy's own lines |
 | `event('mode', {mode, level, score})` | The game's state changed |
 | `event('muted', on)` | The part's own sound button was used |
 | `event('home')` | "Back to the station" in the game's pause menu |

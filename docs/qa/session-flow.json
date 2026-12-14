@@ -11,23 +11,23 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 605
+  "requests": 621
  },
  "normal": {
   "errors": [],
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 207
+  "requests": 213
  },
- "reducedStorySeconds": 24.5,
- "reducedBriefingSeconds": 18.2,
+ "reducedStorySeconds": 38.8,
+ "reducedBriefingSeconds": 18.5,
  "reduced": {
   "errors": [],
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 610
+  "requests": 638
  },
  "checks": [
   {
@@ -178,7 +178,7 @@
   {
    "check": "reduced motion: story, HQ alert and the lesson's first step are reached",
    "ok": true,
-   "detail": "story 24.5s, briefing 18.2s"
+   "detail": "story 38.8s, briefing 18.5s"
   },
   {
    "check": "reduced motion: clearance -> launch -> play",

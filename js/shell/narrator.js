@@ -4,8 +4,10 @@
 // same orb, the words coming in one by one as they are said, the words that carry the idea in gold. So the
 // co-pilot the student meets in the story is the one who teaches the lesson.
 //
-//   await narrator.say(key, { hold })   show and say locales.json's line `key`; resolves true when it has been
-//                                       said (and held a moment), false if it was cut short
+//   await narrator.say(key, { hold, who })   show and say locales.json's line `key`; resolves true when it has
+//                                       been said (and held a moment), false if it was cut short. `who`: one of
+//                                       the enemy whose own line it is (drone, phage, swarm, warden): the bar
+//                                       shows its portrait and its name (the game's own) in the orb's place
 //   narrator.hide()                     the bar leaves
 //   narrator.stop()                     cut the line short (Skip, the scene has gone)
 //
@@ -23,9 +25,24 @@ const T = window.T, I18n = window.I18n;
 // how long a shown word takes to say, when there is no recording to keep time with
 const pace = (w) => 0.2 + Math.min(0.3, w.length * 0.034) + (/[.!?]$/.test(w) ? 0.42 : /[,;:]$/.test(w) ? 0.2 : 0);
 
+// the enemy's speakers: the game's portrait of each (assets/images/game) and the key of its name
+const FOES = { drone: ['face-drone', 'nameDrone'], phage: ['face-phage', 'namePhage'], swarm: ['face-swarm', 'nameSwarm'], warden: ['face-warden-drone', 'wardenName'] };
+
 export function createNarrator({ root, bar, text, audio, reduced = () => false }) {
-  let tl = null, src = null, end = null, shown = false;
+  let tl = null, src = null, end = null, shown = false, warm = false;
   const buffers = new Map();
+  const face = bar.querySelector('.narr__face'), picture = face && face.querySelector('img'), name = bar.querySelector('.narr__name');
+
+  // who the bar belongs to for this line: the co-pilot (nobody named), or one of the enemy
+  function speaker(who) {
+    const foe = face && name ? FOES[who] : null;
+    bar.classList.toggle('is-foe', !!foe);
+    if (face) face.hidden = !foe;
+    if (name) name.hidden = !foe;
+    if (foe) { picture.src = `assets/images/game/${foe[0]}.webp`; name.textContent = T(foe[1]); }
+    // (the portraits are fetched when the first line of a telling is shown, not with the front page)
+    if (!warm && face) { warm = true; for (const f of Object.values(FOES)) new Image().src = `assets/images/game/${f[0]}.webp`; }
+  }
 
   async function clip(key) {
     const c = I18n.voiceClip(key), ctx = audio.context();
@@ -105,8 +122,9 @@ export function createNarrator({ root, bar, text, audio, reduced = () => false }
     }
   }
 
-  async function say(key, { hold = 0.7, lead = 0 } = {}) {
+  async function say(key, { hold = 0.7, lead = 0, who = '' } = {}) {
     stop();
+    speaker(who);
     show();
     const { words, spans, starts } = build(key);
     place(spans, 0, starts[1] ?? words.length);        // the first sentence, its words still to come

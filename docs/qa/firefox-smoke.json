@@ -1,0 +1,123 @@
+{
+ "browser": "WebKit 159.0",
+ "storyStats": {
+  "ratio": 1,
+  "fps": 59.9,
+  "worstMs": 20,
+  "changes": 0,
+  "frames": 333,
+  "t": 5.569,
+  "calls": 1,
+  "triangles": 1
+ },
+ "caption": "When two rays start from the same point, an angle is formed.",
+ "audio": "running",
+ "wayIn": {
+  "errors": [],
+  "warnings": [
+   "[JavaScript Warning: \"Permissions Policy: Skipping unsupported feature name \u201cautoplay\u201d.\" {file: \"http://127.0.0.1:8130/js/shell/partFrames.js\" line: 37}]",
+   "[JavaScript Warning: \"Permissions Policy: Skipping unsupported feature name \u201cautoplay\u201d.\" {file: \"http://127.0.0.1:8130/js/shell/partFrames.js\" line: 44}]",
+   "[JavaScript Warning: \"Permissions Policy: Skipping unsupported feature name \u201cautoplay\u201d.\" {file: \"http://127.0.0.1:8130/js/shell/partFrames.js\" line: 45}]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 6) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 48) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 57) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 58) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 59) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 60) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 78) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 89) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 90) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 91) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 92) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 101) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 102) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 157) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 189) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 191) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"Permissions Policy: Skipping unsupported feature name \u201cautoplay\u201d.\" {file: \"http://127.0.0.1:8130/js/shell/partFrames.js\" line: 37}]",
+   "[JavaScript Warning: \"Permissions Policy: Skipping unsupported feature name \u201cautoplay\u201d.\" {file: \"http://127.0.0.1:8130/js/shell/partFrames.js\" line: 44}]",
+   "[JavaScript Warning: \"Permissions Policy: Skipping unsupported feature name \u201cautoplay\u201d.\" {file: \"http://127.0.0.1:8130/js/shell/partFrames.js\" line: 45}]",
+   "[JavaScript Warning: \"Layout was forced before the page was fully loaded. If stylesheets are not yet loaded this may cause a flash of unstyled content.\" {file: \"http://127.0.0.1:8130/parts/story.html\" line: 0}]",
+   "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.",
+   "[JavaScript Warning: \"The resource at \u201chttp://127.0.0.1:8130/assets/fonts/fredoka.woff2\u201d preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly.\" {file: \"http://127.0.0.1:8130/parts/lesson.html\" line: 0}]"
+  ],
+  "failed": [],
+  "external": [],
+  "requests": 262
+ },
+ "gameStats": {
+  "ratio": 1,
+  "fps": 59.9,
+  "worstMs": 256,
+  "changes": 0,
+  "frames": 1557,
+  "mode": "play",
+  "level": 0,
+  "calls": 1,
+  "triangles": 1
+ },
+ "launch": {
+  "errors": [],
+  "warnings": [
+   "[JavaScript Warning: \"Permissions Policy: Skipping unsupported feature name \u201cautoplay\u201d.\" {file: \"http://127.0.0.1:8130/js/shell/partFrames.js\" line: 37}]",
+   "[JavaScript Warning: \"Permissions Policy: Skipping unsupported feature name \u201cautoplay\u201d.\" {file: \"http://127.0.0.1:8130/js/shell/partFrames.js\" line: 44}]",
+   "[JavaScript Warning: \"Permissions Policy: Skipping unsupported feature name \u201cautoplay\u201d.\" {file: \"http://127.0.0.1:8130/js/shell/partFrames.js\" line: 45}]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 6) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 48) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 57) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 58) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 59) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 60) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 78) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 89) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 90) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 91) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 92) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 101) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 102) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 157) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 189) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"downloadable font: glyf: Glyph bbox was incorrect; adjusting (glyph 191) (font-family: \"Lilita One\" style:normal weight:400 width:100 src index:0) source: http://127.0.0.1:8130/assets/fonts/lilita-one.woff2\"]",
+   "[JavaScript Warning: \"Permissions Policy: Skipping unsupported feature name \u201cautoplay\u201d.\" {file: \"http://127.0.0.1:8130/js/shell/partFrames.js\" line: 37}]",
+   "[JavaScript Warning: \"Permissions Policy: Skipping unsupported feature name \u201cautoplay\u201d.\" {file: \"http://127.0.0.1:8130/js/shell/partFrames.js\" line: 44}]",
+   "[JavaScript Warning: \"Permissions Policy: Skipping unsupported feature name \u201cautoplay\u201d.\" {file: \"http://127.0.0.1:8130/js/shell/partFrames.js\" line: 45}]",
+   "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.",
+   "[JavaScript Warning: \"The resource at \u201chttp://127.0.0.1:8130/assets/fonts/lilita-one.woff2\u201d preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly.\" {file: \"http://127.0.0.1:8130/parts/game.html?dev=1\" line: 0}]"
+  ],
+  "failed": [],
+  "external": [],
+  "requests": 384
+ },
+ "steps": [
+  {
+   "step": "front page",
+   "ok": true,
+   "seconds": 0.4
+  },
+  {
+   "step": "Play -> story",
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "step": "Skip -> HQ alert",
+   "ok": true,
+   "seconds": 0.0
+  },
+  {
+   "step": "Skip -> lesson",
+   "ok": true,
+   "seconds": 0.4
+  },
+  {
+   "step": "lesson step 1",
+   "ok": true,
+   "seconds": 8.1
+  },
+  {
+   "step": "clearance -> launch -> play",
+   "ok": true,
+   "seconds": 35.4
+  }
+ ]
+}

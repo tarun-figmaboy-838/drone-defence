@@ -1,6 +1,6 @@
 # QA report — Drone Defense
 
-Every result below comes from a test that was actually run on the final code on 14 December 2026. Each test is
+Every result below comes from a test that was actually run on the final code on 14 December 2026 (re-run after the user's last changes). Each test is
 a script in `tools/qa/`. It opens the game in a real browser, taps with a real mouse pointer, and writes what it
 measured to `docs/qa/*.json`, with screenshots beside it. Anything that was not tested is listed in section 12.
 
@@ -12,8 +12,9 @@ To repeat a test: `python3 tools/serve.py`, then `python3 tools/qa/<name>.py`.
 |---|---|
 | Machine | MacBook Air, Apple M5, 16 GB, macOS 26.7 |
 | Chromium 148 (Playwright, headless, GPU on) | All tests |
-| WebKit 26.4 (Playwright's build of Safari's engine, not Safari itself) | One pass through the whole flow |
-| Firefox, Safari, real phones and tablets | **Not tested** |
+| WebKit 26.4 (Playwright's build of Safari's engine, not Safari itself) | One pass through the whole flow, the voice test, and the film's frame scan |
+| Firefox 159 (Playwright's build) | One pass through the whole flow, and the voice test |
+| Safari itself, real phones and tablets | **Not tested** |
 
 ## Summary
 
@@ -22,12 +23,15 @@ To repeat a test: `python3 tools/serve.py`, then `python3 tools/qa/<name>.py`.
 | Both source projects still run alone | `baseline_parts.py` | Pass |
 | Front page → story → HQ alert → lesson | `smoke_flow.py` | Pass |
 | The lesson, all 25 steps, answered with the mouse | `lesson_walk.py` | Pass |
+| The lesson's Next button: out of sight on the 15 question steps until answered | `next_button.py` | Pass |
 | Clearance → Launch Mission → craft release → play | `smoke_launch.py`, `lesson_walk.py` | Pass |
 | The game: four levels, two meteor fields, the Warden, victory | `game_tour.py` | Pass |
 | One session: sound, pause, relaunch, hidden page, game over, new mission, the gate, reduced motion | `session_flow.py` | Pass, 32 of 32 checks |
-| Narration bar: one line, centred | `narration_bar.py` | Pass at four window sizes |
+| Narration bar: one line, centred; drone and Warden lines with portrait and name | `narration_bar.py` | Pass at four window sizes |
+| The eleven recorded story, HQ and clearance lines play in their scenes | `narrator_voice.py` | Pass in Chromium, WebKit and Firefox |
+| Story film, every frame scanned for a dark square | scratch scan, see section 6 | Pass (2 frames flagged, both a drone flying past the camera) |
 | Six screen sizes | `responsive.py` | Pass |
-| WebKit | `webkit_smoke.py` | Pass, with three console warnings (section 9) |
+| WebKit and Firefox, the whole way through | `webkit_smoke.py` | Pass in both, with console warnings (section 9) |
 | What is downloaded, outside addresses, `?lan=` | `final_checks.py`, `tools/audit_assets.py` | Pass |
 
 Console errors, failed requests and requests to another host, over all tests: **0**.
@@ -37,12 +41,12 @@ Console errors, failed requests and requests to another host, over all tests: **
 | Step | Measured |
 |---|---|
 | Front page is up, Play can be tapped | 0.1 s from the local server (slow connections: `PERFORMANCE_REPORT.md`, section 5) |
-| Story film (Scenes 01 and 02), played to the end | 35.5 s, 60 fps |
-| HQ alert (Scene 03) with the objective line | 18.5 s |
+| Story film (Scenes 01 and 02), played to the end | 45.4 s, 60.5 fps |
+| HQ alert (Scene 03) with the objective line | 18.9 s |
 | The line shown | "To defeat these drones, we need accurate targeting. Understanding angles will help us aim our shots correctly." |
 | Lesson step 1 follows by itself, first caption | "When two rays start from the same point, an angle is formed." |
-| Lesson, 25 steps with every question answered | 597 s |
-| Clearance opens by itself after the recall; Launch Mission wakes | 6.2 s after it opens |
+| Lesson, 25 steps with every question answered | 598 s |
+| Clearance opens by itself after the recall; Launch Mission wakes | 5.4 s after it opens |
 | Clearance message | "Training complete. Your spacecraft is cleared for launch." |
 | Buttons on the clearance | 1 (Launch Mission) |
 | Launch Mission tapped → the game's picture is on screen | 0.9 s |
@@ -57,40 +61,46 @@ was not tested.
 where the step asks for it, and taps Next only when the lesson has unlocked it. It tries answers in order, so it
 also gives wrong answers; the lesson's own feedback then has to let it try again.
 
-Result: 25 of 25 steps finished, 15 of 15 question steps answered, 17 wrong answers tried and recovered from,
+Result: 25 of 25 steps finished, 15 of 15 question steps answered, 16 wrong answers tried and recovered from,
 157 narration lines shown, no step timed out, no errors. Only the lesson's frame existed during the lesson; the
 game's frame was made when step 25 (the recall) had finished and the clearance opened.
 
 | # | Step | Question | Taps | Wrong tried | Lines | Seconds |
 |---|---|---|---|---|---|---|
 | 1 | How an angle is formed | — | 0 | 0 | 2 | 7.9 |
-| 2 | Angle types | yes | 12 | 4 | 17 | 57.2 |
-| 3 | Add 52° and 38° | yes | 4 | 0 | 6 | 21.4 |
+| 2 | Angle types | yes | 12 | 3 | 17 | 57.5 |
+| 3 | Add 52° and 38° | yes | 4 | 1 | 6 | 21.3 |
 | 4 | Complementary angles | — | 0 | 0 | 1 | 6.2 |
 | 5 | Which pair is complementary? | yes | 1 | 0 | 3 | 5.8 |
-| 6 | Add 120° and 60° | yes | 6 | 3 | 8 | 28.4 |
+| 6 | Add 120° and 60° | yes | 6 | 2 | 8 | 28.5 |
 | 7 | Supplementary angles | — | 0 | 0 | 1 | 6.6 |
 | 8 | Which pair is supplementary? | yes | 1 | 0 | 3 | 6.1 |
-| 9 | Sort the pairs | yes | 6 | 2 | 10 | 44.9 |
+| 9 | Sort the pairs | yes | 6 | 2 | 10 | 45.0 |
 | 10 | Adjacent angles | — | 0 | 0 | 7 | 29.6 |
-| 11 | Which pair is adjacent? | yes | 2 | 1 | 7 | 19.2 |
-| 12 | Linear pair | — | 0 | 0 | 4 | 16.3 |
-| 13 | Measure the linear pair | yes | 2 | 1 | 7 | 19.8 |
-| 14 | Move the ray | yes | 1 | 0 | 3 | 11.4 |
+| 11 | Which pair is adjacent? | yes | 2 | 1 | 7 | 19.3 |
+| 12 | Linear pair | — | 0 | 0 | 4 | 16.4 |
+| 13 | Measure the linear pair | yes | 2 | 1 | 7 | 19.6 |
+| 14 | Move the ray | yes | 1 | 0 | 3 | 11.3 |
 | 15 | Linear pair axiom | — | 0 | 0 | 4 | 19.4 |
-| 16 | Find the missing angle | yes | 2 | 1 | 7 | 21.3 |
+| 16 | Find the missing angle | yes | 2 | 1 | 7 | 21.5 |
 | 17 | A pair that adds up to 180° | — | 0 | 0 | 7 | 31.8 |
-| 18 | Which is a linear pair? | yes | 1 | 0 | 4 | 12.3 |
-| 19 | Two lines cross | — | 0 | 0 | 2 | 10.0 |
-| 20 | Opposite angles | yes | 4 | 1 | 13 | 39.5 |
+| 18 | Which is a linear pair? | yes | 1 | 0 | 4 | 12.4 |
+| 19 | Two lines cross | — | 0 | 0 | 2 | 10.1 |
+| 20 | Opposite angles | yes | 4 | 2 | 13 | 39.7 |
 | 21 | Measure the angles | yes | 1 | 0 | 4 | 15.6 |
 | 22 | Turn the line | yes | 1 | 0 | 3 | 10.1 |
 | 23 | Why it works | — | 0 | 0 | 7 | 30.5 |
-| 24 | Find all four | yes | 6 | 4 | 18 | 56.4 |
+| 24 | Find all four | yes | 6 | 3 | 18 | 56.4 |
 | 25 | Recall | — | 0 | 0 | 9 | 60.5 |
 
 The clearance then showed all seven concepts: Angles, Complementary angles, Supplementary angles, Adjacent
 angles, Linear pair, Linear pair converse, Vertically opposite angles.
+
+**Next button.** On the 15 steps with a question or a task, the Next button is now out of sight until the answer
+is given, and then it slides in (asked for by the user: a locked Next beside a question only got in the way).
+`next_button.py` opens every step and checks: Next hidden on 15 of 15 question steps, on screen on the 9 steps
+that only explain, hidden on the recall (inside the mission the clearance follows by itself). `lesson_walk.py`
+shows the other half: on every question step Next appeared once the step was done and was tapped then.
 
 Not checked by this test: that each voice clip is audible and in step with its caption (the test reads captions,
 it does not listen), and the lesson's own film before step 1 (skipped in this run; it plays in `smoke_flow.py`).
@@ -108,7 +118,7 @@ own developer panel, so the flying and shooting between questions was not played
 | Level 3 | Vertically opposite angles | 68 | 425 | Pass |
 | Level 4 | Vertically opposite angles | 113 | 600 | Pass |
 | Meteor field after level 4 | — | — | — | Runs |
-| The Warden | Five questions, drawn at random by the game | 152, 106, 136, 31, 26 | 9,950 | Defeated, victory card shown |
+| The Warden | Five questions, drawn at random by the game | 117, 84, 110, 101, 71 | 9,950 | Defeated, victory card shown |
 
 Nine questions in all, as in the source game; none added, none removed. Errors and failed requests: 0.
 
@@ -132,24 +142,38 @@ directly leads to the front page. With `?dev=1` the developer bar and the jumps 
 
 ## 5. Reduced motion
 
-With `prefers-reduced-motion` set (`session_flow.py`): the story is told as five stills (24.6 s), the HQ alert
-runs 18.0 s, the lesson starts, and clearance → launch → play works. No errors.
+With `prefers-reduced-motion` set (`session_flow.py`): the story is told as nine stills (38.8 s), the HQ alert
+runs 18.5 s, the lesson starts, and clearance → launch → play works. No errors.
 
-## 6. Narration bar
+## 6. Narration bar, voice, and the story film
 
-The alignment fault reported during the work (the line sat at the top of its bar) is fixed: the shell's narrator
-shows one sentence at a time. `narration_bar.py` says all four story lines and the HQ line and measures every
-sentence while it is on screen.
+**Narration bar.** The alignment fault reported during the work (the line sat at the top of its bar) is fixed:
+the shell's narrator shows one sentence at a time. `narration_bar.py` says the five story lines, the drones' and
+the Warden's four lines in the story, and the HQ line, and measures every sentence while it is on screen.
 
-| Window | Sentences | Lines each | Off-centre |
-|---|---|---|---|
-| 1920×1080 | 7 | 1 | 0 px |
-| 1366×768 | 7 | 1 | 0.5 px |
-| 1024×768 | 7 | 1 | 0.5 px |
-| 844×390 | 7 | 1 | 0 px |
+| Window | Sentences | Lines each | Co-pilot off-centre | Enemy lines: portrait and name shown |
+|---|---|---|---|---|
+| 1920×1080 | 15 | 1 | 0 px | 8 of 8, name 9.4 px clear of the words |
+| 1366×768 | 15 | 1 | 0.5 px | 8 of 8, 9.0 px clear |
+| 1024×768 | 15 | 1 | 0.5 px | 8 of 8, 6.9 px clear |
+| 844×390 | 15 | 1 | 0 px | 8 of 8, 5.8 px clear |
 
-"Off-centre" is the distance between the middle of the words and the middle of the bar. At 844×390 three of the
-seven sentences are set in a smaller size so that they stay on one line; at the other sizes none needs it.
+"Off-centre" is the distance between the middle of the words and the middle of the bar. An enemy's line has its
+name above the words in the same bar, so its words sit 5.5–6.5 px below the middle by design; the test checks
+that the name never touches them. At 844×390 four of the seven co-pilot sentences are set in a smaller size so
+that they stay on one line.
+
+**Voice.** `narrator_voice.py` plays the story, the HQ alert and the clearance and checks that each of the eleven
+recorded lines (the co-pilot's seven, the three drone kinds' and the Warden's four) starts in its own scene and
+plays to its end, and that the sound is still running afterwards. Pass in Chromium, WebKit and Firefox. The test
+listens to nothing by ear; it reads what the page plays. The co-pilot's seven lines show their words as they are
+said (word times from the recording); the enemies' four come from the game and show their words at reading pace.
+
+**Story film frame scan.** The black square the user saw behind the Warden was a NaN in the bloom pass (fixed
+earlier). A scan renders every frame of the 45 s film at 60 frames a second and 2× pixel density and looks for a
+dark block: Chromium 2,701 frames, WebKit 1,861 frames (from 14 s, where the drones arrive). Each flagged 2
+frames, at 25.62 s and 25.63 s; seen by eye, both are the phage drone flying close past the camera, not a square.
+The scan is a scratch script and is not kept in `tools/qa/`.
 
 ## 7. Screen sizes
 
@@ -175,19 +199,32 @@ empty space under the warning banner. It is readable and nothing overlaps.
 `baseline_parts.py`: `parts/lesson.html?solo` (183 requests) and `parts/game.html?solo` (169 requests) load and
 start as the source projects do. Errors, failed requests, outside requests: 0.
 
-## 9. WebKit
+## 9. WebKit and Firefox
 
-`webkit_smoke.py`, WebKit 26.4: front page → Play → story → Skip → HQ alert → Skip → lesson step 1 (correct
-caption, sound running) → clearance → launch → play. All six steps passed. Story 60 fps, game 54 fps.
+`webkit_smoke.py` (`webkit_smoke.py firefox` for Firefox): front page → Play → story → Skip → HQ alert → Skip →
+lesson step 1 (correct caption, sound running) → clearance → launch → play. All six steps passed in both.
 
-Three console **warnings**, no errors: WebKit reports that `ship.glb`, `asteroids.glb` and `station.glb` were
-"preloaded using link preload but not used within a few seconds". These preload lines are the source game's own,
-unchanged. The models load and the game plays. Chromium does not give this warning. Whether WebKit downloads the
-three models twice because of it was not measured.
+| | WebKit 26.4 | Firefox 159 |
+|---|---|---|
+| Story, first 5.6 s | 59.9 fps | 59.9 fps |
+| Game in play | 54.7 fps | see `docs/qa/firefox-smoke.json` |
+| Errors | 0 | 0 |
+| Warnings | 3 | one kind, repeated |
+
+WebKit's three **warnings** say that `ship.glb`, `asteroids.glb` and `station.glb` were "preloaded using link
+preload but not used within a few seconds". These preload lines are the source game's own, unchanged. The models
+load and the game plays. Whether WebKit downloads the three models twice because of it was not measured.
+
+Firefox's **warning** is `Permissions Policy: Skipping unsupported feature name "autoplay"`, once for each part's
+frame: the shell allows the frames to play sound with `allow="autoplay"`, which Chromium and WebKit read and
+Firefox ignores. Sound plays in Firefox all the same (measured: the audio context runs, all eleven lines play).
+
+Firefox decodes each recording about 0.1 s longer than its listed length; the voice test therefore compares each
+clip with the length the browser itself decodes.
 
 ## 10. Downloads, offline, language
 
-- `tools/audit_assets.py`: 278 asset files, 0 that nothing uses, 0 duplicates, 0 addresses outside the folder in
+- `tools/audit_assets.py`: 292 asset files, 0 that nothing uses, 0 duplicates, 0 addresses outside the folder in
   runtime code.
 - Every test records each request the browser makes. Requests to any host but the local server: 0.
 - Inside the mission the game does not download `cockpit.webp`, `title.webp`, `raider.glb`, `boss.glb`,
@@ -208,21 +245,25 @@ server, the browser asked for nothing else.
 | Clearance cut off at 1366×768 | Compacted layout; nothing cut off at five window sizes |
 | Lesson's recall cards showed through the clearance | The lesson freezes and fades its cards |
 | Title and cockpit pictures (194 KB) downloaded inside the mission, where they are never shown | The game's preloader skips them there |
+| A black square flashed behind the Warden in the story (reported by the user) | NaN in the bloom pass; fixed, frame scan in section 6 |
+| HQ alert: the status line was empty until its first change | Its fade-in no longer runs before its turn |
+| HQ alert: the warning triangle stayed under the shield icon | Only the alarm's own loops are stopped when the defence starts |
+| HQ alert: the radar and map covered the station; the map was oval (reported by the user) | Two equal round dials, low at the sides |
+| "Virus drones!" ran into the first drone's line | Moved 2 s earlier |
+| Leaving lesson step 10 early (a developer's jump) left an unhandled "cancel" in the console | The lesson's own stop signal is no longer reported as an error |
 
-Three faults were in the tests, not in the game, and were corrected: the slow-network test waited for the
-page's load event, which also waits for the story film (it reported 21 s where the player waits 12 s); the
+Four faults were in the tests, not in the game, and were corrected: the voice test compared Firefox's
+recordings with their listed length (Firefox decodes them 0.1 s longer); the slow-network test waited for the page's load event, which also waits for the story film (it reported 21 s where the player waits 12 s); the
 narration and screen-size tests counted lines while words were still rising into place (they reported two
 lines for a one-line sentence); and the session test expected no story frame at the front page, where one is
 loaded on purpose.
 
 ## 12. Not tested
 
-- Real phones and tablets, touch input, Safari, Firefox.
+- Real phones and tablets, touch input, Safari itself (its engine, WebKit, was tested).
 - A page really sent to the background: headless Chromium never hides a page, so the test sets the page's
   hidden state by script and sends the browser's own event.
 - Voice audibility and lip-to-caption timing by ear.
 - A full play-through of the game by hand: levels 2–4 and the Warden were reached with the developer panel.
 - A second language.
 - Low-end hardware.
-- The six new narrator lines have no voice recording (see `INTEGRATION_REPORT.md`, section 5), so there was no
-  voice to test for them.

@@ -89,6 +89,7 @@ export function createFlow({ session, frames, audio, score, veil, narrator, brie
 
   // ---------------------------------------------------------------- Scenes 01 and 02: the film
   async function playStory() {
+    briefing.warm();                                    // (the HQ map's pictures: asked for now, shown after the film)
     const id = ++run;
     session.set({ scene: 'story', started: true });
     window.focus();                                   // (Escape skips: the keyboard is the shell's for now)
@@ -277,7 +278,7 @@ export function createFlow({ session, frames, audio, score, veil, narrator, brie
     } else if (part === 'story') {
       if (type === 'event') {
         if (session.scene !== 'story') return;
-        if (detail.name === 'line') narrator.say(detail.detail.key, { hold: detail.detail.hold ?? 0.6 });
+        if (detail.name === 'line') narrator.say(detail.detail.key, { hold: detail.detail.hold ?? 0.6, who: detail.detail.who });
         else if (detail.name === 'lineOff') narrator.hide();
       } else if (type === 'finish') endStory(false);
     } else if (part === 'game') {

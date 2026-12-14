@@ -35,8 +35,8 @@ boot → front → story → briefing → lesson → clearance → launch → ga
 | Scene | What is on screen | Who plays it |
 |---|---|---|
 | front | The lesson's own banner (Satellite HQ, title, Play) | lesson part |
-| story | Scenes 1–2: peaceful galaxy, virus drones, the Warden's pulse (35 s) | story part + shell narration |
-| briefing | Scene 3: HQ emergency — radar, planetary map, threat, the objective line (≈ 18 s) | shell, over the banner |
+| story | Scenes 1–2: peaceful galaxy, the signal, the drones shoot the asteroids (the three kinds speak), the lifeless worlds turn red, the Warden speaks, its pulse (45 s) | story part + shell narration |
+| briefing | Scene 3: HQ emergency — one status line, the radar dial, the planets' map dial, the objective line (≈ 19 s) | shell, over the banner |
 | lesson | Scene 4: the lesson's own intro film, then its 25 steps | lesson part |
 | clearance | Collected concepts, HQ radar finds the ship at Haven-9, **Launch Mission** | shell, over the lesson's hall |
 | launch / game | Fly-in to Haven-9, release, black hole, 4 levels, the Warden, victory | game part |
@@ -113,7 +113,7 @@ after 6 s at full rate.
 
 All motion written for the integration uses GSAP (local copy) and animates only `transform` and `opacity`.
 Each scene is one timeline that can be killed (`kill()`), skipped (`skip()`) and that has a reduced-motion form:
-the story becomes five stills, the HQ alert and the clearance appear without movement. The lesson and the game
+the story becomes nine stills (one to a line), the HQ alert and the clearance appear without movement. The lesson and the game
 keep their own animation code as imported.
 
 ## Text
@@ -134,5 +134,6 @@ not cover.
 | `tools/audit_changes.py` | Compares the project with the import record → `docs/change-audit.json` |
 | `tools/audit_assets.py` | Sizes, unused files, duplicates, outside addresses → `docs/asset-audit.json` |
 | `tools/i18n/build_locales.py` | `locales.json` → `locales.js`, voice manifests → `voice.js` |
-| `tools/story/make_vo.py` | Records the six shell lines with Kokoro (local, free) — see the limitations |
+| `tools/story/make_vo.py` | Records the co-pilot's seven shell lines with Kokoro (local, free) |
+| `tools/story/make_world_icons.py` | Takes the HQ map's six planet pictures from the story film |
 | `tools/qa/*.py` | The browser tests behind `QA_REPORT.md` and `PERFORMANCE_REPORT.md` |

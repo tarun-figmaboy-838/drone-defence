@@ -51,6 +51,17 @@ body { height: 100dvh; overflow: hidden; color: #f4f8ff; font-family: var(--font
 .narr { position: fixed; z-index: 50; left: max(20px, calc(50vw - var(--u) * 46)); right: max(20px, calc(50vw - var(--u) * 46));
   top: max(14px, env(safe-area-inset-top), calc(var(--u) * 2.2)); pointer-events: none; }
 .narr .caption { padding-right: 24px; }
+/* one of the enemy speaks (the story): its portrait in the orb's place (the game's own picture of it), its name
+   over the line, the bar's rim in the alarm's red */
+.narr__face { width: 50px; height: 50px; border-radius: 50%; overflow: hidden; background: #0b1230;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4.5px var(--alert), 0 0 0 7px rgba(5, 14, 44, .85), 0 0 18px rgba(255, 82, 102, .5); }
+.narr__face img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 90%; -webkit-user-drag: none; }
+.narr__name { position: absolute; left: 90px; top: 10px; font: 800 11.5px/1 var(--font-hud); letter-spacing: .2em; text-transform: uppercase; color: #ffb0b9; white-space: nowrap; }
+.caption.is-foe .voice { display: none; }
+.caption.is-foe::before { background: linear-gradient(180deg, rgba(255, 176, 186, .95), rgba(255, 110, 126, .75) 40%, rgba(255, 82, 102, .55)); }
+.caption.is-foe h1 { padding-top: 12px; }
+.caption.is-foe.talking .narr__face img { animation: foe-talk .3s ease-in-out infinite alternate; }
+@keyframes foe-talk { from { transform: scale(1); } to { transform: scale(1.08) rotate(-2.5deg); } }
 
 /* ---------------------------------------------------------------- Skip and the sound button */
 .skip { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 6px;
@@ -83,4 +94,5 @@ body { height: 100dvh; overflow: hidden; color: #f4f8ff; font-family: var(--font
 @media (prefers-reduced-motion: reduce) {
   .boot__ring { animation-duration: 2.4s; }
   .rotate svg { animation: none; }
+  .caption.is-foe.talking .narr__face img { animation: none; }
 }

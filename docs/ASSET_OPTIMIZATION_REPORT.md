@@ -1,23 +1,23 @@
 # Asset optimization report — Drone Defense
 
-Figures come from `python3 tools/audit_assets.py` (→ `docs/asset-audit.json`) and from the download measurements
+Figures come from `python3 tools/audit_assets.py` (re-run on the final code) (→ `docs/asset-audit.json`) and from the download measurements
 in `PERFORMANCE_REPORT.md`. Nothing below is an estimate unless it says so.
 
 ## 1. What is in `assets/`
 
-278 files, **10.19 MB**.
+292 files, **10.50 MB**.
 
 | Type | Files | Size | Notes |
 |---|---|---|---|
-| Voice (`.m4a`, AAC 64 kbps mono) | 233 | 6.62 MB | Lesson 139 lines (4.36 MB), game 94 lines (2.29 MB) |
+| Voice (`.m4a`, AAC 64 kbps mono) | 240 | 6.89 MB | Lesson 139 lines (4.34 MB), game 94 lines (2.28 MB), story / HQ / clearance 7 lines (0.27 MB) |
 | Models (`.glb`) | 5 | 1.75 MB | asteroids 564 KB, station 533 KB, ship 454 KB, boss 112 KB, raider 89 KB |
-| Pictures (`.webp`) | 30 | 1.57 MB | Lesson 1.18 MB, game 0.39 MB |
+| Pictures (`.webp`) | 36 | 1.60 MB | Lesson 1.18 MB, game 0.39 MB, six planet pictures for the HQ map 0.03 MB |
 | Icons (`.png`, `.ico`) | 3 | 0.12 MB | `assets/images/app/` |
 | Fonts (`.woff2`) | 5 | 0.09 MB | Fredoka, Lilita One, Orbitron, Inter, Noto Sans Math (subsets) |
-| Voice manifests (`.json`) | 2 | 0.04 MB | |
+| Voice manifests (`.json`) | 3 | 0.04 MB | |
 
 Code and text for comparison: three.js 865 KB (the one module file is 692 KB), game 490 KB, lesson 288 KB, shell +
-shared + story 107 KB, GSAP 72 KB, CSS 200 KB, locales 57 KB.
+shared + story 150 KB, GSAP 72 KB, CSS 205 KB, locales 57 KB.
 
 ## 2. Audit results
 
@@ -34,9 +34,11 @@ shared + story 107 KB, GSAP 72 KB, CSS 200 KB, locales 57 KB.
 | Change | Effect |
 |---|---|
 | One `css/fonts.css` and one `assets/fonts/` for both parts | The two sources' font sets are loaded once, not twice |
-| One copy of three.js for the story and the game | The story film adds 33 KB of its own code and **no assets**: it is drawn with the game's planets, stars, drones and Warden |
-| The HQ alert and the clearance are HTML/SVG/CSS | No new pictures: they reuse the lesson's banner, hall, projector, fonts and button |
+| One copy of three.js for the story and the game | The story film adds 52 KB of its own code and **no model of its own**: it is drawn with the game's planets, stars, asteroids, three drone kinds and Warden |
+| The HQ alert and the clearance are HTML/SVG/CSS | Apart from the six planet pictures above, they reuse what exists: the lesson's fonts and button, the game's drone portraits |
 | The shell's music is synthesised (as in both sources) | No new audio files |
+| The story film uses the game's own asteroid model and drone builders | The asteroids and the three drone kinds in the story add no model files; `asteroids.glb` is the game's |
+| The HQ map's six planet pictures were rendered from the story film's own planets (`tools/story/make_world_icons.py`) | 4–6 KB each, 32 KB in all; the radar's drone portraits are the game's existing `face-*.webp` |
 | The story film's code loads only after the front page is up | The front page does not share the connection with about 1 MB of film code (three.js is 0.86 MB of it); times on slow connections are in `PERFORMANCE_REPORT.md`, section 5 |
 | The game's code, three models and voice manifest are warmed up from lesson step 19, one file at a time, at low priority | Launch Mission wakes 6.2 s after the clearance opens (measured after a full lesson) instead of loading everything then |
 | The game's frame, renderer and loop do not exist until the recall is over | No game renderer during the 25 lesson steps (measured: only the lesson's frame exists) |
@@ -49,7 +51,7 @@ shared + story 107 KB, GSAP 72 KB, CSS 200 KB, locales 57 KB.
 | Not done | Why |
 |---|---|
 | Re-encoding pictures, models or voice | They are already WebP / GLB / AAC at sensible sizes; re-encoding risks quality for little gain ("do not sacrifice quality for compression") |
-| Renaming the 233 voice files to `<key>.webm` | Both parts find a clip by a hash of its line; `locales/voice.js` already indexes every clip by key |
+| Renaming the 240 voice files to `<key>.webm` | Both parts find a clip by a hash of its line; `locales/voice.js` already indexes every clip by key |
 | Deleting the game's saved "ship" look: `raider.glb` (89 KB), `boss.glb` (112 KB), `face-raider.webp`, `face-warden.webp` (25 KB), 29 raider voice clips (664 KB) | The source keeps them on purpose (one word in `js/game/enemies/look.js` switches the look). They are **never downloaded** by a player. Deleting them is a decision for the game's author |
 | Deleting the game's title and cockpit pictures (194 KB) | `parts/game.html?solo` still uses them. Inside the mission they are not shown and **not downloaded** (measured) |
 | Bundling or minifying the lesson's and game's code | Neither source has a build step; adding one adds a dependency and makes both harder to maintain. A static host serves these files compressed |
@@ -69,7 +71,7 @@ None. Three icons moved from `assets/images/game/` to `assets/images/app/` (they
 | `assets/models/ship.glb` | 454 KB | Warmed up from lesson step 19 |
 | `assets/images/lesson/intro/hall-360.webp` | 423 KB | With the lesson (its intro film) |
 | `assets/images/game/cockpit.webp` | 159 KB | Only in `?solo` (measured: not requested inside the mission) |
-| Lesson voice, 139 clips | 4.36 MB | In the background after Play, while the story plays |
+| Lesson voice, 139 clips | 4.34 MB | In the background after Play, while the story plays |
 | Game voice, 65 clips in use | 1.63 MB | When the game starts |
 
 ## 7. Further savings that are possible (not done, need a decision)

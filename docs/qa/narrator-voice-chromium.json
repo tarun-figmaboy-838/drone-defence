@@ -1,6 +1,30 @@
 {
  "browser": "chromium",
  "lines": {
+  "gmDrone005SpikesPolishedLasersCharged": {
+   "text": "Spikes polished. Lasers charged!",
+   "seconds": 2.95,
+   "played": true,
+   "inScene": "story"
+  },
+  "gmPhage033IHopIZap": {
+   "text": "I hop! I zap! I win!",
+   "seconds": 2.69,
+   "played": true,
+   "inScene": "story"
+  },
+  "gmSwarm039WeAreThreeYou": {
+   "text": "We are three! You are one!",
+   "seconds": 2.22,
+   "played": true,
+   "inScene": "story"
+  },
+  "gmWarden077WhoDaresFlyInto": {
+   "text": "Who dares fly into MY sector?!",
+   "seconds": 3.87,
+   "played": true,
+   "inScene": "story"
+  },
   "story01": {
    "text": "Far out in space, the worlds of our galaxy lived in peace.",
    "seconds": 4.57,
@@ -16,13 +40,20 @@
    "wordTimes": true
   },
   "story03": {
-   "text": "Virus drones! They are taking our worlds, one by one.",
-   "seconds": 4.1,
+   "text": "Virus drones!",
+   "seconds": 2.02,
    "played": true,
    "inScene": "story",
    "wordTimes": true
   },
   "story04": {
+   "text": "They blast the asteroids and turn the empty worlds red, one by one.",
+   "seconds": 4.95,
+   "played": true,
+   "inScene": "story",
+   "wordTimes": true
+  },
+  "story05": {
    "text": "Their leader, the Warden, has sent its signal to our Satellite HQ.",
    "seconds": 5.0,
    "played": true,
@@ -57,11 +88,16 @@
    "textWords": 9
   },
   "story03": {
-   "seconds": 4.1,
-   "words": 10,
-   "textWords": 10
+   "seconds": 2.02,
+   "words": 2,
+   "textWords": 2
   },
   "story04": {
+   "seconds": 4.95,
+   "words": 13,
+   "textWords": 13
+  },
+  "story05": {
    "seconds": 5,
    "words": 12,
    "textWords": 12
@@ -102,11 +138,15 @@
   [
    "story04.m4a",
    200
+  ],
+  [
+   "story05.m4a",
+   200
   ]
  ],
  "errors": [],
  "warnings": [],
  "failed": [],
  "external": [],
- "requests": 545
+ "requests": 573
 }

@@ -34,17 +34,24 @@ with browser() as b:
         time.sleep(0.1)
     # the story's lines, said by the same bar (without the film: only the bar is measured)
     pg.evaluate("window.DroneDefense.flow.jump('front')")
-    for key in ['story01', 'story02', 'story03', 'story04']:
-        pg.evaluate(f"void window.DroneDefense.narrator.say('{key}', {{ hold: 0.2 }})")
+    # (an enemy's own line sits a little lower in the bar, under its name: it is checked for one line and for
+    # clearing its name, not for the bar's middle)
+    FOES = {'gmDrone005SpikesPolishedLasersCharged': 'drone', 'gmPhage033IHopIZap': 'phage', 'gmSwarm039WeAreThreeYou': 'swarm', 'gmWarden077WhoDaresFlyInto': 'warden'}
+    for key in ['story01', 'story02', 'story03', 'story04', 'story05', *FOES]:
+        pg.evaluate(f"void window.DroneDefense.narrator.say('{key}', {{ hold: 0.2, who: '{FOES.get(key, '')}' }})")
         got, t1 = [], time.time()
         while time.time() - t1 < 12 and pg.evaluate("window.DroneDefense.narrator.speaking"):
             m = pg.evaluate(MEASURE)
             if m and not m.get('moving') and not any(s['text'] == m['text'] for s in got):
+                if key in FOES:
+                    m['foe'] = FOES[key]
+                    m['nameClear'] = pg.evaluate("(() => { const n = document.getElementById('narr-name').getBoundingClientRect(), w = document.querySelector('#caption .w').getBoundingClientRect(); return Math.round((w.top - n.bottom) * 10) / 10; })()")
+                    if len(got) == 0: shot(pg, f'narration-{tag}-{FOES[key]}')
                 got.append(m)
             time.sleep(0.08)
         seen += got
     pg.evaluate("window.DroneDefense.narrator.hide()")
-    bad = [s for s in seen if s['lines'] != 1 or abs(s['offCentre']) > 2 or s['right'] < 8]
+    bad = [s for s in seen if s['lines'] != 1 or s['right'] < 8 or (s['nameClear'] < 1 if 'foe' in s else abs(s['offCentre']) > 2)]
     out = {**log.report(), 'size': tag, 'sentences': seen, 'bad': bad}
     save(f'narration-bar-{tag}.json', out)
     for s in seen: print(s)

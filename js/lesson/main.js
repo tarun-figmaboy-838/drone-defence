@@ -20,6 +20,9 @@ const M = window.Mission || { embedded: false };
 const inMission = !!M.embedded;
 const GAME_URL = 'game.html?solo';
 const CANCEL = Symbol('cancel');
+// a step that is left early ends its waiting side tasks with CANCEL. That is how a step stops, not a fault, so
+// one that nothing was waiting on any more is not reported as an error
+window.addEventListener('unhandledrejection', (e) => { if (e.reason === CANCEL) e.preventDefault(); });
 const $ = (id) => document.getElementById(id);
 
 const els = {
@@ -151,12 +154,14 @@ function updateNext() {
   els.next.title = locked ? I18n.tr(s.lockHint || 'Answer the question to go on.') : '';
   const ready = !!token?.ready && !locked;
   els.nextWrap.classList.toggle('ready', ready);
-  // a step can keep its Next out of sight until it is done (the recall's Launch mission): then it arrives
-  const waiting = !!s.nextAfter && !memory[cur].done;
+  // a step keeps its Next out of sight until it is done, and then it arrives: the recall's Launch mission, and
+  // every step with a question or a task (gate). While the answer is still owed there is nothing to tap Next
+  // for, so no locked button is shown beside the question (→ and Enter still say what is asked: next())
+  const waiting = (!!s.nextAfter || !!s.gate) && !memory[cur].done;
   const hide = s.next === null || waiting || (inMission && !!s.launch);
   // the last step is done (its closing line has been said): the mission's clearance may begin
   if (inMission && s.launch && memory[cur].done && token?.ready && !token.told) { token.told = true; M.event('lessonComplete', { step: cur }); }
-  if (!hide && els.nextWrap.classList.contains('gone') && s.nextAfter) {
+  if (!hide && els.nextWrap.classList.contains('gone') && (s.nextAfter || s.gate)) {
     els.nextWrap.classList.remove('arrive'); void els.nextWrap.offsetWidth; els.nextWrap.classList.add('arrive');
   }
   els.nextWrap.classList.toggle('gone', hide);

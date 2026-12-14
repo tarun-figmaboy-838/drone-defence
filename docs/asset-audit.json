@@ -1,7 +1,7 @@
 {
  "total": {
-  "files": 278,
-  "bytes": 10188342
+  "files": 292,
+  "bytes": 10495719
  },
  "byType": {
   ".glb": {
@@ -17,14 +17,14 @@
    "unusedBytes": 0
   },
   ".json": {
-   "files": 2,
-   "bytes": 38406,
+   "files": 3,
+   "bytes": 40412,
    "unusedFiles": 0,
    "unusedBytes": 0
   },
   ".m4a": {
-   "files": 233,
-   "bytes": 6618714,
+   "files": 240,
+   "bytes": 6891815,
    "unusedFiles": 0,
    "unusedBytes": 0
   },
@@ -35,8 +35,8 @@
    "unusedBytes": 0
   },
   ".webp": {
-   "files": 30,
-   "bytes": 1568118,
+   "files": 36,
+   "bytes": 1600388,
    "unusedFiles": 0,
    "unusedBytes": 0
   },
@@ -121,8 +121,8 @@
    "used": true
   },
   {
-   "path": "assets/VO/en/lesson/1a901644.m4a",
-   "bytes": 62038,
+   "path": "assets/VO/en/story/hqObjective.m4a",
+   "bytes": 63324,
    "used": true
   }
  ],

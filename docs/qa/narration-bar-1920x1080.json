@@ -3,7 +3,7 @@
  "warnings": [],
  "failed": [],
  "external": [],
- "requests": 150,
+ "requests": 170,
  "size": "1920x1080",
  "sentences": [
   {
@@ -42,11 +42,11 @@
    "right": 1515
   },
   {
-   "text": "They are taking our worlds, one by one.",
+   "text": "They blast the asteroids and turn the empty worlds red, one by one.",
    "lines": 1,
    "offCentre": 0,
    "fit": "",
-   "right": 1196
+   "right": 847
   },
   {
    "text": "Their leader, the Warden, has sent its signal to our Satellite HQ.",
@@ -54,6 +54,78 @@
    "offCentre": 0,
    "fit": "",
    "right": 896
+  },
+  {
+   "text": "Spikes polished.",
+   "lines": 1,
+   "offCentre": 6,
+   "fit": "",
+   "right": 1485,
+   "foe": "drone",
+   "nameClear": 9.4
+  },
+  {
+   "text": "Lasers charged!",
+   "lines": 1,
+   "offCentre": 6,
+   "fit": "",
+   "right": 1484,
+   "foe": "drone",
+   "nameClear": 20.7
+  },
+  {
+   "text": "I hop!",
+   "lines": 1,
+   "offCentre": 6,
+   "fit": "",
+   "right": 1613,
+   "foe": "phage",
+   "nameClear": 9.4
+  },
+  {
+   "text": "I zap!",
+   "lines": 1,
+   "offCentre": 6,
+   "fit": "",
+   "right": 1613,
+   "foe": "phage",
+   "nameClear": 9.4
+  },
+  {
+   "text": "I win!",
+   "lines": 1,
+   "offCentre": 6,
+   "fit": "",
+   "right": 1616,
+   "foe": "phage",
+   "nameClear": 19.2
+  },
+  {
+   "text": "We are three!",
+   "lines": 1,
+   "offCentre": 6,
+   "fit": "",
+   "right": 1513,
+   "foe": "swarm",
+   "nameClear": 9.4
+  },
+  {
+   "text": "You are one!",
+   "lines": 1,
+   "offCentre": 6,
+   "fit": "",
+   "right": 1527,
+   "foe": "swarm",
+   "nameClear": 9.4
+  },
+  {
+   "text": "Who dares fly into MY sector?!",
+   "lines": 1,
+   "offCentre": 6,
+   "fit": "",
+   "right": 1302,
+   "foe": "warden",
+   "nameClear": 9.4
   }
  ],
  "bad": []

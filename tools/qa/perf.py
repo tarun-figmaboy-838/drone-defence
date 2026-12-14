@@ -65,7 +65,7 @@ with browser() as b:
         by.stage = 'story + HQ alert'
         tap(pg, '#play', frame=pg.frame_locator('iframe[data-part="lesson"]'))
         wait_for(pg, f"{SCENE} === 'story'", timeout=30)
-        time.sleep(33.0)
+        time.sleep(43.0)
         story = pg.evaluate("window.DroneDefense.frames.command('story', 'stats')")
         mem['story'] = heap(pg, cdp)
         wait_for(pg, f"{SCENE} === 'briefing'", timeout=30)

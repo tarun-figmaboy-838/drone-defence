@@ -29,57 +29,56 @@
   <section id="briefing" class="hud hud--alert" hidden aria-live="polite">
     <div class="hud__tint" aria-hidden="true"></div>
     <div class="hud__lamps" aria-hidden="true"><i></i><i></i></div>
-    <header class="hud__alert">
+    <!-- the one line of status: the warning, then the threat, then the answer (js/shell/briefing.js) -->
+    <header class="hud__alert" id="hq-alert">
+      <i class="hud__alert-go" aria-hidden="true"></i>
       <svg class="hud__warn" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3 46 41H2Z" /><path class="hud__warn-mark" d="M24 16v13M24 34.5v.5" /></svg>
+      <svg class="hud__shield" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 10v13c0 11-7.5 18-18 21C13.5 41 6 34 6 23V10Z" /><path class="hud__shield-mark" d="M15 24l7 7 12-13" /></svg>
       <div class="hud__alert-text">
-        <b data-i18n="hqWarning">Warning</b>
-        <span id="hq-status" data-i18n="hqUnknownSignals">Unknown signals detected</span>
+        <small id="hq-kicker" data-i18n="hqWarning">Warning</small>
+        <b id="hq-status" data-i18n="hqUnknownSignals">Unknown signals detected</b>
       </div>
-      <svg class="hud__warn" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3 46 41H2Z" /><path class="hud__warn-mark" d="M24 16v13M24 34.5v.5" /></svg>
     </header>
 
     <div class="hud__panels">
       <!-- the radar finds the enemy's signals -->
-      <figure class="panel panel--radar">
-        <figcaption data-i18n="hqRadar">Long-range radar</figcaption>
+      <figure class="scope scope--radar" role="img" aria-label="Long-range radar" data-i18n-aria-label="hqRadar">
         <div class="radar" id="hq-radar">
           <svg class="radar__grid" viewBox="-100 -100 200 200" aria-hidden="true">
             <circle r="96" /><circle r="64" /><circle r="32" /><path d="M-96 0H96M0 -96V96M-68 -68 68 68M-68 68 68 -68" />
           </svg>
           <i class="radar__sweep" aria-hidden="true"></i>
+          <i class="radar__shield" aria-hidden="true"></i>
           <i class="radar__hq" aria-hidden="true"></i>
           <div class="radar__blips" aria-hidden="true"></div>
         </div>
-        <p class="panel__read"><span data-i18n="hqEnemySignals">Enemy signals</span> <b id="hq-count">0</b></p>
+        <p class="scope__count" aria-label="Enemy signals" data-i18n-aria-label="hqEnemySignals"><i aria-hidden="true"></i><b id="hq-count">0</b></p>
       </figure>
 
-      <!-- the holographic map of the planets: where the enemy is -->
-      <figure class="panel panel--map">
-        <figcaption data-i18n="hqMap">Planetary map</figcaption>
+      <!-- the map of the planets: the lifeless ones are taken, the living one is shielded -->
+      <figure class="scope scope--map" role="img" aria-label="Planetary map" data-i18n-aria-label="hqMap">
         <div class="map" id="hq-map">
-          <svg class="map__svg" viewBox="0 0 400 240" aria-hidden="true">
-            <ellipse class="map__orbit" cx="200" cy="120" rx="170" ry="92" />
-            <ellipse class="map__orbit" cx="200" cy="120" rx="112" ry="60" />
-            <ellipse class="map__orbit" cx="200" cy="120" rx="56" ry="30" />
-            <g class="map__planet" data-world="gas" transform="translate(76 78)"><circle r="20" /><path d="M-19 -5h38M-20 3h40" /><circle class="map__hit" r="27" /></g>
-            <g class="map__planet" data-world="ice" transform="translate(150 176)"><circle r="13" /><path d="M-12 -2h24" /><circle class="map__hit" r="19" /></g>
-            <g class="map__planet" data-world="desert" transform="translate(262 56)"><circle r="12" /><path d="M-11 2h22" /><circle class="map__hit" r="18" /></g>
-            <g class="map__planet" data-world="ocean" transform="translate(338 150)"><circle r="17" /><path d="M-16 -4h32M-15 5h30" /><circle class="map__hit" r="24" /></g>
-            <g class="map__hq" transform="translate(200 120)"><path d="M0 -11 9.5 5.5H-9.5Z" /><circle r="17" /></g>
+          <svg class="map__svg" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="map__glass" cx="120" cy="120" r="118" />
+            <circle class="map__orbit" cx="120" cy="120" r="100" />
+            <circle class="map__orbit" cx="120" cy="120" r="67" />
+            <circle class="map__orbit" cx="120" cy="120" r="34" />
             <g class="map__routes">
-              <path d="M96 84 186 116" /><path d="M162 168 194 130" /><path d="M252 64 208 110" /><path d="M322 146 216 124" />
+              <path d="M92 178 113 135" /><path d="M163 59 128 106" />
+              <circle class="map__dot" data-route="0" r="3.4" /><circle class="map__dot" data-route="0" r="3.4" />
+              <circle class="map__dot" data-route="1" r="3.4" /><circle class="map__dot" data-route="1" r="3.4" />
             </g>
+            <!-- each world is its own picture from the story's film (tools/story/make_world_icons.py); a taken one
+                 has a second picture, red and cracked, that comes over the first (js/shell/briefing.js) -->
+            <g class="map__planet" data-world="gas" transform="translate(48 74)"><image data-href="assets/images/shell/world-gas.webp" x="-19" y="-19" width="38" height="38" /><circle class="map__rim" r="19" /></g>
+            <g class="map__planet map__planet--dead" data-world="ice" transform="translate(85 192)"><image data-href="assets/images/shell/world-ice.webp" x="-15" y="-15" width="30" height="30" /><image class="map__red" data-href="assets/images/shell/world-ice-taken.webp" x="-15" y="-15" width="30" height="30" /><circle class="map__rim" r="15" /><circle class="map__hit" r="22" /></g>
+            <g class="map__planet map__planet--dead" data-world="desert" transform="translate(172 46)"><image data-href="assets/images/shell/world-desert.webp" x="-16" y="-16" width="32" height="32" /><image class="map__red" data-href="assets/images/shell/world-desert-taken.webp" x="-16" y="-16" width="32" height="32" /><circle class="map__rim" r="16" /><circle class="map__hit" r="23" /></g>
+            <g class="map__planet map__planet--home" data-world="ocean" transform="translate(196 152)"><image data-href="assets/images/shell/world-ocean.webp" x="-18" y="-18" width="36" height="36" /><circle class="map__rim" r="18" /><circle class="map__shield" r="26" /></g>
+            <g class="map__hq" transform="translate(120 120)"><circle class="map__pulse" r="16" /><circle r="16" /><path d="M0 -10 8.7 5H-8.7Z" /></g>
           </svg>
-          <span class="map__tag map__tag--hq" data-i18n="hqLabel">Satellite HQ</span>
         </div>
-        <p class="panel__read"><span data-i18n="hqWorldsTaken">Worlds taken</span> <b id="hq-worlds">0</b></p>
       </figure>
     </div>
-
-    <ul class="hud__stamps">
-      <li id="hq-threat"><span data-i18n="hqThreat">Threat identified</span><b data-i18n="hqThreatName">Virus drones</b></li>
-      <li id="hq-defense"><b data-i18n="hqDefense">Defense mission activated</b></li>
-    </ul>
   </section>
 
   <!-- ============================== mission clearance, over the lesson's last screen (then the launch) -->
@@ -89,9 +88,9 @@
       <p class="clear__kicker" data-i18n="clrTitle">Mission clearance</p>
       <ul class="clear__chips" id="clr-chips" aria-label="Concepts collected" data-i18n-aria-label="clrConcepts"></ul>
 
+      <!-- the HQ's radar finds the spacecraft; its release -->
       <div class="clear__row">
-        <figure class="panel panel--radar panel--dock">
-          <figcaption data-i18n="clrRadar">HQ radar</figcaption>
+        <figure class="dock" role="img" aria-label="HQ radar" data-i18n-aria-label="clrRadar">
           <div class="radar radar--calm" id="clr-radar">
             <svg class="radar__grid" viewBox="-100 -100 200 200" aria-hidden="true">
               <circle r="96" /><circle r="64" /><circle r="32" /><path d="M-96 0H96M0 -96V96M-68 -68 68 68M-68 68 68 -68" />
@@ -102,13 +101,13 @@
           </div>
         </figure>
         <ul class="clear__steps">
-          <li id="clr-found"><i aria-hidden="true"></i><span data-i18n="clrFound">Spacecraft located at Haven-9</span></li>
-          <li id="clr-release"><i aria-hidden="true"></i><span data-i18n="clrRelease">Craft release activated</span></li>
-          <li id="clr-cleared"><i aria-hidden="true"></i><span data-i18n="clrCleared">Cleared for launch</span></li>
+          <li id="clr-found"><i aria-hidden="true"></i><span data-i18n="clrFound">Spacecraft located</span></li>
+          <li id="clr-release"><i aria-hidden="true"></i><span data-i18n="clrRelease">Release activated</span></li>
         </ul>
       </div>
 
-      <h2 class="clear__message" id="clr-message" data-i18n="clrMessage">Training complete. Your spacecraft is cleared for launch.</h2>
+      <!-- the message, a sentence to a line (js/shell/clearance.js sets it from locales.json: clrMessage) -->
+      <h2 class="clear__message" id="clr-message"></h2>
       <!-- the one way on: the lesson's own capsule button (css/lesson/pills.css), larger -->
       <div class="launch" id="launch-wrap">
         <i class="launch__ring" aria-hidden="true"></i>
@@ -121,10 +120,13 @@
     </div>
   </section>
 
-  <!-- ============================== the co-pilot's line (the lesson's narration bar), for the story and the HQ -->
+  <!-- ============================== the line being said (the lesson's narration bar), for the story and the HQ:
+       the co-pilot's (its orb), or one of the enemy's own (its portrait and its name: js/shell/narrator.js) -->
   <div class="narr" id="narr" hidden>
     <div class="caption" id="narration">
       <span class="voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="narr__face" id="narr-face" hidden><img id="narr-img" alt="" width="50" height="50" /></span>
+      <b class="narr__name" id="narr-name" hidden></b>
       <h1 id="caption" aria-live="polite"></h1>
     </div>
   </div>

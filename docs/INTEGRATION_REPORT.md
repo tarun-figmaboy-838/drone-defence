@@ -49,13 +49,13 @@ From `python3 tools/audit_changes.py` (full lists in `docs/change-audit.json`):
 | Moved (three icons → `assets/images/app/`) | 3 | 0.12 MB |
 | **Edited by hand** | **13** | 0.40 MB |
 | Removed | 0 | — |
-| **New** | 71 | 0.61 MB |
+| **New** | 88 | 0.98 MB |
 
 ### The 13 imported files edited by hand
 
 | File | What changed | Why |
 |---|---|---|
-| `js/lesson/main.js` | Mission mode: Play on the banner starts the mission; `step` and `lessonComplete` events; the recall's own Launch button is hidden in the mission; shell commands (`muted`, `idle`, `hush`, `freeze`, `goto`, `arm`, `concepts`, `unlocked`); labels through `I18n.tr` | Connect the lesson to the flow |
+| `js/lesson/main.js` | Mission mode: Play on the banner starts the mission; `step` and `lessonComplete` events; the recall's own Launch button is hidden in the mission; shell commands (`muted`, `idle`, `hush`, `freeze`, `goto`, `arm`, `concepts`, `unlocked`); labels through `I18n.tr`. On the 15 steps with a question or a task, Next now stays out of sight until the answer is given, then arrives (before, it was shown locked beside the question) | Connect the lesson to the flow; the Next change was asked for by the user |
 | `js/lesson/engine/audio.js` | Uses the shell's audio context and output when embedded | One sound |
 | `js/lesson/engine/voice.js` | Voice bus connects to the lesson's output; works with the context view | One sound |
 | `js/lesson/engine/dialogue.js` | A line passes through `I18n.tr` as it is queued (2 lines) | Localization |
@@ -66,9 +66,10 @@ From `python3 tools/audit_changes.py` (full lists in `docs/change-audit.json`):
 | `js/game/ui/dialogue.js`, `hud.js`, `coach.js`, `js/game/game/director.js` | Shown text through `I18n.tr` (1–3 lines each) | Localization |
 | `tools/blender/build_all.sh` | Paths for the new folders | Folder rule |
 
-Run alone (`?solo`), both parts behave as the sources did; this is tested.
+Run alone (`?solo`), both parts behave as the sources did, with one difference: the lesson's Next button on its
+question steps (the row above). This is tested.
 
-### New files (71)
+### New files (88)
 
 | Where | Files | What |
 |---|---|---|
@@ -76,11 +77,12 @@ Run alone (`?solo`), both parts behave as the sources did; this is tested.
 | `js/shell/` | 8 | app, session, flow, frames, narrator, HQ briefing, clearance, dev panel |
 | `js/shared/` | 6 | audio, score (synthesised music), transitions, responsive, asset warm-up, render-scale manager |
 | `js/story/` | 4 | the story film (script, film, corruption shader, main) |
+| `assets/VO/en/story/`, `assets/images/shell/` | 14 | the co-pilot's seven recorded lines and their manifest; six small planet pictures for the HQ map, taken from the story film |
 | `js/bridge.js`, `js/i18n.js`, `js/lesson/startGate.js`, `js/game/bootGuard.js` | 4 | bridge, text by key, the two former inline scripts |
 | `js/vendor/gsap/` | 1 | GSAP 3.12.5, local copy |
 | `css/` | 6 | shell (2), story, fonts, and the two `embed.css` files |
 | `locales/` | 3 | `locales.json` (English by key), generated `locales.js` and `voice.js` |
-| `tools/` | 22 | server and start scripts, import, audits, i18n, story voice tool, twelve QA tests and their shared harness |
+| `tools/` | 25 | server and start scripts, import, audits, i18n, the story's voice tool and planet-picture tool, fourteen QA tests and their shared harness |
 | `docs/`, config | 13 | reports and audits; `vercel.json`, `.gitignore`, `.vercelignore` (test results and screenshots in `docs/qa/` are not counted) |
 
 No new runtime dependency was added except GSAP (vendored), which the project's animation rule requires.
@@ -88,8 +90,19 @@ No new runtime dependency was added except GSAP (vendored), which the project's 
 ## 3. Assets removed
 
 **None.** No asset of either source was deleted, replaced or re-encoded. Three icons were moved to
-`assets/images/app/`. No AI-generated asset was added: the story film is built from the game's own planets, stars,
-drones and Warden; the HQ scenes use the lesson's own banner, fonts, narration bar and button.
+`assets/images/app/`.
+
+Assets added (14 files, 0.33 MB):
+
+- Seven voice recordings for the co-pilot's new lines, with their manifest. They are made with Kokoro, the
+  open-source text-to-speech voice the lesson's source already uses for the co-pilot, on this computer
+  (`tools/story/make_vo.py`). ElevenLabs was not used.
+- Six planet pictures for the HQ map (about 5 KB each), taken from the story film by
+  `tools/story/make_world_icons.py`.
+
+No picture, model or music was generated with AI. The story film is built from the game's own planets, stars,
+asteroids, three drone kinds and Warden, and the drones and the Warden speak with the game's own recorded lines
+and portraits. The HQ scenes use the lesson's own banner, fonts, narration bar and button.
 
 ## 4. Bugs found and fixed during integration
 
@@ -107,6 +120,21 @@ drones and Warden; the HQ scenes use the lesson's own banner, fonts, narration b
 | 10 | `tools/blender/build_all.sh` pointed at the old folders | Paths fixed |
 | 11 | The developer bar covered the narration | It starts collapsed |
 | 12 | A first version of the film's loading used an 8 s timer, so on a slow connection the film's code competed with the front page's pictures | The film loads when the lesson reports its front page ready (`frontReady`), no timer |
+| 13 | A black square flashed behind the Warden (reported by the user). One pixel of the red-crack shader was not a number (`pow()` of a slightly negative value at the middle of the planet's disc), and the bloom blur spread it into a square | The value is clamped. Every frame of the film was then scanned in Chromium and WebKit: no dark block (QA report, section 13) |
+| 14 | In the HQ alert, stopping the alarm's pulsing also stopped the fade that follows it (`killTweensOf` removes a target's later tweens too) | Only the alarm's own loops are stopped |
+
+## 4a. Changes asked for by the user after the first hand-over
+
+| Asked | Done |
+|---|---|
+| "Why do the drones not shoot asteroids, and leave living planets alone?" | The film's attack is new: the drones come over the living world's horizon through an asteroid field (the game's own rocks) and shoot the rocks to pieces with the game's green enemy bolts. Red corruption now spreads only on the two lifeless worlds (the ice moon and the desert world). The living world and the gas giant are never touched |
+| "Why not the drone types the game has?" | All three kinds fly in the film (virus drone, phage drone, swarm drone), with the game's own models and movement |
+| "No drone and boss dialogue?" | One drone of each kind stops in front of the camera and says one of its own lines from the game; the Warden says "Who dares fly into MY sector?!". The narration bar shows the speaker's portrait and name. The film is 45 s (was 35 s) |
+| The black square behind the Warden | Bug 13 above |
+| "Make the HQ alert design better, with better animation and less text" | Redesigned: one status line (Warning → the threat → Defense mission activated) and two equal round dials low at the sides, so the whole station is seen. Captions, the "Satellite HQ" tag, "Worlds taken" and the two bottom stamps are gone |
+| "Add the picture of the planets and the drones" | The radar's signals are the drones' portraits; the map shows the film's own planets, and the two taken ones turn red |
+| "Fix the clearance too" | One row (the radar dial, two ticks), the message set as a headline and a line, the Launch Mission button. The radar's box, its caption and the third tick (it repeated the message) are gone. The message's words are unchanged |
+| "Remove the Next button where it is not needed" | In the lesson, Next is hidden on the 15 question steps until the answer is given |
 
 ## 5. Where this differs from the brief or the project rules
 
@@ -117,17 +145,17 @@ Stated plainly, so nothing is hidden:
 2. **Hangar doors.** The brief lists "hangar doors open". The station model has no doors, and no new model was
    made. The release is: clearance → the camera flies to Haven-9 → the ship on its pad → engines → the dash →
    the plunge into the black hole → the tunnel, using the game's own launch sequence unchanged.
-3. **Voice for the six new narrator lines** (four story lines, the HQ objective, the clearance message) is **not
-   recorded**. They are shown word by word in the lesson's narration bar at reading pace, with music. The tool is
-   ready (`tools/story/make_vo.py`, the lesson's own Kokoro voice), but Kokoro needs the spaCy model
-   `en_core_web_sm`, which is not on this machine, and nothing was downloaded. ElevenLabs was not used.
+3. **Voice.** The co-pilot's seven new lines (five in the story, the HQ objective, the clearance message) are
+   recorded with Kokoro, the lesson's own voice, on this computer; their words come in as they are said.
+   ElevenLabs was not used. The drones' and the Warden's lines in the story are the game's recordings; these have
+   no word times, so their words are shown at reading pace while the recording plays.
 4. **Localization.** All new text is by key (`T('key')`, `data-i18n`). The lesson's and the game's lines stay in
    their code as English data, because their voice files are found by the English text and the lesson's figures
    wait for English words. Every recorded line is in `locales.json` under a key and what is shown passes through
    `I18n.tr()`. Not routed: the game quiz's computed maths lines ("Find x", "x = 180° − 58°"), the two developer
    panels, and some `aria-label`s built in code. Only English exists, and **no second language was tested**.
 5. **Voice file names.** The recordings keep their hash names in `.m4a` (index: `locales/voice.js`), not
-   `<key>.webm`: renaming and re-encoding 233 clips would have touched working systems for no gain to the player.
+   `<key>.webm`: renaming and re-encoding 240 clips would have touched working systems for no gain to the player.
 6. **The clearance starts by itself** 2.5 s after the recall's last line; the student does not press anything
    between the recall and the clearance. Launch Mission is the one button.
 7. **Nothing is saved between visits** by the shell (a reload starts at the front page). The game still stores its
@@ -137,8 +165,9 @@ Stated plainly, so nothing is hidden:
 
 ## 6. Remaining limitations
 
-- Not tested on real phones or tablets, in Safari or in Firefox. One Chromium build on one Mac; WebKit was tried
-  only as far as `QA_REPORT.md` says.
+- Not tested on real phones or tablets, or in Safari itself. Everything was run in one Chromium build on one Mac;
+  WebKit (Safari's engine) and Firefox were each taken once through the whole flow and through the voice test, as
+  far as `QA_REPORT.md` says.
 - The story film and the game were always at 60 fps on the test machine, so the automatic drop in render scale was
   never triggered in a real run; its rule was checked with made-up frame times only.
 - The Warden fight and levels 2–4 were reached with the game's developer panel, not by playing through by hand.
@@ -150,5 +179,6 @@ Stated plainly, so nothing is hidden:
 
 ## 7. Repository state
 
-The folder is a git repository with the user's first commit (`6d87e96`). **Nothing was committed or pushed by
-this work**; all changes are in the working tree.
+The work is committed in this repository (`https://github.com/tarun-figmaboy-838/drone-defence`) on the branch
+`drone-defense-integration` and on `main`, and both are pushed. The live site follows `main`. Nothing was pushed
+to the two source repositories; they were only read.

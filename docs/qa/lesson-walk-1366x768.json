@@ -9,19 +9,19 @@
    "seconds": 7.9,
    "end": "Next tapped when the step was done",
    "actions": [],
-   "wrongAnswersTried": 0,
    "said": [
     "Do you remember how an angle is formed?",
     "When two rays start from the same point, an angle is formed."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 2,
    "id": "types",
    "title": "Angle types",
    "question": true,
-   "seconds": 57.2,
+   "seconds": 57.5,
    "end": "Next tapped when the step was done",
    "actions": [
     "list: Angle 1: choose",
@@ -37,7 +37,6 @@
     "list: Angle 3: choose",
     "option: Right"
    ],
-   "wrongAnswersTried": 4,
    "said": [
     "Angles can be of different types.",
     "What type is each angle?",
@@ -57,14 +56,15 @@
     "Amazing work!",
     "What type is each angle?"
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 3
   },
   {
    "n": 3,
    "id": "compAdd",
    "title": "Add 52\u00b0 and 38\u00b0",
    "question": true,
-   "seconds": 21.4,
+   "seconds": 21.3,
    "end": "Next tapped when the step was done",
    "actions": [
     "list: 52\u00b0 + 38\u00b0: choose",
@@ -72,7 +72,6 @@
     "list: 52\u00b0 + 38\u00b0: choose",
     "option: 90\u00b0"
    ],
-   "wrongAnswersTried": 0,
    "said": [
     "Let\u2019s take a look at these two angles.",
     "What do 52\u00b0 and 38\u00b0 add up to?",
@@ -81,7 +80,8 @@
     "Great job!",
     "What do 52\u00b0 and 38\u00b0 add up to?"
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 1
   },
   {
    "n": 4,
@@ -91,11 +91,11 @@
    "seconds": 6.2,
    "end": "Next tapped when the step was done",
    "actions": [],
-   "wrongAnswersTried": 0,
    "said": [
     "Angles that add up to 90\u00b0 are called complementary angles."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 5,
@@ -107,20 +107,20 @@
    "actions": [
     "card: Option 1: 30\u00b0 and 60\u00b0"
    ],
-   "wrongAnswersTried": 0,
    "said": [
     "Which pair is complementary?",
     "Well done!",
     "Which pair is complementary?"
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 6,
    "id": "suppAdd",
    "title": "Add 120\u00b0 and 60\u00b0",
    "question": true,
-   "seconds": 28.4,
+   "seconds": 28.5,
    "end": "Next tapped when the step was done",
    "actions": [
     "list: 120\u00b0 + 60\u00b0: choose",
@@ -130,7 +130,6 @@
     "list: 120\u00b0 + 60\u00b0: choose",
     "option: 180\u00b0"
    ],
-   "wrongAnswersTried": 3,
    "said": [
     "What about these two angles?",
     "What do 120\u00b0 and 60\u00b0 add up to?",
@@ -141,7 +140,8 @@
     "Amazing work!",
     "What do 120\u00b0 and 60\u00b0 add up to?"
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 2
   },
   {
    "n": 7,
@@ -151,11 +151,11 @@
    "seconds": 6.6,
    "end": "Next tapped when the step was done",
    "actions": [],
-   "wrongAnswersTried": 0,
    "said": [
     "Angles that add up to 180\u00b0 are called supplementary angles."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 8,
@@ -167,20 +167,20 @@
    "actions": [
     "card: Option 1: 110\u00b0 and 70\u00b0"
    ],
-   "wrongAnswersTried": 0,
    "said": [
     "Which pair is supplementary?",
     "Great job!",
     "Which pair is supplementary?"
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 9,
    "id": "sortPairs",
    "title": "Sort the pairs",
    "question": true,
-   "seconds": 44.9,
+   "seconds": 45.0,
    "end": "Next tapped when the step was done",
    "actions": [
     "holder: Complementary",
@@ -190,7 +190,6 @@
     "holder: Complementary",
     "holder: Supplementary"
    ],
-   "wrongAnswersTried": 2,
    "said": [
     "Sort the pairs into complementary and supplementary.",
     "Swipe each card to its side.",
@@ -203,7 +202,8 @@
     "Well done!",
     "Swipe each card to its side."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 2
   },
   {
    "n": 10,
@@ -213,7 +213,6 @@
    "seconds": 29.6,
    "end": "Next tapped when the step was done",
    "actions": [],
-   "wrongAnswersTried": 0,
    "said": [
     "What if three rays start from the same point?",
     "We get two angles.",
@@ -223,20 +222,20 @@
     "We call them adjacent angles.",
     "Two angles which share the same vertex and a common arm without any overlap are called adjacent angles."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 11,
    "id": "adjacentQ",
    "title": "Which pair is adjacent?",
    "question": true,
-   "seconds": 19.2,
+   "seconds": 19.3,
    "end": "Next tapped when the step was done",
    "actions": [
     "card: Option 1: rays at 0\u00b0, 45\u00b0 and 105\u00b0; one angle from 0\u00b0 to 105",
     "card: Option 2: rays at 0\u00b0, 50\u00b0 and 115\u00b0; one angle from 0\u00b0 to 50\u00b0"
    ],
-   "wrongAnswersTried": 1,
    "said": [
     "Which pair shows adjacent angles?",
     "They share a vertex and an arm,",
@@ -246,37 +245,37 @@
     "Amazing work! These two angles are adjacent.",
     "Which pair shows adjacent angles?"
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 1
   },
   {
    "n": 12,
    "id": "linear",
    "title": "Linear pair",
    "question": false,
-   "seconds": 16.3,
+   "seconds": 16.4,
    "end": "Next tapped when the step was done",
    "actions": [],
-   "wrongAnswersTried": 0,
    "said": [
     "What happens if a ray starts from a point on a straight line?",
     "We get a pair of adjacent angles.",
     "The non-common arms of these angles lie on a straight line.",
     "So, we call these angles a linear pair."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 13,
    "id": "linearSum",
    "title": "Measure the linear pair",
    "question": true,
-   "seconds": 19.8,
+   "seconds": 19.6,
    "end": "Next tapped when the step was done",
    "actions": [
     "answer: 170\u00b0",
     "answer: 180\u00b0"
    ],
-   "wrongAnswersTried": 1,
    "said": [
     "Let\u2019s measure both angles.",
     "What do the two angles add up to?",
@@ -286,25 +285,26 @@
     "Great job! The angles add up to 180\u00b0.",
     "What do the two angles add up to?"
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 1
   },
   {
    "n": 14,
    "id": "linearMove",
    "title": "Move the ray",
    "question": true,
-   "seconds": 11.4,
+   "seconds": 11.3,
    "end": "Next tapped when the step was done",
    "actions": [
     "drag: drag"
    ],
-   "wrongAnswersTried": 0,
    "said": [
     "What happens if we move the ray?",
     "Drag point C.",
     "The angles change, but their total stays 180\u00b0."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 15,
@@ -314,27 +314,26 @@
    "seconds": 19.4,
    "end": "Next tapped when the step was done",
    "actions": [],
-   "wrongAnswersTried": 0,
    "said": [
     "Angles of a linear pair always add up to 180\u00b0.",
     "If a ray stands on a straight line,",
     "If a ray stands on a straight line, the two adjacent angles formed add up to 180\u00b0.",
     "This is called the linear pair axiom."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 16,
    "id": "linearFind",
    "title": "Find the missing angle",
    "question": true,
-   "seconds": 21.3,
+   "seconds": 21.5,
    "end": "Next tapped when the step was done",
    "actions": [
     "answer: 118\u00b0",
     "answer: 128\u00b0"
    ],
-   "wrongAnswersTried": 1,
    "said": [
     "Find the missing angle in this linear pair.",
     "Not quite!",
@@ -344,7 +343,8 @@
     "Well done! A linear pair always adds up to 180\u00b0.",
     "Find the missing angle in this linear pair."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 1
   },
   {
    "n": 17,
@@ -354,7 +354,6 @@
    "seconds": 31.8,
    "end": "Next tapped when the step was done",
    "actions": [],
-   "wrongAnswersTried": 0,
    "said": [
     "These two angles add up to 180\u00b0.",
     "What if these two angles were adjacent?",
@@ -364,48 +363,49 @@
     "Adjacent angles that add up to 180\u00b0 form a linear pair.",
     "This is the converse of the linear pair axiom."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 18,
    "id": "linearQ",
    "title": "Which is a linear pair?",
    "question": true,
-   "seconds": 12.3,
+   "seconds": 12.4,
    "end": "Next tapped when the step was done",
    "actions": [
     "card: Option 1: adjacent angles of 115\u00b0 and 65\u00b0 on one line"
    ],
-   "wrongAnswersTried": 0,
    "said": [
     "Which pair must form a linear pair?",
     "Amazing work!",
     "Amazing work! Adjacent angles that add up to 180\u00b0 form a linear pair.",
     "Which pair must form a linear pair?"
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 19,
    "id": "cross",
    "title": "Two lines cross",
    "question": false,
-   "seconds": 10.0,
+   "seconds": 10.1,
    "end": "Next tapped when the step was done",
    "actions": [],
-   "wrongAnswersTried": 0,
    "said": [
     "What if two straight lines cross each other?",
     "Four different angles are formed."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 20,
    "id": "opposite",
    "title": "Opposite angles",
    "question": true,
-   "seconds": 39.5,
+   "seconds": 39.7,
    "end": "Next tapped when the step was done",
    "actions": [
     "tap: Angle 2",
@@ -413,7 +413,6 @@
     "tap: Angle 1",
     "tap: Angle 4"
    ],
-   "wrongAnswersTried": 1,
    "said": [
     "Which angle is opposite \u22201?",
     "Which angle is opposite \u22201? Tap it on the diagram.",
@@ -429,7 +428,8 @@
     "Well done!",
     "These are vertically opposite angle pairs."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 2
   },
   {
    "n": 21,
@@ -441,14 +441,14 @@
    "actions": [
     "answer: Vertically opposite angles are equal"
    ],
-   "wrongAnswersTried": 0,
    "said": [
     "Let\u2019s measure the angles.",
     "What do you notice?",
     "Amazing work!",
     "Vertically opposite angles are equal."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 22,
@@ -460,13 +460,13 @@
    "actions": [
     "drag: drag"
    ],
-   "wrongAnswersTried": 0,
    "said": [
     "Does that still happen if we rotate a line?",
     "Drag the line.",
     "Yes: vertically opposite angles stay equal."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 23,
@@ -476,7 +476,6 @@
    "seconds": 30.5,
    "end": "Next tapped when the step was done",
    "actions": [],
-   "wrongAnswersTried": 0,
    "said": [
     "Let\u2019s see why it happens.",
     "\u22201 and \u22202 form a linear pair.",
@@ -486,7 +485,8 @@
     "We can subtract \u22202 from both sides.",
     "So \u22201 and \u22203 must be equal."
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   },
   {
    "n": 24,
@@ -503,7 +503,6 @@
     "size: 68\u00b0",
     "size: 112\u00b0"
    ],
-   "wrongAnswersTried": 4,
    "said": [
     "Can you find the other three angles if \u22201 is 68\u00b0?",
     "\u22202 is next to \u22201, not opposite.",
@@ -524,7 +523,8 @@
     "Amazing work! Opposite \u22202.",
     "Can you find the other three angles if \u22201 is 68\u00b0?"
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 3
   },
   {
    "n": 25,
@@ -534,7 +534,6 @@
    "seconds": 60.5,
    "end": "recall finished: the clearance began",
    "actions": [],
-   "wrongAnswersTried": 0,
    "said": [
     "Let\u2019s recall what we studied today.",
     "When two rays start from the same point, an angle is formed.",
@@ -546,19 +545,20 @@
     "Vertically opposite angles are equal.",
     "Amazing work! You know all about angles now!"
    ],
-   "errors": []
+   "errors": [],
+   "wrongAnswersTried": 0
   }
  ],
  "problems": [],
  "skipStory": 0.0,
- "skipBriefing": 0.42,
+ "skipBriefing": 0.43,
  "framesInLesson": [
   "lesson"
  ],
  "skipFilm": true,
  "gameFrameMadeAtStep": 25,
- "lessonSeconds": 596.7,
- "clearanceSeconds": 6.24,
+ "lessonSeconds": 597.6,
+ "clearanceSeconds": 5.41,
  "concepts": [
   "Angles",
   "Complementary angles",
@@ -593,13 +593,13 @@
  "warnings": [],
  "failed": [],
  "external": [],
- "requests": 432,
- "totalSeconds": 625.0,
+ "requests": 450,
+ "totalSeconds": 625.1,
  "summary": {
   "steps": 25,
   "questions": 15,
   "questionsAnswered": 15,
-  "wrongAnswersTried": 17,
+  "wrongAnswersTried": 16,
   "linesSaid": 157
  }
 }

@@ -1,0 +1,263 @@
+{
+ "steps": [
+  {
+   "index": 0,
+   "id": "angle",
+   "question": false,
+   "last": false,
+   "done": false,
+   "hidden": false,
+   "taps": true,
+   "ok": true
+  },
+  {
+   "index": 1,
+   "id": "types",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 2,
+   "id": "compAdd",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 3,
+   "id": "compName",
+   "question": false,
+   "last": false,
+   "done": false,
+   "hidden": false,
+   "taps": true,
+   "ok": true
+  },
+  {
+   "index": 4,
+   "id": "compQ",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 5,
+   "id": "suppAdd",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 6,
+   "id": "suppName",
+   "question": false,
+   "last": false,
+   "done": false,
+   "hidden": false,
+   "taps": true,
+   "ok": true
+  },
+  {
+   "index": 7,
+   "id": "suppQ",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 8,
+   "id": "sortPairs",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 9,
+   "id": "adjacent",
+   "question": false,
+   "last": false,
+   "done": false,
+   "hidden": false,
+   "taps": true,
+   "ok": true
+  },
+  {
+   "index": 10,
+   "id": "adjacentQ",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 11,
+   "id": "linear",
+   "question": false,
+   "last": false,
+   "done": false,
+   "hidden": false,
+   "taps": true,
+   "ok": true
+  },
+  {
+   "index": 12,
+   "id": "linearSum",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 13,
+   "id": "linearMove",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 14,
+   "id": "axiom",
+   "question": false,
+   "last": false,
+   "done": false,
+   "hidden": false,
+   "taps": true,
+   "ok": true
+  },
+  {
+   "index": 15,
+   "id": "linearFind",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 16,
+   "id": "supp",
+   "question": false,
+   "last": false,
+   "done": false,
+   "hidden": false,
+   "taps": true,
+   "ok": true
+  },
+  {
+   "index": 17,
+   "id": "linearQ",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 18,
+   "id": "cross",
+   "question": false,
+   "last": false,
+   "done": false,
+   "hidden": false,
+   "taps": true,
+   "ok": true
+  },
+  {
+   "index": 19,
+   "id": "opposite",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 20,
+   "id": "measure",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 21,
+   "id": "rotate",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 22,
+   "id": "proof",
+   "question": false,
+   "last": false,
+   "done": false,
+   "hidden": false,
+   "taps": true,
+   "ok": true
+  },
+  {
+   "index": 23,
+   "id": "findThree",
+   "question": true,
+   "last": false,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  },
+  {
+   "index": 24,
+   "id": "recall",
+   "question": false,
+   "last": true,
+   "done": false,
+   "hidden": true,
+   "taps": false,
+   "ok": true
+  }
+ ],
+ "questions": 15,
+ "hiddenOnQuestions": 15,
+ "shownOnOthers": 9,
+ "bad": [],
+ "errors": [],
+ "warnings": [],
+ "failed": [],
+ "external": [],
+ "requests": 84
+}

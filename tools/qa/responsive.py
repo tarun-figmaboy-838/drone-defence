@@ -37,7 +37,7 @@ with browser() as b:
             r['note'] = 'held upright: the turn-your-phone note is shown' if r['rotateShown'] else 'held upright: NO turn note'
             r.update(log.report()); results.append(r); pg.context.close(); continue
         time.sleep(7.8)
-        r['cut']['briefing'] = pg.evaluate(INSIDE, ['#briefing .hud__alert, #briefing .panel, #briefing .stamp, #briefing .hud__panels > *', None])
+        r['cut']['briefing'] = pg.evaluate(INSIDE, ['#briefing .hud__alert, #briefing .scope, #briefing .scope__count, #briefing .hud__panels > *', None])
         shot(pg, f'responsive-{name}-1-briefing', quality=70)
         wait_for(pg, "window.DroneDefense.narrator.shown", timeout=20)
         time.sleep(2.2)

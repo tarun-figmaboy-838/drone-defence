@@ -63,7 +63,9 @@ def browser(engine='chromium', headless=True):
         elif engine == 'webkit':
             b = p.webkit.launch(headless=headless)
         else:
-            b = p.firefox.launch(headless=headless)
+            # (QA_FIREFOX: the path of a Firefox that Playwright can drive, when its own build is not installed)
+            exe = os.environ.get('QA_FIREFOX')
+            b = p.firefox.launch(headless=headless, **({'executable_path': exe} if exe else {}))
         try:
             yield b
         finally:

@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'assets' / 'VO' / 'en' / 'story'
-KEYS = ['story01', 'story02', 'story03', 'story04', 'hqObjective', 'clrMessage']
+KEYS = ['story01', 'story02', 'story03', 'story04', 'story05', 'hqObjective', 'clrMessage']
 
 spec = importlib.util.spec_from_file_location('lesson_vo', ROOT / 'tools' / 'lesson' / 'vo' / 'make_vo.py')
 lesson = importlib.util.module_from_spec(spec)

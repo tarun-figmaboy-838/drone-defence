@@ -8,7 +8,7 @@ from PIL import Image
 import io
 
 opt = dict(a[2:].split('=', 1) for a in sys.argv[1:] if a.startswith('--') and '=' in a)
-times = [float(a) for a in sys.argv[1:] if not a.startswith('-')] or [1.5, 5, 9.5, 12.3, 14, 16, 17.2, 18.5, 20.5, 23, 25.5, 26.4, 28.5, 30.8, 32.3, 33.2]
+times = [float(a) for a in sys.argv[1:] if not a.startswith('-')] or [1.5, 5, 9.5, 12.3, 15.2, 16.4, 18.4, 21.4, 24, 26.4, 28.4, 30.8, 33.4, 36.4, 39.4, 42.9]
 if 'from' in opt:
     a, z, d = float(opt['from']), float(opt['to']), float(opt.get('step', 0.5))
     times = [round(a + i * d, 3) for i in range(int((z - a) / d + 1e-6) + 1)]

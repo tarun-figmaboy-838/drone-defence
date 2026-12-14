@@ -34,8 +34,11 @@ Without `?dev=1` the game cannot be reached before the lesson is finished.
 
 - Text: edit `locales/locales.json`, then run `python3 tools/i18n/build_locales.py`.
 - The lesson's and the game's voice: `tools/lesson/vo/make_vo.py`, `tools/game/vo/make_vo.py` (as in the sources).
-- The six new narrator lines (story, HQ objective, clearance): `tools/story/make_vo.py` — not recorded yet, see
-  `INTEGRATION_REPORT.md`.
+- The co-pilot's seven shell lines (five in the story, the HQ objective, the clearance message):
+  `tools/story/make_vo.py` (Kokoro, runs on this computer, no account, no internet). It records only the lines
+  whose text changed. The drones' and the Warden's lines in the story are the game's own recordings.
+- The HQ map's planet pictures: `python3 tools/story/make_world_icons.py` (takes them from the story film; run it
+  again only if a planet's look changes).
 
 ## Test
 
@@ -54,6 +57,7 @@ python3 tools/qa/responsive.py        # six screen shapes
 python3 tools/qa/final_checks.py      # what the game downloads, nothing from outside, ?lan=
 python3 tools/qa/webkit_smoke.py      # the flow once in WebKit (playwright install webkit)
 python3 tools/qa/story_frames.py      # sixteen stills of the story film in one picture
+python3 tools/qa/narrator_voice.py    # every story, HQ and clearance line is said by its recording (add: webkit)
 python3 tools/qa/perf.py              # sizes, frame rates, slow networks, memory
 python3 tools/audit_assets.py         # asset sizes and the offline check
 python3 tools/audit_changes.py        # what changed since the import

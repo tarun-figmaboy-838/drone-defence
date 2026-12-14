@@ -5,7 +5,8 @@
   "story01",
   "story02",
   "story03",
-  "story04"
+  "story04",
+  "story05"
  ],
  "lines": {
   "story01": {
@@ -45,23 +46,35 @@
   },
   "story03": {
    "key": "story03",
-   "text": "Virus drones! They are taking our worlds, one by one.",
-   "seconds": 4.1,
+   "text": "Virus drones!",
+   "seconds": 2.02,
    "words": [
-    0.397,
-    0.754,
-    1.54,
-    1.647,
-    1.73,
-    2.028,
-    2.159,
-    2.659,
-    2.897,
-    3.1
+    0.492,
+    0.802
    ]
   },
   "story04": {
    "key": "story04",
+   "text": "They blast the asteroids and turn the empty worlds red, one by one.",
+   "seconds": 4.95,
+   "words": [
+    0.35,
+    0.504,
+    0.861,
+    0.98,
+    1.659,
+    1.778,
+    2.028,
+    2.135,
+    2.445,
+    2.802,
+    3.504,
+    3.754,
+    3.957
+   ]
+  },
+  "story05": {
+   "key": "story05",
    "text": "Their leader, the Warden, has sent its signal to our Satellite HQ.",
    "seconds": 5.0,
    "words": [

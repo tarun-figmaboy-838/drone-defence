@@ -7,8 +7,8 @@
 //
 // One GSAP timeline is the film's clock: it moves the film's time and fires the lines, the music's moods and
 // the effects; film.seek(t) draws the frame. So there is one loop (GSAP's own ticker), the film waits while
-// the page is hidden, and killing the timeline stops everything. With reduced motion the film is five stills,
-// one to a line, cross-faded: no camera move, no flash.
+// the page is hidden, and killing the timeline stops everything. With reduced motion the film is stills, one
+// to a line, cross-faded: no camera move, no flash.
 //
 // The sound is the game's own engine (js/game/audio/audio.js): its music (calm, cruise, battle, boss) and its
 // effects, so the story sounds like the game it leads to.
@@ -30,12 +30,17 @@ if (!M.leaving) {
     const audio = new AudioEngine();
     let tl = null, tick = null, over = false;
 
-    const sound = (fx) => {
+    const at = film.camera.position.clone();
+    const sound = (fx, s = {}) => {
       if (!audio.ctx) return;
       audio.camPos.copy(film.camera.position);
       if (fx === 'flyby') audio.flyby(film.camera.position);
       else if (fx === 'waveHorn' || fx === 'alienHi' || fx === 'hullHit' || fx === 'horizon') audio[fx]();
+      // (a rock shot at, a rock breaking: heard from where it is)
+      else if (fx === 'enemyShot') audio.enemyShot(at.fromArray(s.pos));
+      else if (fx === 'explosion') audio.explosion(at.fromArray(s.pos), s.size);
     };
+    const line = (l) => M.event?.('line', { key: l.key, who: l.who });
     function end() {
       if (over) return;
       over = true;
@@ -59,18 +64,18 @@ if (!M.leaving) {
       tl = gsap.timeline({ onComplete: end });
       if (!reduced) {
         tl.to(clock, { t: DURATION, duration: DURATION, ease: 'none', onUpdate: () => film.seek(clock.t) }, 0);
-        for (const l of LINES) tl.call(() => M.event?.('line', { key: l.key }), null, l.at);
+        for (const l of LINES) tl.call(() => line(l), null, l.at);
         tl.call(() => M.event?.('lineOff'), null, LINES_OFF);
         for (const m of MOODS) tl.call(() => audio.setMood(m.mood), null, m.at);
-        for (const s of SOUNDS) tl.call(() => sound(s.fx), null, s.at);
+        for (const s of [...SOUNDS, ...film.sounds]) tl.call(() => sound(s.fx, s), null, s.at);
       } else {
-        // five stills: each comes up from dark, is held for its line, and goes back to dark
+        // stills: each comes up from dark, is held for its line, and goes back to dark
         let at = 0;
         const draw = () => { film.renderer.domElement.style.opacity = String(clock.light); };
         clock.light = 0; draw();
         tl.call(() => audio.setMood('calm'), null, 0);
         STILLS.forEach((s, i) => {
-          tl.call(() => { film.seek(s.t, { flash: false }); if (s.line) M.event?.('line', { key: s.line }); if (i === 2) audio.setMood('cruise'); }, null, at);
+          tl.call(() => { film.seek(s.t, { flash: false }); if (s.line) line({ key: s.line, who: s.who }); if (i === 2) audio.setMood('cruise'); }, null, at);
           tl.to(clock, { light: 1, duration: 0.4, ease: 'power1.out', onUpdate: draw }, at);
           tl.to(clock, { light: 0, duration: 0.3, ease: 'power1.in', onUpdate: draw }, at + s.hold - 0.3);
           at += s.hold;

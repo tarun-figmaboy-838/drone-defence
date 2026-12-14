@@ -2,7 +2,7 @@
  "summary": {
   "modified": {
    "files": 13,
-   "bytes": 397945
+   "bytes": 398481
   },
   "moved": {
    "files": 3,
@@ -17,16 +17,16 @@
    "bytes": 549449
   },
   "new": {
-   "files": 71,
-   "bytes": 613584
+   "files": 88,
+   "bytes": 977951
   },
   "qaEvidence": {
-   "files": 121,
-   "bytes": 9383884
+   "files": 147,
+   "bytes": 11940442
   },
   "project": {
-   "files": 475,
-   "bytes": 12891716
+   "files": 492,
+   "bytes": 13256619
   }
  },
  "folders": {
@@ -39,16 +39,16 @@
    "bytes": 86
   },
   "assets/VO": {
-   "files": 235,
-   "bytes": 6657120
+   "files": 243,
+   "bytes": 6932227
   },
   "assets/fonts": {
    "files": 5,
    "bytes": 91980
   },
   "assets/images": {
-   "files": 33,
-   "bytes": 1686942
+   "files": 39,
+   "bytes": 1719212
   },
   "assets/models": {
    "files": 5,
@@ -56,31 +56,31 @@
   },
   "css": {
    "files": 19,
-   "bytes": 200312
+   "bytes": 205191
   },
   "docs": {
    "files": 18,
-   "bytes": 278223
+   "bytes": 288313
   },
   "index.html": {
    "files": 1,
-   "bytes": 9242
+   "bytes": 10437
   },
   "js": {
    "files": 101,
-   "bytes": 1841265
+   "bytes": 1866745
   },
   "locales": {
    "files": 3,
-   "bytes": 56534
+   "bytes": 57365
   },
   "parts": {
    "files": 3,
    "bytes": 18441
   },
   "tools": {
-   "files": 49,
-   "bytes": 298497
+   "files": 52,
+   "bytes": 313548
   },
   "vercel.json": {
    "files": 1,
@@ -121,7 +121,7 @@
    "from": "src/main.js",
    "to": "js/lesson/main.js",
    "bytes": 38409,
-   "bytesNow": 43593
+   "bytesNow": 44129
   },
   {
    "part": "game",
@@ -211,6 +211,62 @@
    "bytes": 86
   },
   {
+   "path": "assets/VO/en/story/clrMessage.m4a",
+   "bytes": 35199
+  },
+  {
+   "path": "assets/VO/en/story/hqObjective.m4a",
+   "bytes": 63324
+  },
+  {
+   "path": "assets/VO/en/story/manifest.json",
+   "bytes": 2006
+  },
+  {
+   "path": "assets/VO/en/story/story01.m4a",
+   "bytes": 39748
+  },
+  {
+   "path": "assets/VO/en/story/story02.m4a",
+   "bytes": 28504
+  },
+  {
+   "path": "assets/VO/en/story/story03.m4a",
+   "bytes": 18392
+  },
+  {
+   "path": "assets/VO/en/story/story04.m4a",
+   "bytes": 43960
+  },
+  {
+   "path": "assets/VO/en/story/story05.m4a",
+   "bytes": 43974
+  },
+  {
+   "path": "assets/images/shell/world-desert-taken.webp",
+   "bytes": 6122
+  },
+  {
+   "path": "assets/images/shell/world-desert.webp",
+   "bytes": 5442
+  },
+  {
+   "path": "assets/images/shell/world-gas.webp",
+   "bytes": 4234
+  },
+  {
+   "path": "assets/images/shell/world-ice-taken.webp",
+   "bytes": 6282
+  },
+  {
+   "path": "assets/images/shell/world-ice.webp",
+   "bytes": 4166
+  },
+  {
+   "path": "assets/images/shell/world-ocean.webp",
+   "bytes": 6024
+  },
+  {
    "path": "css/fonts.css",
    "bytes": 2143
   },
@@ -224,11 +280,11 @@
   },
   {
    "path": "css/shell/hud.css",
-   "bytes": 13501
+   "bytes": 17178
   },
   {
    "path": "css/shell/shell.css",
-   "bytes": 6871
+   "bytes": 8073
   },
   {
    "path": "css/story/story.css",
@@ -240,7 +296,7 @@
   },
   {
    "path": "docs/INTEGRATION_REPORT.md",
-   "bytes": 12426
+   "bytes": 16109
   },
   {
    "path": "docs/PERFORMANCE_REPORT.md",
@@ -248,23 +304,23 @@
   },
   {
    "path": "docs/QA_REPORT.md",
-   "bytes": 12831
+   "bytes": 16929
   },
   {
    "path": "docs/README.md",
-   "bytes": 4020
+   "bytes": 4458
   },
   {
    "path": "docs/architecture.md",
-   "bytes": 8312
+   "bytes": 8536
   },
   {
    "path": "docs/asset-audit.json",
-   "bytes": 2660
+   "bytes": 2662
   },
   {
    "path": "docs/change-audit.json",
-   "bytes": 7846
+   "bytes": 9107
   },
   {
    "path": "docs/import-manifest.json",
@@ -272,11 +328,11 @@
   },
   {
    "path": "docs/integration-map.md",
-   "bytes": 6079
+   "bytes": 6463
   },
   {
    "path": "index.html",
-   "bytes": 9242
+   "bytes": 10437
   },
   {
    "path": "js/bridge.js",
@@ -324,11 +380,11 @@
   },
   {
    "path": "js/shell/briefing.js",
-   "bytes": 7313
+   "bytes": 11629
   },
   {
    "path": "js/shell/clearance.js",
-   "bytes": 7206
+   "bytes": 8234
   },
   {
    "path": "js/shell/devPanel.js",
@@ -336,11 +392,11 @@
   },
   {
    "path": "js/shell/flowManager.js",
-   "bytes": 15047
+   "bytes": 15191
   },
   {
    "path": "js/shell/narrator.js",
-   "bytes": 7830
+   "bytes": 9129
   },
   {
    "path": "js/shell/partFrames.js",
@@ -352,19 +408,19 @@
   },
   {
    "path": "js/story/corruption.js",
-   "bytes": 4609
+   "bytes": 4919
   },
   {
    "path": "js/story/film.js",
-   "bytes": 17358
+   "bytes": 32940
   },
   {
    "path": "js/story/main.js",
-   "bytes": 5308
+   "bytes": 5640
   },
   {
    "path": "js/story/script.js",
-   "bytes": 6149
+   "bytes": 8082
   },
   {
    "path": "js/vendor/gsap/gsap.min.js",
@@ -372,15 +428,15 @@
   },
   {
    "path": "locales/locales.js",
-   "bytes": 18602
+   "bytes": 18660
   },
   {
    "path": "locales/locales.json",
-   "bytes": 19123
+   "bytes": 19185
   },
   {
    "path": "locales/voice.js",
-   "bytes": 18809
+   "bytes": 19520
   },
   {
    "path": "parts/game.html",
@@ -428,7 +484,7 @@
   },
   {
    "path": "tools/qa/harness.py",
-   "bytes": 4223
+   "bytes": 4428
   },
   {
    "path": "tools/qa/lesson_walk.py",
@@ -436,7 +492,15 @@
   },
   {
    "path": "tools/qa/narration_bar.py",
-   "bytes": 3337
+   "bytes": 4159
+  },
+  {
+   "path": "tools/qa/narrator_voice.py",
+   "bytes": 6858
+  },
+  {
+   "path": "tools/qa/next_button.py",
+   "bytes": 2570
   },
   {
    "path": "tools/qa/perf.py",
@@ -444,7 +508,7 @@
   },
   {
    "path": "tools/qa/responsive.py",
-   "bytes": 5088
+   "bytes": 5095
   },
   {
    "path": "tools/qa/session_flow.py",
@@ -452,7 +516,7 @@
   },
   {
    "path": "tools/qa/smoke_flow.py",
-   "bytes": 3134
+   "bytes": 3129
   },
   {
    "path": "tools/qa/smoke_launch.py",
@@ -460,11 +524,11 @@
   },
   {
    "path": "tools/qa/story_frames.py",
-   "bytes": 1390
+   "bytes": 1931
   },
   {
    "path": "tools/qa/webkit_smoke.py",
-   "bytes": 3777
+   "bytes": 4087
   },
   {
    "path": "tools/serve.py",
@@ -480,7 +544,11 @@
   },
   {
    "path": "tools/story/make_vo.py",
-   "bytes": 3755
+   "bytes": 3766
+  },
+  {
+   "path": "tools/story/make_world_icons.py",
+   "bytes": 3732
   },
   {
    "path": "vercel.json",
