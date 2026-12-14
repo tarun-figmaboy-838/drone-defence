@@ -1,0 +1,162 @@
+{
+ "browser": "chromium",
+ "lines": {
+  "story01": {
+   "text": "All was peaceful across the galaxy.",
+   "seconds": 2.86,
+   "played": true,
+   "inScene": "story",
+   "wordTimes": true
+  },
+  "story02": {
+   "text": "Until one day, a mysterious signal was detected.",
+   "seconds": 3.98,
+   "played": true,
+   "inScene": "story",
+   "wordTimes": true
+  },
+  "story03": {
+   "text": "A fleet of enemy drones was taking over the galaxy.",
+   "seconds": 4.07,
+   "played": true,
+   "inScene": "story",
+   "wordTimes": true
+  },
+  "storyWarden": {
+   "text": "This galaxy is mine now. No one can stop me!",
+   "seconds": 4.71,
+   "played": true,
+   "inScene": "story",
+   "wordTimes": true
+  },
+  "hq01": {
+   "text": "We need your help to stop the Warden and his drones.",
+   "seconds": 3.48,
+   "played": true,
+   "inScene": "briefing",
+   "wordTimes": true
+  },
+  "hq02": {
+   "text": "To hit these drones, you\u2019ll need to aim our cannon at the right angle.",
+   "seconds": 4.48,
+   "played": true,
+   "inScene": "briefing",
+   "wordTimes": true
+  },
+  "hq03": {
+   "text": "Let\u2019s get you ready for the mission!",
+   "seconds": 2.48,
+   "played": true,
+   "inScene": "briefing",
+   "wordTimes": true
+  },
+  "clrMessage": {
+   "text": "Training complete. Your spacecraft is cleared for launch.",
+   "seconds": 3.91,
+   "played": true,
+   "inScene": "clearance",
+   "wordTimes": true
+  }
+ },
+ "problems": [],
+ "slowSeconds": 1.5,
+ "clipsListed": {
+  "story01": {
+   "seconds": 2.86,
+   "words": 6,
+   "textWords": 6
+  },
+  "story02": {
+   "seconds": 3.98,
+   "words": 8,
+   "textWords": 8
+  },
+  "story03": {
+   "seconds": 4.07,
+   "words": 10,
+   "textWords": 10
+  },
+  "storyWarden": {
+   "seconds": 4.71,
+   "words": 10,
+   "textWords": 10
+  },
+  "hq01": {
+   "seconds": 3.48,
+   "words": 11,
+   "textWords": 11
+  },
+  "hq02": {
+   "seconds": 4.48,
+   "words": 14,
+   "textWords": 14
+  },
+  "hq03": {
+   "seconds": 2.48,
+   "words": 7,
+   "textWords": 7
+  },
+  "clrMessage": {
+   "seconds": 3.91,
+   "words": 8,
+   "textWords": 8
+  }
+ },
+ "decodedSeconds": {
+  "story01": 2.9,
+  "story02": 4.01,
+  "story03": 4.09,
+  "storyWarden": 4.73,
+  "hq01": 3.5,
+  "hq02": 4.48,
+  "hq03": 2.51,
+  "clrMessage": 3.92
+ },
+ "audioAfterBriefing": "running",
+ "voiceFiles": [
+  [
+   "clrMessage.m4a",
+   200
+  ],
+  [
+   "hq01.m4a",
+   200
+  ],
+  [
+   "hq02.m4a",
+   200
+  ],
+  [
+   "hq03.m4a",
+   200
+  ],
+  [
+   "story01.m4a",
+   200
+  ],
+  [
+   "story02.m4a",
+   200
+  ],
+  [
+   "story03.m4a",
+   200
+  ],
+  [
+   "storyWarden.m4a",
+   200
+  ]
+ ],
+ "errors": [],
+ "warnings": [],
+ "failed": [
+  "http://127.0.0.1:8130/assets/VO/en/lesson/3c0fa94f.m4a (net::ERR_ABORTED)",
+  "http://127.0.0.1:8130/assets/VO/en/lesson/08088006.m4a (net::ERR_ABORTED)",
+  "http://127.0.0.1:8130/assets/images/lesson/intro/gate-frame.webp (net::ERR_ABORTED)",
+  "http://127.0.0.1:8130/assets/images/lesson/intro/door-r.webp (net::ERR_ABORTED)",
+  "http://127.0.0.1:8130/assets/images/lesson/intro/corridor.webp (net::ERR_ABORTED)",
+  "http://127.0.0.1:8130/assets/images/lesson/intro/door-l.webp (net::ERR_ABORTED)"
+ ],
+ "external": [],
+ "requests": 382
+}

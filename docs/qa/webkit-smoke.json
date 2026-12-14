@@ -2,11 +2,11 @@
  "browser": "WebKit 26.4",
  "storyStats": {
   "ratio": 1,
-  "fps": 60,
-  "worstMs": 39,
+  "fps": 60.2,
+  "worstMs": 18,
   "changes": 0,
-  "frames": 335,
-  "t": 5.65,
+  "frames": 334,
+  "t": 5.564,
   "calls": 1,
   "triangles": 1
  },
@@ -17,14 +17,14 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 255
+  "requests": 260
  },
  "gameStats": {
   "ratio": 1,
-  "fps": 54.9,
-  "worstMs": 64,
+  "fps": 53.6,
+  "worstMs": 56,
   "changes": 0,
-  "frames": 1570,
+  "frames": 1561,
   "mode": "play",
   "level": 0,
   "calls": 1,
@@ -65,12 +65,12 @@
   {
    "step": "lesson step 1",
    "ok": true,
-   "seconds": 8.0
+   "seconds": 8.1
   },
   {
    "step": "clearance -> launch -> play",
    "ok": true,
-   "seconds": 34.7
+   "seconds": 34.5
   }
  ]
 }

@@ -44,7 +44,7 @@ shared + story 150 KB, GSAP 72 KB, CSS 205 KB, locales 57 KB.
 | The game's frame, renderer and loop do not exist until the recall is over | No game renderer during the 25 lesson steps (measured: only the lesson's frame exists) |
 | Removing a part's frame frees its renderer, textures and audio sources | Memory is flat over repeated missions (measured) |
 | Render scale follows the frame rate (story and game) | Fewer pixels on a device that cannot hold the frame rate |
-| QA screenshots are JPEG, and `docs/` and `tools/` are not deployed (`.vercelignore`) | The deployed site is the game only |
+| QA screenshots are not kept (`.gitignore`), and `docs/` and `tools/` are not deployed (`.vercelignore`) | The deployed site is the game only |
 
 ## 4. What was deliberately not done
 

@@ -5,9 +5,10 @@
 // co-pilot the student meets in the story is the one who teaches the lesson.
 //
 //   await narrator.say(key, { hold, who })   show and say locales.json's line `key`; resolves true when it has
-//                                       been said (and held a moment), false if it was cut short. `who`: one of
-//                                       the enemy whose own line it is (drone, phage, swarm, warden): the bar
-//                                       shows its portrait and its name (the game's own) in the orb's place
+//                                       been said (and held a moment), false if it was cut short. `who`: the
+//                                       enemy whose own line it is ('warden'): the bar shows its portrait and
+//                                       its name (the game's own) in the orb's place
+//   narrator.warm()                     fetch the shell's recordings now, before their lines come
 //   narrator.hide()                     the bar leaves
 //   narrator.stop()                     cut the line short (Skip, the scene has gone)
 //
@@ -30,7 +31,7 @@ const pace = (w) => 0.2 + Math.min(0.3, w.length * 0.034) + (/[.!?]$/.test(w) ? 
 const FOES = { warden: ['face-warden-drone', 'wardenName'] };
 
 export function createNarrator({ root, bar, text, audio, reduced = () => false }) {
-  let tl = null, src = null, end = null, shown = false, warm = false;
+  let tl = null, src = null, end = null, shown = false, faced = false;
   const buffers = new Map();
   const face = bar.querySelector('.narr__face'), picture = face && face.querySelector('img'), name = bar.querySelector('.narr__name');
 
@@ -42,18 +43,38 @@ export function createNarrator({ root, bar, text, audio, reduced = () => false }
     if (name) name.hidden = !foe;
     if (foe) { picture.src = `assets/images/game/${foe[0]}.webp`; name.textContent = T(foe[1]); }
     // (the portraits are fetched when the first line of a telling is shown, not with the front page)
-    if (!warm && face) { warm = true; for (const f of Object.values(FOES)) new Image().src = `assets/images/game/${f[0]}.webp`; }
+    if (!faced && face) { faced = true; for (const f of Object.values(FOES)) new Image().src = `assets/images/game/${f[0]}.webp`; }
   }
 
   async function clip(key) {
     const c = I18n.voiceClip(key), ctx = audio.context();
-    if (!c || !ctx || ctx.state !== 'running') return null;
-    if (!buffers.has(key)) {
-      buffers.set(key, fetch(c.url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))))
-        .then((b) => ctx.decodeAudioData(b)).catch(() => null));
+    if (!c || !ctx) return null;
+    // a context the browser paused (not one paused for a hidden page) gets a short chance to wake, as in the lesson
+    if (ctx.state !== 'running' && !document.hidden) {
+      await Promise.race([ctx.resume().catch(() => {}), new Promise((ok) => setTimeout(ok, 400))]);
     }
-    const buffer = await buffers.get(key);
+    if (ctx.state !== 'running') return null;
+    const buffer = await load(key, c.url, ctx);
     return buffer ? { buffer, words: c.words, seconds: c.seconds || buffer.duration } : null;
+  }
+  function load(key, url, ctx) {
+    if (!buffers.has(key)) {
+      // a clip that failed to arrive is forgotten, so the next telling of the line asks for it again
+      const got = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))))
+        .then((b) => ctx.decodeAudioData(b)).catch(() => { if (buffers.get(key) === got) buffers.delete(key); return null; });
+      buffers.set(key, got);
+    }
+    return buffers.get(key);
+  }
+  // the shell's own recordings (assets/VO/<lang>/story/: the film's, the HQ's and the clearance's lines), asked for
+  // as the mission starts: a line waits only 0.9 s for its recording, too little for a first visit's download
+  function warm() {
+    const ctx = audio.context(), v = window.I18N_VOICE && window.I18N_VOICE[I18n.lang];
+    if (!ctx || !v || !v.clips) return;
+    for (const [key, c] of Object.entries(v.clips)) {
+      const rec = String(c[0]).startsWith('story/') && I18n.voiceClip(key);
+      if (rec) load(key, rec.url, ctx);
+    }
   }
   function quiet() {
     if (src) { try { src.stop(); } catch { /* not started */ } try { src.disconnect(); } catch { /* gone */ } src = null; }
@@ -179,5 +200,5 @@ export function createNarrator({ root, bar, text, audio, reduced = () => false }
     return true;
   }
 
-  return { say, voice, hide, stop, get speaking() { return !!tl; }, get shown() { return shown; } };
+  return { say, voice, warm, hide, stop, get speaking() { return !!tl; }, get shown() { return shown; } };
 }

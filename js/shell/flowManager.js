@@ -91,6 +91,7 @@ export function createFlow({ session, frames, audio, score, veil, narrator, brie
   async function playStory() {
     const id = ++run;
     session.set({ scene: 'story', started: true });
+    narrator.warm();                                  // (the film's, the HQ's and the clearance's recordings)
     window.focus();                                   // (Escape skips: the keyboard is the shell's for now)
     await veil.cover(0.45);
     if (!alive(id)) return;
@@ -128,6 +129,7 @@ export function createFlow({ session, frames, audio, score, veil, narrator, brie
   // ---------------------------------------------------------------- Scene 03: the Satellite HQ
   async function playBriefing(id) {
     session.set({ scene: 'briefing' });
+    narrator.warm();
     frames.under('lesson', true);
     chrome({ skip: true, sound: true });
     window.focus();

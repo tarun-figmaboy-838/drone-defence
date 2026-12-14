@@ -2,7 +2,7 @@
 
 Every result below comes from a test that was actually run on the final code on 14 December 2026 (re-run after the user's last changes). Each test is
 a script in `tools/qa/`. It opens the game in a real browser, taps with a real mouse pointer, and writes what it
-measured to `docs/qa/*.json`, with screenshots beside it. Anything that was not tested is listed in section 12.
+measured to `docs/qa/*.json` (the screenshots a run takes are written beside it, but not kept in the repository). Anything that was not tested is listed in section 12.
 
 To repeat a test: `python3 tools/serve.py`, then `python3 tools/qa/<name>.py`.
 
@@ -29,6 +29,7 @@ To repeat a test: `python3 tools/serve.py`, then `python3 tools/qa/<name>.py`.
 | One session: sound, pause, relaunch, hidden page, game over, new mission, the gate, reduced motion | `session_flow.py` | Pass, 32 of 32 checks |
 | Narration bar: one line, centred; the Warden's line with portrait and name | `narration_bar.py` | Pass at four window sizes |
 | The eight recorded story, HQ and clearance lines play in their scenes | `narrator_voice.py` | Pass in Chromium, WebKit and Firefox |
+| The same, on a first visit over a slow line (no cache, every request 1.5 s) | `QA_SLOW=1.5 narrator_voice.py` | All eight play (before the fix: one of eight) |
 | Story film, every frame scanned for a dark square | scratch scan, see section 6 | Pass (2 frames flagged, both a drone flying past the camera) |
 | Six screen sizes | `responsive.py` | Pass |
 | WebKit and Firefox, the whole way through | `webkit_smoke.py` | Pass in both, with console warnings (section 9) |
@@ -172,6 +173,10 @@ plays to its end, and that the sound is still running afterwards. Pass in Chromi
 listens to nothing by ear; it reads what the page plays. The co-pilot's seven lines show their words as they are
 said (word times from the recording), and so does the Warden's (recorded locally with Kokoro, with the game's own
 Warden voice recipe). The three drone kinds do not speak in the story: they arrive with their own movement and sounds.
+Run again with `QA_SLOW=1.5` (Chromium: nothing kept in the browser's cache, and every request after Play takes
+1.5 s to answer), all eight are said. The same run on the code before the fix said one of eight. Its verdict is
+FAIL only for six lesson pictures and clips that the test itself cut off when it jumped past the lesson to the
+clearance (net::ERR_ABORTED).
 
 **Story film frame scan.** The black square the user saw behind the Warden was a NaN in the bloom pass (fixed
 earlier). A scan renders every frame of the 45 s film at 60 frames a second and 2× pixel density and looks for a
@@ -182,7 +187,7 @@ The scan is a scratch script and is not kept in `tools/qa/`.
 ## 7. Screen sizes
 
 `responsive.py` checks, at the HQ, in the lesson, the clearance and the game, that no control or text is cut
-off by the window. Screenshots: `docs/qa/responsive-*.jpg`.
+off by the window.
 
 | Window | Cut off | Errors | Game frame rate |
 |---|---|---|---|
@@ -261,6 +266,7 @@ server, the browser asked for nothing else.
 | Grammar (asked for by the user): story line 4 switched to the present tense; a lesson caption that continues a sentence began with a capital | "They blasted … and turned …"; "we can subtract ∠2 from both sides." The new story recording plays in its scene (voice test); the lesson finds its recording for the corrected text (checked in the page) |
 | The live site played the old story recordings under the new words (reported by the user) | The new recordings kept the old file names, and the site lets a browser keep an asset for a day, so a browser that had played the old film kept its old copies. Every clip's address now carries a fingerprint of the recording (`story01.m4a?v=3481451e`, made by `tools/i18n/build_locales.py`): a changed recording gets a new address. The voice test passes with it in Chromium |
 | Skipping at the HQ in the very moment one line ended could let the next line begin; a new HQ scene started straight after a cancelled one could be tidied away by the old one | Each HQ scene now checks it is still the current one before it says a line or tidies up |
+| Some story and HQ lines were shown without their voice (reported by the user) | A line waits 0.9 s for its recording, and each recording was asked for only when its line began: on a first visit, with the film's 3D models loading at the same time, a recording could miss that wait and the line was shown silent. The shell's eight recordings (272 KB) are now asked for as the story or the HQ begins; a recording that fails to arrive is asked for again the next time, and a paused sound is woken for its line. On a slow line (1.5 s per request) the voice test passes with all eight, where the old code said one |
 
 Four faults were in the tests, not in the game, and were corrected: the voice test compared Firefox's
 recordings with their listed length (Firefox decodes them 0.1 s longer); the slow-network test waited for the page's load event, which also waits for the story film (it reported 21 s where the player waits 12 s); the

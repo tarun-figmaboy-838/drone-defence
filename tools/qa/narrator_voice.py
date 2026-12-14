@@ -3,12 +3,16 @@ lines and the clearance's message must each be said by their recording (assets/V
 scene where they belong. Every sound the page starts is recorded (an init script wraps
 AudioBufferSourceNode.start), the real flow is played (Play -> story -> HQ, then the clearance), and the
 recordings are looked for by their length.
+QA_SLOW=<seconds> (Chromium): the browser keeps nothing in its cache, and from the tap on Play every request takes
+that long to answer: a first visit on a slow line, when each recording must come in before its line is said.
 Usage: narrator_voice.py [chromium|webkit|firefox]"""
-import json, sys, time
+import json, os, sys, time
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent))
 from harness import BASE, ROOT, Log, browser, page, wait_for, save, tap
 
 engine = sys.argv[1] if len(sys.argv) > 1 else 'chromium'
+SLOW = float(os.environ.get('QA_SLOW') or 0)
+if SLOW and engine != 'chromium': sys.exit('QA_SLOW needs chromium')
 LINES = json.loads((ROOT / 'assets' / 'VO' / 'en' / 'story' / 'manifest.json').read_text())['lines']
 SCENE = "window.DroneDefense && window.DroneDefense.session.scene"
 SPY = """(() => {
@@ -49,6 +53,11 @@ with browser(engine) as b:
     pg.add_init_script(SPY)
     log = Log(pg)
     out = {'browser': engine, 'lines': {}, 'problems': []}
+    if SLOW:
+        out['slowSeconds'] = SLOW
+        cdp = pg.context.new_cdp_session(pg)
+        cdp.send('Network.enable')
+        cdp.send('Network.setCacheDisabled', {'cacheDisabled': True})
     pg.goto(f'{BASE}/index.html?dev=1')
     wait_for(pg, f"{SCENE} === 'front'", timeout=40)
     lesson = pg.frame_locator('iframe[data-part="lesson"]')
@@ -58,6 +67,7 @@ with browser(engine) as b:
     REF.update(pg.evaluate(DECODED, [*LINES]))
     out['decodedSeconds'] = dict(REF)
     if any(v is None for v in REF.values()): out['problems'].append(f"recordings this browser could not decode: {[k for k, v in REF.items() if v is None]}")
+    if SLOW: cdp.send('Network.emulateNetworkConditions', {'offline': False, 'latency': SLOW * 1000, 'downloadThroughput': -1, 'uploadThroughput': -1})
     tap(pg, '#play', frame=lesson)                       # the one tap that unlocks the sound
     wait_for(pg, f"{SCENE} === 'story'", timeout=10)
     wait_for(pg, f"{SCENE} === 'briefing'", timeout=60)  # the film, to its end
@@ -79,6 +89,6 @@ with browser(engine) as b:
     out['voiceFiles'] = sorted({u.split('?')[0].split('/')[-1]: s for u, s in log.requests if '/VO/en/story/' in u and u.split('?')[0].endswith('.m4a')}.items())
     if any(s != 200 for _, s in out['voiceFiles']) or len(out['voiceFiles']) != len(LINES): out['problems'].append(f"voice files asked for: {out['voiceFiles']}")
     out.update(log.report())
-    save(f'narrator-voice-{engine}.json', out)
+    save(f"narrator-voice-{engine}{'-slow' if SLOW else ''}.json", out)
     print({k: v for k, v in out.items() if k not in ('lines', 'clipsListed', 'decodedSeconds')})
     print('PASS' if not out['problems'] and log.clean() else 'FAIL')

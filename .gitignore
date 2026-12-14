@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .vercel
+# test screenshots: made again by every run of tools/qa/*.py, not kept
+docs/qa/*.jpg
