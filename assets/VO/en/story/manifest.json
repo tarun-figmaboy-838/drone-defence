@@ -1,0 +1,122 @@
+{
+ "files": [
+  "clrMessage",
+  "hqObjective",
+  "story01",
+  "story02",
+  "story03",
+  "story04"
+ ],
+ "lines": {
+  "story01": {
+   "key": "story01",
+   "text": "Far out in space, the worlds of our galaxy lived in peace.",
+   "seconds": 4.57,
+   "words": [
+    0.397,
+    0.611,
+    0.79,
+    0.921,
+    1.707,
+    1.838,
+    2.219,
+    2.29,
+    2.421,
+    3.064,
+    3.373,
+    3.516
+   ]
+  },
+  "story02": {
+   "key": "story02",
+   "text": "Then a strange signal came out of the dark.",
+   "seconds": 3.05,
+   "words": [
+    0.373,
+    0.564,
+    0.671,
+    1.147,
+    1.588,
+    1.79,
+    1.909,
+    1.98,
+    2.064
+   ]
+  },
+  "story03": {
+   "key": "story03",
+   "text": "Virus drones! They are taking our worlds, one by one.",
+   "seconds": 4.1,
+   "words": [
+    0.397,
+    0.754,
+    1.54,
+    1.647,
+    1.73,
+    2.028,
+    2.159,
+    2.659,
+    2.897,
+    3.1
+   ]
+  },
+  "story04": {
+   "key": "story04",
+   "text": "Their leader, the Warden, has sent its signal to our Satellite HQ.",
+   "seconds": 5.0,
+   "words": [
+    0.35,
+    0.54,
+    1.064,
+    1.183,
+    1.969,
+    2.135,
+    2.338,
+    2.504,
+    2.933,
+    3.052,
+    3.195,
+    3.707
+   ]
+  },
+  "hqObjective": {
+   "key": "hqObjective",
+   "text": "To defeat these drones, we need accurate targeting. Understanding angles will help us aim our shots correctly.",
+   "seconds": 7.62,
+   "words": [
+    0.35,
+    0.445,
+    0.85,
+    1.088,
+    1.969,
+    2.111,
+    2.385,
+    2.802,
+    3.933,
+    4.719,
+    5.183,
+    5.35,
+    5.552,
+    5.707,
+    5.909,
+    6.052,
+    6.421
+   ]
+  },
+  "clrMessage": {
+   "key": "clrMessage",
+   "text": "Training complete. Your spacecraft is cleared for launch.",
+   "seconds": 3.91,
+   "words": [
+    0.35,
+    0.73,
+    1.469,
+    1.611,
+    2.254,
+    2.397,
+    2.707,
+    2.826
+   ]
+  }
+ }
+}

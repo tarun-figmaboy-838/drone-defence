@@ -155,7 +155,7 @@ export async function createFilm(canvas) {
       uniform float uK;
       varying vec3 vN; varying vec3 vW;
       void main() {
-        float f = 1.0 - abs(dot(normalize(vN), normalize(cameraPosition - vW)));
+        float f = clamp(1.0 - abs(dot(normalize(vN), normalize(cameraPosition - vW))), 0.0, 1.0);   // (never below 0: see corruption.js)
         float shell = pow(f, 1.7);
         gl_FragColor = vec4(vec3(2.4, 0.42, 0.2) * shell * uK, 1.0);
       }`,

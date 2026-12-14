@@ -1,0 +1,112 @@
+{
+ "browser": "chromium",
+ "lines": {
+  "story01": {
+   "text": "Far out in space, the worlds of our galaxy lived in peace.",
+   "seconds": 4.57,
+   "played": true,
+   "inScene": "story",
+   "wordTimes": true
+  },
+  "story02": {
+   "text": "Then a strange signal came out of the dark.",
+   "seconds": 3.05,
+   "played": true,
+   "inScene": "story",
+   "wordTimes": true
+  },
+  "story03": {
+   "text": "Virus drones! They are taking our worlds, one by one.",
+   "seconds": 4.1,
+   "played": true,
+   "inScene": "story",
+   "wordTimes": true
+  },
+  "story04": {
+   "text": "Their leader, the Warden, has sent its signal to our Satellite HQ.",
+   "seconds": 5.0,
+   "played": true,
+   "inScene": "story",
+   "wordTimes": true
+  },
+  "hqObjective": {
+   "text": "To defeat these drones, we need accurate targeting. Understanding angles will help us aim our shots correctly.",
+   "seconds": 7.62,
+   "played": true,
+   "inScene": "briefing",
+   "wordTimes": true
+  },
+  "clrMessage": {
+   "text": "Training complete. Your spacecraft is cleared for launch.",
+   "seconds": 3.91,
+   "played": true,
+   "inScene": "clearance",
+   "wordTimes": true
+  }
+ },
+ "problems": [],
+ "clipsListed": {
+  "story01": {
+   "seconds": 4.57,
+   "words": 12,
+   "textWords": 12
+  },
+  "story02": {
+   "seconds": 3.05,
+   "words": 9,
+   "textWords": 9
+  },
+  "story03": {
+   "seconds": 4.1,
+   "words": 10,
+   "textWords": 10
+  },
+  "story04": {
+   "seconds": 5,
+   "words": 12,
+   "textWords": 12
+  },
+  "hqObjective": {
+   "seconds": 7.62,
+   "words": 17,
+   "textWords": 17
+  },
+  "clrMessage": {
+   "seconds": 3.91,
+   "words": 8,
+   "textWords": 8
+  }
+ },
+ "audioAfterBriefing": "running",
+ "voiceFiles": [
+  [
+   "clrMessage.m4a",
+   200
+  ],
+  [
+   "hqObjective.m4a",
+   200
+  ],
+  [
+   "story01.m4a",
+   200
+  ],
+  [
+   "story02.m4a",
+   200
+  ],
+  [
+   "story03.m4a",
+   200
+  ],
+  [
+   "story04.m4a",
+   200
+  ]
+ ],
+ "errors": [],
+ "warnings": [],
+ "failed": [],
+ "external": [],
+ "requests": 545
+}

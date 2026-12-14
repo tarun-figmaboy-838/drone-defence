@@ -58,20 +58,23 @@ export function createCorruption({ position, radius, seeds }) {
         if (m <= 0.002) discard;
         // the cracks: the fine lines where a slow noise crosses zero, large ones and small ones off them
         float n1 = snoise(d * 3.4 + 7.0), n2 = snoise(d * 8.5 - 3.0);
-        float big = pow(1.0 - abs(n1), 34.0);
-        float small = pow(1.0 - abs(n2), 26.0) * 0.4;
+        // (max(.., 0.0) everywhere a power is taken: the noise runs a hair past 1 and a normal a hair past the
+        // view, and the power of a negative number is no number at all: one such pixel, spread by the bloom,
+        // is a black square over the world)
+        float big = pow(max(1.0 - abs(n1), 0.0), 34.0);
+        float small = pow(max(1.0 - abs(n2), 0.0), 26.0) * 0.4;
         float veins = clamp(big + small, 0.0, 1.0);
         // the front, where the corruption is still spreading, burns brightest
         float front = smoothstep(0.0, 0.5, m) * (1.0 - smoothstep(0.5, 1.0, m));
         float pulse = 0.72 + 0.28 * sin(uTime * 2.6 + n1 * 5.0);
         vec3 v = normalize(cameraPosition - vWorld);
-        float rim = pow(1.0 - max(dot(normalize(vNormalW), v), 0.0), 2.6);
+        float rim = pow(clamp(1.0 - dot(normalize(vNormalW), v), 0.0, 1.0), 2.6);
         float alpha = m * (0.4 + 0.3 * veins);
         vec3 ground = vec3(0.13, 0.008, 0.02) * alpha;                       // the darkened, crimson ground
         vec3 glow = vec3(1.9, 0.15, 0.04) * veins * m * pulse                // the cracks (bright enough to bloom)
           + vec3(1.5, 0.3, 0.06) * front * 0.4
           + vec3(0.7, 0.03, 0.03) * rim * m * 0.55;                           // a red haze round its outline
-        gl_FragColor = vec4(ground + glow, alpha);
+        gl_FragColor = max(vec4(ground + glow, alpha), vec4(0.0));
       }`,
   });
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.012, 96, 64), material);
