@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three/build/three.module.min.js';
+const tr = (s) => (window.I18n ? window.I18n.tr(s) : s);   // the player's language (js/i18n.js); in English exactly as written
 
 const $ = (id) => document.getElementById(id);
 
@@ -52,7 +53,7 @@ export class Director {
       return;
     }
     if (s.text) {
-      this.textEl.textContent = s.text;
+      this.textEl.textContent = tr(s.text);
       this.box.classList.remove('show');
       void this.box.offsetWidth;
       this.box.classList.add('show');

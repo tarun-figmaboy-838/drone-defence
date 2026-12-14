@@ -13,7 +13,12 @@ import { createScene } from './engine/scene.js';
 import { CHAPTERS, STEPS } from './lesson/steps.js';
 import { playIntro, loadIntro, introReady } from './intro/intro.js';
 
-const GAME_URL = 'https://zathura-teal.vercel.app';
+// Inside the mission (js/bridge.js) the shell plays the lesson as its second part: it starts the lesson, is told
+// which step is on screen and when the recall is done, and brings the mission clearance and the game itself.
+// On its own (?solo) the lesson is as it was, and its last button opens the game's own page.
+const M = window.Mission || { embedded: false };
+const inMission = !!M.embedded;
+const GAME_URL = 'game.html?solo';
 const CANCEL = Symbol('cancel');
 const $ = (id) => document.getElementById(id);
 
@@ -143,17 +148,19 @@ function updateNext() {
   const s = STEPS[cur];
   const locked = !!s.gate && !memory[cur].done;
   els.next.setAttribute('aria-disabled', String(locked));
-  els.next.title = locked ? (s.lockHint || 'Answer the question to go on.') : '';
+  els.next.title = locked ? I18n.tr(s.lockHint || 'Answer the question to go on.') : '';
   const ready = !!token?.ready && !locked;
   els.nextWrap.classList.toggle('ready', ready);
   // a step can keep its Next out of sight until it is done (the recall's Launch mission): then it arrives
   const waiting = !!s.nextAfter && !memory[cur].done;
-  const hide = s.next === null || waiting;
+  const hide = s.next === null || waiting || (inMission && !!s.launch);
+  // the last step is done (its closing line has been said): the mission's clearance may begin
+  if (inMission && s.launch && memory[cur].done && token?.ready && !token.told) { token.told = true; M.event('lessonComplete', { step: cur }); }
   if (!hide && els.nextWrap.classList.contains('gone') && s.nextAfter) {
     els.nextWrap.classList.remove('arrive'); void els.nextWrap.offsetWidth; els.nextWrap.classList.add('arrive');
   }
   els.nextWrap.classList.toggle('gone', hide);
-  els.next.querySelector('.lbl').textContent = s.next || 'Next';
+  els.next.querySelector('.lbl').textContent = s.next ? I18n.tr(s.next) : T('btnNext');
   els.back.classList.toggle('gone', cur === 0);
 }
 
@@ -400,7 +407,7 @@ function makeCtx(i, tk) {
     // place (el: a .nametag a step keeps under a panel)
     stamp(text, el = null) {
       const box = el || els.tag;
-      const show = () => { box.textContent = text; box.classList.add('is-on'); };
+      const show = () => { box.textContent = I18n.tr(text); box.classList.add('is-on'); };
       if (el) show();
       else { roomBelow(); under(show); }
       ghost(box);
@@ -448,7 +455,7 @@ function makeCtx(i, tk) {
         let wrong = 0;
         const btns = options.map((v) => {
           const b = h('<button type="button" class="pill ans"><span class="v"></span></button>');
-          b.querySelector('.v').innerHTML = angles(esc(fmt(v)));
+          b.querySelector('.v').innerHTML = angles(esc(I18n.tr(fmt(v))));
           if (fmt(v).length > 16) b.classList.add('ans--long');   // a sentence: on phones its text takes two lines
           b.dataset.v = String(v);
           b.addEventListener('click', () => {
@@ -574,6 +581,7 @@ async function go(i, { dir = 1 } = {}) {
   const first = cur === -1;
   cur = i;
   syncDev(i);
+  if (inMission) M.event('step', { index: i, id: STEPS[i].id, total: STEPS.length, chapter: STEPS[i].ch });
   maxCh = Math.max(maxCh, STEPS[i].ch);
   dialogue.clear();
   $('narration').classList.toggle('quiet', !!STEPS[i].quiet);
@@ -623,8 +631,9 @@ function next() {
   if (cur < STEPS.length - 1) { sound.tap(); go(cur + 1, { dir: 1 }); }
 }
 
-// the last step's Next opens the game
+// the last step's Next opens the game (inside the mission: it asks the shell for the clearance at once)
 function launch() {
+  if (inMission) { M.event('launchRequest', { step: cur }); return; }
   sound.launch();
   burstAt(els.next, { count: 28, spread: 220 });
   const flash = h('<div class="flash-screen"></div>');
@@ -636,12 +645,17 @@ function back() { if (cur > 0) { sound.tap(); go(cur - 1, { dir: -1 }); } }
 
 els.next.addEventListener('click', next);
 els.back.addEventListener('click', back);
-els.mute.addEventListener('click', () => {
-  sound.muted = !sound.muted;
+function setMuted(on) {
+  sound.muted = !!on;
   els.mute.setAttribute('aria-pressed', String(!sound.muted));
-  els.mute.setAttribute('aria-label', sound.muted ? 'Sound off' : 'Sound on');
+  els.mute.setAttribute('aria-label', T(sound.muted ? 'soundOff' : 'soundOn'));
   if (sound.muted) dialogue.hush();
+}
+els.mute.addEventListener('click', () => {
+  setMuted(!sound.muted);
+  if (inMission) M.event('muted', sound.muted);          // the whole mission keeps it (the story, the game)
 });
+if (inMission && M.session?.muted) setMuted(true);
 
 // only the tab in front talks: a lesson left open in another tab pauses its voice, and picks up where it was
 document.addEventListener('visibilitychange', () => {
@@ -664,8 +678,12 @@ const scene = createScene($('room-pic'));
 // start once the fonts used on the figures are ready (or after a short wait)
 const params = new URLSearchParams(location.search);
 const dev = params.get('dev') === '1';
-const start = Math.max(0, Math.min(STEPS.length - 1, Number(params.get('step')) || 0));
-maxCh = STEPS[start].ch;
+let startAt = Math.max(0, Math.min(STEPS.length - 1, Number(params.get('step')) || 0));
+maxCh = STEPS[startAt].ch;
+// when the student last touched the lesson (the mission's clearance never cuts in on a tap)
+let lastTouch = 0;
+window.addEventListener('pointerdown', () => { lastTouch = performance.now(); }, { passive: true });
+window.addEventListener('keydown', () => { lastTouch = performance.now(); }, { passive: true });
 const fonts = ['400 20px "Lilita One"', '600 18px "Fredoka"', '400 18px "Noto Sans Math"'];
 const fontsIn = Promise.race([Promise.all(fonts.map((f) => document.fonts?.load(f, '∠1°−'))), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
 const ready = Promise.race([Promise.all([fontsIn, scene.loaded]), new Promise((r) => setTimeout(r, 4000))]);
@@ -682,9 +700,93 @@ function projectorIn() {
     { duration: 900, easing: 'cubic-bezier(.22, 1, .36, 1)' });
 }
 function begin({ film = false } = {}) {
-  ready.finally(() => { document.body.classList.add('is-on'); if (!film) projectorIn(); go(start); });
+  ready.finally(() => { document.body.classList.add('is-on'); if (!film) projectorIn(); go(startAt); });
 }
-if (params.has('step') || dev) { banner.remove(); openVoice(); begin(); }
+// the way in from the banner: the intro film, then the lesson (what the Play button does)
+async function startFromBanner() {
+  if (banner.classList.contains('is-going')) return;
+  banner.classList.add('is-going');
+  sound.unlock();                                      // inside the tap: lets the voice play in every browser
+  warm();
+  sound.tap();
+  const noFilm = () => {                               // straight into the lesson
+    openVoice();
+    begin();
+    banner.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = () => banner.remove();
+  };
+  if (reduced()) { noFilm(); return; }
+  // a slow connection: the film waits for its pictures (and the hall's), a ring turning round the play
+  // button; if they do not come within 5 s the lesson starts without the film (the film is only the way in:
+  // a long wait for it would be the worst start)
+  let ok = await Promise.race([introReady(), new Promise((r) => setTimeout(() => r(null), 150))]);
+  if (ok === null) {
+    banner.classList.add('is-waiting');
+    $('play').setAttribute('aria-busy', 'true');
+    ok = (await Promise.all([introReady(5000), Promise.race([scene.loaded, new Promise((r) => setTimeout(r, 5000))])]))[0];
+    banner.classList.remove('is-waiting');
+    $('play').removeAttribute('aria-busy');
+  }
+  if (!ok) { noFilm(); return; }
+  loadIntro();
+  $('play').animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.6)', opacity: 0 }], { duration: 350, easing: 'ease-in', fill: 'forwards' });
+  if (inMission) M.event('film', { on: true });
+  playIntro({ banner, sound }).then(() => { if (inMission) M.event('film', { on: false }); begin({ film: true }); });
+}
+
+if (M.leaving) { /* on its way to the mission's own page (js/bridge.js): nothing starts here */ }
+else if (inMission) {
+  // the shell starts the lesson (the mission's Play was tapped long ago; the story has been told). The banner
+  // waits behind the story's last scene, so the film starts from the very picture the player is looking at.
+  // opts.film === false (a jump from the dev panel, or reduced motion): straight to a step (opts.step)
+  Promise.all([...banner.querySelectorAll('img')].map((i) => i.decode().catch(() => {})))
+    .then(() => introReady(60000)).then(() => openVoice());
+  ready.finally(() => M.ready());                      // the hall's picture and the fonts are in
+  M.onBegin((opts = {}) => {
+    sound.unlock();
+    warm();
+    if (opts.film === false || opts.step != null) {
+      if (opts.step != null) { startAt = Math.max(0, Math.min(STEPS.length - 1, Number(opts.step) || 0)); maxCh = STEPS[startAt].ch; }
+      banner.remove(); openVoice(); begin();
+    } else startFromBanner();
+  });
+  M.onCommand((name, args) => {
+    if (name === 'muted') setMuted(args);
+    // nothing is being said and the student has not touched the lesson for a moment (the clearance waits for this)
+    else if (name === 'idle') return !dialogue.cur && !dialogue.queue.length && performance.now() - lastTouch > (args || 0);
+    else if (name === 'hush') dialogue.hush();
+    // the mission's clearance is over the lesson now: the step stops where it is (no more hints, no more voice)
+    else if (name === 'freeze') {
+      if (token) { token.dead = true; token.cleanups.forEach((f) => f()); }
+      dialogue.clear(); vo.stop();
+      document.documentElement.classList.add('is-cleared');   // the hologram and the buttons fade: the hall and its projector stay (css/lesson/embed.css)
+    }
+    else if (name === 'arm') banner.classList.add('is-armed');   // the banner without its title and Play (a dev jump past the front page)
+    else if (name === 'unlocked') { sound.unlock(); warm(); }   // the shell's sound came on after the lesson began (a dev jump)
+    // the cards collected in the recall, as the screen shows them (the mission's clearance lists them)
+    else if (name === 'concepts') return [...document.querySelectorAll('.recall .rcard b')].map((b) => b.textContent).filter(Boolean);
+    else if (name === 'goto') { document.documentElement.classList.remove('is-cleared'); go(Math.max(0, Math.min(STEPS.length - 1, Number(args) || 0))); }
+    return undefined;
+  });
+  M.onDispose(() => { if (token) { token.dead = true; token.cleanups.forEach((f) => f()); } dialogue.clear(); vo.stop(); });
+  // the lesson's banner is the mission's front page: its Play starts the mission (the story first), not the
+  // lesson. Inside the tap the shell unlocks the one audio context every part plays through (M.play)
+  const arm = () => {
+    if (banner.classList.contains('is-loading') || banner.classList.contains('is-armed')) return;
+    banner.classList.add('is-armed');                  // the title and the button go (css/lesson/embed.css)
+    M.play();
+    sound.unlock();
+    warm();
+    sound.tap();
+  };
+  $('play').addEventListener('click', arm);
+  const onKey = (e) => {
+    if (!banner.isConnected || banner.classList.contains('is-armed')) { window.removeEventListener('keydown', onKey, true); return; }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); arm(); }
+  };
+  window.addEventListener('keydown', onKey, true);
+  window.startReady?.();
+}
+else if (params.has('step') || dev) { banner.remove(); openVoice(); begin(); }
 else {
   // the intro's pictures load once the start screen's are in; then the voice's lines
   Promise.all([...banner.querySelectorAll('img')].map((i) => i.decode().catch(() => {})))
@@ -695,33 +797,9 @@ else {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); window.removeEventListener('keydown', onKey, true); $('play').click(); }
   };
   window.addEventListener('keydown', onKey, true);
-  $('play').addEventListener('click', async () => {
-    if (banner.classList.contains('is-going') || banner.classList.contains('is-loading')) return;
-    banner.classList.add('is-going');
-    sound.unlock();                                      // inside the tap: lets the voice play in every browser
-    warm();
-    sound.tap();
-    const noFilm = () => {                               // straight into the lesson
-      openVoice();
-      begin();
-      banner.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).onfinish = () => banner.remove();
-    };
-    if (reduced()) { noFilm(); return; }
-    // a slow connection: the film waits for its pictures (and the hall's), a ring turning round the play
-    // button; if they do not come within 5 s the lesson starts without the film (the film is only the way in:
-    // a long wait for it would be the worst start)
-    let ok = await Promise.race([introReady(), new Promise((r) => setTimeout(() => r(null), 150))]);
-    if (ok === null) {
-      banner.classList.add('is-waiting');
-      $('play').setAttribute('aria-busy', 'true');
-      ok = (await Promise.all([introReady(5000), Promise.race([scene.loaded, new Promise((r) => setTimeout(r, 5000))])]))[0];
-      banner.classList.remove('is-waiting');
-      $('play').removeAttribute('aria-busy');
-    }
-    if (!ok) { noFilm(); return; }
-    loadIntro();
-    $('play').animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.6)', opacity: 0 }], { duration: 350, easing: 'ease-in', fill: 'forwards' });
-    playIntro({ banner, sound }).then(() => begin({ film: true }));
+  $('play').addEventListener('click', () => {
+    if (banner.classList.contains('is-loading')) return;
+    startFromBanner();
   });
   window.startReady?.();                               // Play works now: the start screen can show it
 }
@@ -746,7 +824,7 @@ if (dev) {
     q.set('step', String(i));
     history.replaceState(null, '', `?${q}`);
   };
-  syncDev(start);
+  syncDev(startAt);
   document.body.appendChild(panel);
 }
 

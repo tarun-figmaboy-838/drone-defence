@@ -1,0 +1,313 @@
+{
+ "stages": {
+  "frontInteractiveSeconds": 0.09,
+  "storyReadySeconds": 0.31,
+  "storyFilm": {
+   "ratio": 1,
+   "fps": 60.1,
+   "worstMs": 35,
+   "changes": 0,
+   "frames": 1960,
+   "t": 32.647,
+   "calls": 1,
+   "triangles": 1
+  },
+  "framesDuringLesson": [
+   "lesson"
+  ],
+  "bytes": {
+   "front": {
+    "files": 106,
+    "bytes": 2923733,
+    "kinds": {
+     "html": 17259,
+     "css": 215976,
+     "js": 1498229,
+     "woff2": 93436,
+     "webp": 1071616,
+     "json": 27217
+    }
+   },
+   "story + HQ alert": {
+    "files": 140,
+    "bytes": 4396885,
+    "kinds": {
+     "m4a": 4336459,
+     "png": 60426
+    }
+   },
+   "game (clearance -> play)": {
+    "files": 226,
+    "bytes": 6237564,
+    "kinds": {
+     "js": 23696,
+     "webp": 54086,
+     "woff2": 133508,
+     "json": 11189,
+     "m4a": 5954659,
+     "png": 60426
+    }
+   }
+  },
+  "memory": {
+   "front": {
+    "jsHeapMB": 6.7,
+    "nodes": 604,
+    "listeners": 47,
+    "documents": 4
+   },
+   "story": {
+    "jsHeapMB": 9.8,
+    "nodes": 614,
+    "listeners": 130,
+    "documents": 4
+   },
+   "lesson": {
+    "jsHeapMB": 4.0,
+    "nodes": 635,
+    "listeners": 92,
+    "documents": 3
+   },
+   "game": {
+    "jsHeapMB": 17.6,
+    "nodes": 984,
+    "listeners": 138,
+    "documents": 2
+   }
+  },
+  "log": {
+   "errors": [],
+   "warnings": [],
+   "failed": [],
+   "external": [],
+   "requests": 246
+  },
+  "gamePlay": {
+   "ratio": 1,
+   "fps": 60,
+   "worstMs": 55,
+   "changes": 0,
+   "frames": 2280,
+   "mode": "play",
+   "level": 0,
+   "calls": 1,
+   "triangles": 1
+  },
+  "webglCanvasesInGame": 1,
+  "gamePlayCpu4x": {
+   "ratio": 1,
+   "fps": 60.1,
+   "worstMs": 55,
+   "changes": 0,
+   "frames": 3140,
+   "mode": "play",
+   "level": 0,
+   "calls": 1,
+   "triangles": 1
+  },
+  "gamePlayCpu6x": {
+   "ratio": 1,
+   "fps": 55.7,
+   "worstMs": 199,
+   "changes": 0,
+   "frames": 3968,
+   "mode": "play",
+   "level": 0,
+   "calls": 1,
+   "triangles": 1
+  },
+  "gamePlayAfterThrottle": {
+   "ratio": 1,
+   "fps": 60,
+   "worstMs": 199,
+   "changes": 0,
+   "frames": 4558,
+   "mode": "play",
+   "level": 0,
+   "calls": 1,
+   "triangles": 1
+  },
+  "gameLog": {
+   "errors": [],
+   "warnings": [],
+   "failed": [],
+   "external": [],
+   "requests": 389
+  }
+ },
+ "memory": {
+  "cycles": [
+   {
+    "cycle": 1,
+    "inGame": {
+     "jsHeapMB": 18.5,
+     "nodes": 984,
+     "listeners": 130,
+     "documents": 2
+    },
+    "gameFps": 60.1,
+    "backAtFront": {
+     "jsHeapMB": 8.3,
+     "nodes": 953,
+     "listeners": 86,
+     "documents": 5
+    },
+    "frames": [
+     "lesson",
+     "story"
+    ],
+    "iframes": 2,
+    "shellSounds": 0,
+    "audioOutputs": [
+     "shell"
+    ]
+   },
+   {
+    "cycle": 2,
+    "inGame": {
+     "jsHeapMB": 18.5,
+     "nodes": 984,
+     "listeners": 130,
+     "documents": 2
+    },
+    "gameFps": 60,
+    "backAtFront": {
+     "jsHeapMB": 8.3,
+     "nodes": 953,
+     "listeners": 86,
+     "documents": 5
+    },
+    "frames": [
+     "lesson",
+     "story"
+    ],
+    "iframes": 2,
+    "shellSounds": 0,
+    "audioOutputs": [
+     "shell"
+    ]
+   },
+   {
+    "cycle": 3,
+    "inGame": {
+     "jsHeapMB": 18.5,
+     "nodes": 984,
+     "listeners": 132,
+     "documents": 2
+    },
+    "gameFps": 60.1,
+    "backAtFront": {
+     "jsHeapMB": 8.3,
+     "nodes": 953,
+     "listeners": 86,
+     "documents": 5
+    },
+    "frames": [
+     "lesson",
+     "story"
+    ],
+    "iframes": 2,
+    "shellSounds": 0,
+    "audioOutputs": [
+     "shell"
+    ]
+   },
+   {
+    "cycle": 4,
+    "inGame": {
+     "jsHeapMB": 18.7,
+     "nodes": 984,
+     "listeners": 130,
+     "documents": 2
+    },
+    "gameFps": 60.1,
+    "backAtFront": {
+     "jsHeapMB": 8.3,
+     "nodes": 953,
+     "listeners": 86,
+     "documents": 5
+    },
+    "frames": [
+     "lesson",
+     "story"
+    ],
+    "iframes": 2,
+    "shellSounds": 0,
+    "audioOutputs": [
+     "shell"
+    ]
+   }
+  ],
+  "log": {
+   "errors": [],
+   "warnings": [],
+   "failed": [],
+   "external": [],
+   "requests": 1765
+  }
+ },
+ "networkBeforeFilmWasDeferred": {
+  "Slow 4G (1.6 Mbps, 562 ms)": {
+   "playCanBeTappedSeconds": 21.1,
+   "bytesUntilThen": 2923733,
+   "storyReadySeconds": 21.2,
+   "log": {
+    "errors": [],
+    "warnings": [],
+    "failed": [],
+    "external": []
+   }
+  },
+  "Slow 3G (400 kbps, 2000 ms)": {
+   "playCanBeTappedSeconds": 76.0,
+   "bytesUntilThen": 2923733,
+   "storyReadySeconds": 76.1,
+   "log": {
+    "errors": [],
+    "warnings": [],
+    "failed": [],
+    "external": []
+   }
+  }
+ },
+ "network": {
+  "Slow 4G (1.6 Mbps, 562 ms)": {
+   "playCanBeTappedSeconds": 12.3,
+   "bytesUntilThen": 1940735,
+   "storyReadySeconds": 21.3,
+   "log": {
+    "errors": [],
+    "warnings": [],
+    "failed": [],
+    "external": []
+   }
+  },
+  "Slow 3G (400 kbps, 2000 ms)": {
+   "playCanBeTappedSeconds": 41.1,
+   "bytesUntilThen": 1388690,
+   "storyReadySeconds": 76.2,
+   "log": {
+    "errors": [],
+    "warnings": [],
+    "failed": [],
+    "external": []
+   }
+  }
+ },
+ "quality": {
+  "start": 1.75,
+  "after30fps": 1.25,
+  "steps30": [
+   1.5,
+   1.25
+  ],
+  "after60fpsFor20s": 1.25,
+  "after60fpsFor60s": 1.75,
+  "applied": [
+   1.5,
+   1.25,
+   1.5,
+   1.75
+  ]
+ }
+}

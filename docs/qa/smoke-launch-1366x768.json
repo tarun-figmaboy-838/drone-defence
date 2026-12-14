@@ -1,0 +1,33 @@
+{
+ "errors": [],
+ "warnings": [],
+ "failed": [],
+ "external": [],
+ "requests": 387,
+ "scene": "game",
+ "frames": [
+  "game"
+ ],
+ "audio": "running",
+ "outputs": [
+  "shell",
+  "game"
+ ],
+ "stats": {
+  "ratio": 1,
+  "fps": 60.3,
+  "worstMs": 36,
+  "changes": 0,
+  "frames": 1264,
+  "mode": "play",
+  "level": 0,
+  "calls": 1,
+  "triangles": 1
+ },
+ "session": {
+  "scene": "game",
+  "lessonDone": true,
+  "launches": 1,
+  "gameMode": "play"
+ }
+}

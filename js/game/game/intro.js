@@ -42,6 +42,14 @@ const RISE = 1.35;          // camera leaves the cockpit and swings out to the r
 const EYE = new THREE.Vector3(0, 0.95, -2.3);
 const RELEASE_POS = new THREE.Vector3(16, 8, -20);
 const RELEASE_TARGET = new THREE.Vector3(0, 0.5, 5);
+// Inside the mission (js/game/main.js) the player comes from the lesson, not from the captain's seat: the
+// camera flies in on the station from far outside, the ship waiting on its pad, and settles on the release
+// shot; the release then goes on from there (no climb out of the cockpit)
+const APPROACH = 6.4;
+const APPROACH_FROM = new THREE.Vector3(-78, 62, -168);
+const APPROACH_MID = new THREE.Vector3(70, 44, -96);
+const APPROACH_TARGET = new THREE.Vector3(0, 7, 0);
+const APPROACH_LEAD = 0.8;    // the release's clock when the approach hands over (its klaxon sounds at once)
 const RCS_POINTS = [
   new THREE.Vector3(0, -0.7, -3.2), new THREE.Vector3(0, -0.8, 3.0),
   new THREE.Vector3(-4.2, -0.5, -0.5), new THREE.Vector3(4.2, -0.5, -0.5),
@@ -108,16 +116,40 @@ export class Intro {
     this.roll = 0;
     this.cues.clear();
     this.pose(0, 0, 0);
+    this.outside = false;
     // start in the captain's seat (also when relaunching straight from a menu)
     s.model.visible = false;
     this.shot(EYE, _t.set(0, EYE.y - 2.4, -40));
     this.fov = 62;
   }
 
-  start() {
+  // the mission: wait far outside the station, looking at it (instead of in the captain's seat)
+  wait() {
     if (this.phase !== 'docked') return;
-    this.phase = 'launch';
+    this.outside = true;
+    this.ship.model.visible = true;
+    this.shot(APPROACH_FROM, APPROACH_TARGET);
+    this.fov = this.farFov();
+  }
+
+  // the mission: fly in on the station, then the release (start) by itself
+  approach() {
+    if (this.phase !== 'docked') return;
+    this.wait();
+    this.phase = 'approach';
     this.t = 0;
+    this.fade = 1;                       // the view comes up from dark as the camera is already moving
+    this.skipping = false;
+    this.cues.clear();
+  }
+
+  farFov() { return 54 * (this.rig.camera.aspect < 1 ? 1.25 : 1); }
+
+  start() {
+    if (this.phase !== 'docked' && this.phase !== 'approach') return;
+    const lead = this.phase === 'approach' ? APPROACH_LEAD : 0;
+    this.phase = 'launch';
+    this.t = lead;
     this.speed = 0;
     this.stage = 'pad';
     this.crossT = 0;
@@ -135,6 +167,7 @@ export class Intro {
 
   // jump straight to the far side of the black hole
   skip() {
+    if (this.phase === 'approach') this.start();
     if (this.phase === 'launch') this.skipping = true;
   }
 
@@ -153,9 +186,33 @@ export class Intro {
   update(dt, time) {
     if (this.phase === 'done') return null;
     const s = this.ship;
+    if (this.phase === 'approach') {
+      // far outside, already moving, the view coming up from dark: a long curve round to the front of the
+      // station that slows onto the release shot (where the launch's own camera takes over)
+      const t = (this.t += dt);
+      this.padAmber.emissiveIntensity = this.amberBase * (0.55 + 0.45 * Math.sin(time * 2.2));
+      this.padRing.emissiveIntensity = this.ringBase * (0.7 + 0.3 * Math.sin(time * 1.4));
+      s.model.visible = true;
+      this.fade = 1 - clamp(t / 0.8, 0, 1);
+      const k = 1 - Math.pow(1 - clamp(t / APPROACH, 0, 1), 2.6), u = 1 - k;
+      _p.copy(APPROACH_FROM).multiplyScalar(u * u).addScaledVector(APPROACH_MID, 2 * u * k).addScaledVector(RELEASE_POS, k * k);
+      _t.copy(APPROACH_TARGET).lerp(RELEASE_TARGET, ease(k));
+      this.fov = lerp(this.farFov(), 46, ease(k));
+      this.shot(_p, _t);
+      if (t >= APPROACH) this.start();
+      return null;
+    }
     if (this.phase === 'docked') {
       this.padAmber.emissiveIntensity = this.amberBase * (0.55 + 0.45 * Math.sin(time * 2.2));
       this.padRing.emissiveIntensity = this.ringBase * (0.7 + 0.3 * Math.sin(time * 1.4));
+      if (this.outside) {
+        // the mission, waiting for its launch: far outside, a slow drift
+        s.model.visible = true;
+        _p.copy(APPROACH_FROM).add(_v.set(Math.sin(time * 0.13) * 2.4, Math.sin(time * 0.21) * 1.2, 0));
+        this.shot(_p, APPROACH_TARGET);
+        this.fov = this.farFov();
+        return null;
+      }
       // first-person from the captain's seat: the cockpit art frames the view and the 3D world
       // shows through its windshield; a gentle breathing head motion keeps it alive
       s.model.visible = false;
@@ -336,7 +393,7 @@ export class Intro {
     const pull = lens.dist / 16.8;
     const close = _w.set(8.5 * pull, 3.4 * pull, 14.5 * pull).add(sp);
     const closeTarget = _r.set(0, 0.8, -1.5).add(sp);
-    if (t < RISE) {
+    if (t < RISE && !this.outside) {
       const k = ease(t / RISE);
       // cubic Bezier: straight up out of the canopy first, then out to the front-right
       const u = 1 - k;
@@ -353,7 +410,7 @@ export class Intro {
     if (this.stage === 'pad' && t < T_IGNITE) {
       // the release: hoses drop, clamps open and the ship lifts off the station's pad
       s.model.visible = true;
-      const k = (t - RISE) / (T_IGNITE - RISE);
+      const k = Math.max(0, (t - RISE) / (T_IGNITE - RISE));     // (held on the release shot until then, coming from the approach)
       _p.copy(RELEASE_POS).add(_v.set(-2.5 * k, 0.8 * k, 1.5 * k));
       _t.copy(RELEASE_TARGET).lerp(_w.set(0, sp.y + 0.6, 0), 0.5);
       this.fov = 46;

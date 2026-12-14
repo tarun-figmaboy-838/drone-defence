@@ -1,0 +1,86 @@
+/* The mission's shell (index.html): the frame each part plays in, the dark between two scenes, the co-pilot's
+   line for the story and the HQ, Skip and the sound button, the wait for the first picture, the turn-your-phone
+   note and the developer panel. The HQ's two scenes are in hud.css. Colours and fonts come from the lesson's
+   tokens (css/lesson/tokens.css), so the shell, the lesson and the story are one look. */
+
+:root {
+  /* one unit: 1% of the widest 16:9 box that fits the window, so a scene keeps its proportions on any screen */
+  --u: min(1vw, 1.7778vh);
+  --alert: #ff5266;
+  --alert-soft: rgba(255, 82, 102, .55);
+  --amber: #ffc46b;
+  --go: #8dffb3;
+  --night: #030a24;
+  --font-hud: "Orbitron", "Fredoka", system-ui, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--night); }
+html, body { margin: 0; height: 100%; }
+body { height: 100dvh; overflow: hidden; color: #f4f8ff; font-family: var(--font-ui); -webkit-font-smoothing: antialiased;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- the parts' frames */
+.stage { position: fixed; inset: 0; background: var(--night); }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--night); }
+.frame[data-part="lesson"] { z-index: 1; }
+.frame[data-part="game"] { z-index: 2; }
+.frame[data-part="story"] { z-index: 3; }
+/* a part that is loaded but not on screen yet keeps its size (it measures the window), and is not drawn */
+.frame.is-waiting { visibility: hidden; pointer-events: none; }
+/* under one of the HQ's scenes the part's own buttons do not answer */
+.frame.is-under { pointer-events: none; }
+
+/* ---------------------------------------------------------------- the dark between two scenes */
+.veil { position: fixed; inset: 0; z-index: 70; background: #01030d; opacity: 0; pointer-events: none; }
+.veil.is-on { pointer-events: auto; }
+
+/* ---------------------------------------------------------------- the wait for the first picture */
+.boot { position: fixed; inset: 0; z-index: 80; display: grid; place-content: center; justify-items: center; gap: 14px;
+  background: var(--night); color: rgba(234, 252, 255, .8); font: 600 15px/1 var(--font-ui); letter-spacing: .08em; text-transform: uppercase;
+  pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .3s ease-in, visibility 0s linear .3s; }
+.is-booting .boot, .boot.is-on { opacity: 1; visibility: visible; transition: opacity .2s ease-out; }
+.boot.is-clear { background: none; }                    /* over the dark veil: only the ring */
+.boot__ring { width: 44px; height: 44px; border-radius: 50%; border: 3px solid rgba(127, 243, 255, .2); border-top-color: var(--holo);
+  animation: boot-turn .9s linear infinite; }
+@keyframes boot-turn { to { transform: rotate(360deg); } }
+.trouble { position: fixed; z-index: 90; left: 50%; bottom: 12%; transform: translateX(-50%); margin: 0; padding: 12px 18px; max-width: min(90vw, 560px);
+  border-radius: 12px; background: rgba(40, 8, 20, .92); box-shadow: inset 0 0 0 1.5px var(--alert-soft); color: #ffe3e6; font: 500 16px/1.35 var(--font-ui); text-align: center; }
+
+/* ---------------------------------------------------------------- the co-pilot's line (the lesson's own bar) */
+.narr { position: fixed; z-index: 50; left: max(20px, calc(50vw - var(--u) * 46)); right: max(20px, calc(50vw - var(--u) * 46));
+  top: max(14px, env(safe-area-inset-top), calc(var(--u) * 2.2)); pointer-events: none; }
+.narr .caption { padding-right: 24px; }
+
+/* ---------------------------------------------------------------- Skip and the sound button */
+.skip { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 9px 14px 9px 18px; border: 0; border-radius: 999px; cursor: pointer; color: #eafcff; font: 600 15px/1 var(--font-ui); letter-spacing: .03em;
+  background: rgba(6, 20, 56, .55); box-shadow: inset 0 0 0 1.5px rgba(127, 243, 255, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.skip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.skip:focus-visible, .sound:focus-visible { outline: 3px solid var(--holo); outline-offset: 3px; }
+.sound { position: fixed; z-index: 60; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: rgba(6, 20, 56, .55);
+  box-shadow: inset 0 0 0 1.5px rgba(127, 243, 255, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sound svg { width: 22px; height: 22px; fill: none; stroke: #eafcff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sound .off, .sound[aria-pressed="false"] .on { display: none; }
+.sound[aria-pressed="false"] .off { display: block; }
+
+/* ---------------------------------------------------------------- a phone held upright */
+.rotate { position: fixed; inset: 0; z-index: 95; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center;
+  background: rgba(3, 10, 36, .96); color: #eafcff; font: 600 clamp(18px, 5vw, 26px)/1.3 var(--font-ui); }
+.rotate svg { width: 96px; height: 96px; fill: none; stroke: var(--holo); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: rotate-hint 2.4s ease-in-out infinite; }
+.rotate p { margin: 0; max-width: 16em; }
+@keyframes rotate-hint { 0%, 20% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
+
+/* ---------------------------------------------------------------- ?dev=1: the mission's own jumps (js/shell/devPanel.js) */
+.mdev { position: fixed; z-index: 99; left: 50%; top: 6px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 5px 8px;
+  border-radius: 10px; background: rgba(10, 12, 30, .88); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); font: 600 12px/1 system-ui, sans-serif; color: #dfe7ff; }
+.mdev button, .mdev select { font: inherit; color: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); cursor: pointer; }
+.mdev button[aria-current="true"] { background: #2f6dff; border-color: #7fb0ff; }
+.mdev .mdev__state { opacity: .7; min-width: 6em; }
+.mdev.is-shut > :not(.mdev__toggle) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .boot__ring { animation-duration: 2.4s; }
+  .rotate svg { animation: none; }
+}

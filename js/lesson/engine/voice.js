@@ -87,7 +87,7 @@ export class Voice {
   // the voice's own output: louder than the effects, through an analyser for the mouth
   out() {
     const ctx = this.ctx;
-    if (!this.bus || this.bus.context !== ctx) {
+    if (!this.bus || this.bus.context !== (ctx.real || ctx)) {   // (inside the mission ctx is the part's view of the shell's context: js/bridge.js)
       this.bus = ctx.createGain();
       this.bus.gain.value = 1;
       this.an = ctx.createAnalyser();
@@ -95,7 +95,7 @@ export class Voice {
       this.an.smoothingTimeConstant = 0.55;
       this.bins = new Uint8Array(this.an.frequencyBinCount);
       this.bus.connect(this.an);
-      this.an.connect(ctx.destination);
+      this.an.connect(this.sound.dest || ctx.destination);   // (inside the mission: the lesson's output in the shell)
     }
     return this.bus;
   }

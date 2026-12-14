@@ -178,6 +178,8 @@ export class Dialogue {
 
   // ------------------------------------------------------------ inside
   add(p) {
+    // the line in the player's language (js/i18n.js): in English, the lesson's own language, exactly as written
+    if (window.I18n && typeof p.text === 'string') p.text = window.I18n.tr(p.text);
     return new Promise((res) => {
       p.resolve = () => { this.cueUp(p, Infinity); res(); };   // a piece that is over lets every cue in it go
       if (p.kind === 'hint') {                         // hints go before the rest, in their own order

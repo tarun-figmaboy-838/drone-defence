@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title data-i18n="gameTitle">Drone Defense</title>
+  <link rel="icon" href="../assets/images/app/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="../assets/images/app/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="../assets/images/app/apple-touch-icon.png" />
+  <!-- the mission's bridge first (js/bridge.js): inside the shell this page is the mission's third part; opened
+       on its own it goes to the shell (so the game is never reached before the lesson), unless ?solo keeps it
+       here as the game alone -->
+  <script src="../js/bridge.js" data-part="game"></script>
+  <!-- every word on screen, by key, in the language asked for with ?lan= (js/i18n.js, locales/locales.json) -->
+  <script src="../locales/locales.js"></script>
+  <script src="../js/i18n.js"></script>
+  <!-- if start-up fails, say why instead of spinning forever -->
+  <script src="../js/game/bootGuard.js"></script>
+  <link rel="preload" href="../assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../css/fonts.css" />
+  <link rel="stylesheet" href="../css/game/style.css" />
+  <!-- last: what changes when the game plays inside the mission's shell (html.is-embedded) -->
+  <link rel="stylesheet" href="../css/game/embed.css" />
+  <!-- slow connections: start the big downloads at once, in parallel with the game code (the
+       models are otherwise only asked for after every script has loaded) -->
+  <link rel="modulepreload" href="../js/vendor/three/build/three.module.min.js" />
+  <link rel="preload" href="../assets/models/ship.glb" as="fetch" crossorigin="anonymous" />
+  <link rel="preload" href="../assets/models/asteroids.glb" as="fetch" crossorigin="anonymous" />
+  <link rel="preload" href="../assets/models/station.glb" as="fetch" crossorigin="anonymous" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ============================== in-game HUD -->
+  <div id="hud" class="hidden">
+    <div id="markers"></div>
+    <div id="turret-marker"></div>
+    <!-- the target: a small scope sight straight ahead of the ship: a ring with four marks crossing it,
+         pointing at an open centre (where the shot goes; nothing covers the target). Gold when a rock,
+         junk or a drone is in its line of fire (the rock itself glows gold), red when that one is about
+         to hit you (it glows red); tough targets show small health dots under it -->
+    <div id="crosshair"><svg class="sight" viewBox="-32 -32 64 64" aria-hidden="true">
+        <g class="ink"><circle r="19" /><path d="M0,-29 V-10 M0,10 V29 M-29,0 H-10 M10,0 H29" /></g>
+        <g class="line"><circle r="19" /><path d="M0,-29 V-10 M0,10 V29 M-29,0 H-10 M10,0 H29" /></g>
+      </svg><span class="hp"></span>
+      <svg id="hitmarker" viewBox="-20 -20 40 40" aria-hidden="true">
+        <line x1="-13" y1="-13" x2="-6" y2="-6" /><line x1="13" y1="-13" x2="6" y2="-6" />
+        <line x1="-13" y1="13" x2="-6" y2="6" /><line x1="13" y1="13" x2="6" y2="6" />
+      </svg>
+    </div>
+
+    <div id="bossbar" class="hidden">
+      <div class="row"><b data-i18n="wardenName">Warden</b><span id="boss-state"></span></div>
+      <div class="bar"><i id="boss-fill"></i></div>
+    </div>
+
+    <div id="top-right">
+      <div class="score" aria-label="Score" data-i18n-aria-label="score"><i class="coin" aria-hidden="true"></i><b id="score">0</b></div>
+      <button id="pause-btn" class="img-btn" aria-label="Pause" data-i18n-aria-label="btnPause"><img src="../assets/images/game/btn-pause.webp" alt="" draggable="false" /></button>
+    </div>
+
+    <div id="banner"><div class="title"></div><div class="sub"></div></div>
+    <div id="alert"></div>
+  </div>
+
+  <!-- ============================== on-screen controls -->
+  <div id="controls" class="hidden" data-mode="chase">
+    <!-- the journeys: a joystick flies the ship and FIRE shoots, nothing else (hidden in the angle battles) -->
+    <div class="stick" id="stick" role="slider" aria-label="Joystick" data-i18n-aria-label="joystick"><i class="stick-knob"></i></div>
+    <div class="actions">
+      <button class="act fire" data-hold="fire" aria-label="Fire (Space)" data-i18n-aria-label="btnFire">
+        <span class="heat"></span><img src="../assets/images/game/btn-fire.webp" alt="" draggable="false" /><kbd data-i18n="keySpace">Space</kbd>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================== introductions: one short line at a time (tap to skip ahead) -->
+  <div id="narrate" class="narrate" role="status" aria-live="polite"><span class="text"></span></div>
+
+  <!-- ============================== angle battle: question, hint and answer options -->
+  <div id="quiz" class="hidden">
+    <div class="quiz-prompt" id="quiz-prompt">
+      <span class="text" id="quiz-text"></span>
+    </div>
+    <div class="quiz-options">
+      <button class="opt" type="button"><i class="dot"></i><span></span></button>
+      <button class="opt" type="button"><i class="dot"></i><span></span></button>
+      <button class="opt" type="button"><i class="dot"></i><span></span></button>
+      <button class="opt" type="button"><i class="dot"></i><span></span></button>
+    </div>
+  </div>
+
+  <button id="skip" class="img-btn hidden" type="button" aria-label="Skip intro" data-i18n-aria-label="btnSkipIntro"><img src="../assets/images/game/btn-skip.webp" alt="" draggable="false" /></button>
+
+  <!-- ============================== title -->
+  <!-- the bridge, seen from the captain's seat: the live 3D view shows through the windshield -->
+  <div id="cockpit" aria-hidden="true">
+    <div class="cockpit-frame"><img src="../assets/images/game/cockpit.webp" alt="" draggable="false" loading="lazy" /></div>
+  </div>
+
+  <div id="title" class="screen">
+    <div class="cockpit-frame">
+      <h1 class="title-logo"><img src="../assets/images/game/title.webp" alt="Drone Defense" data-i18n-alt="gameTitle" draggable="false" loading="lazy" /></h1>
+      <button id="start" class="play-btn" aria-label="Play" data-i18n-aria-label="btnPlay" disabled>
+        <span class="ping"></span><img src="../assets/images/game/btn-play.webp" alt="" draggable="false" />
+      </button>
+      <p id="load-msg"></p>
+    </div>
+  </div>
+
+  <!-- ============================== pause / game over / victory -->
+  <div id="pause" class="screen modal hidden" role="dialog" aria-modal="true" aria-label="Paused" data-i18n-aria-label="paused">
+    <div class="panel small">
+      <h2 data-i18n="paused">Paused</h2>
+      <div class="modal-actions">
+        <button id="p-sound" class="round-btn" type="button" aria-label="Sound on or off" data-i18n-aria-label="soundToggle">
+          <svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke-width="2" stroke-linecap="round" /></svg>
+          <svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+        <button id="resume" class="img-btn big" aria-label="Resume" data-i18n-aria-label="btnResume"><img src="../assets/images/game/btn-play.webp" alt="" draggable="false" /></button>
+        <button id="p-home" class="img-btn" aria-label="Restart from the station" data-i18n-aria-label="btnRestartStation"><img src="../assets/images/game/btn-home.webp" alt="" draggable="false" /></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameover" class="screen modal hidden" role="dialog" aria-modal="true" aria-label="Ship destroyed" data-i18n-aria-label="shipDestroyed">
+    <div class="panel small">
+      <h2 id="go-title" data-i18n="destroyed">Destroyed</h2>
+      <div class="results">
+        <div><span data-i18n="score">Score</span><b id="go-score">0</b></div>
+        <div><span data-i18n="level">Level</span><b id="go-level">L1</b></div>
+      </div>
+      <p id="go-tip" class="go-tip"></p>
+      <div class="modal-actions">
+        <button id="restart" class="img-btn" aria-label="Restart from the station" data-i18n-aria-label="btnRestartStation"><img src="../assets/images/game/btn-home.webp" alt="" draggable="false" /></button>
+        <button id="retry" class="img-btn big" aria-label="Retry sector" data-i18n-aria-label="btnRetrySector"><img src="../assets/images/game/btn-retry.webp" alt="" draggable="false" /></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="victory" class="screen modal hidden" role="dialog" aria-modal="true" aria-label="Journey complete" data-i18n-aria-label="journeyComplete">
+    <div class="panel small victory">
+      <h2 data-i18n="victory">Victory</h2>
+      <div class="stars big" id="v-stars"><i></i><i></i><i></i></div>
+      <div class="v-score"><b id="v-score">0</b><span id="v-best">Best 0</span></div>
+      <div class="modal-actions">
+        <!-- inside the mission only (css/game/embed.css shows it): back to the very start, a whole new mission -->
+        <button id="v-home" class="img-btn" aria-label="New mission from the start" data-i18n-aria-label="btnNewMission"><img src="../assets/images/game/btn-home.webp" alt="" draggable="false" /></button>
+        <button id="again" class="img-btn big" aria-label="Fly again" data-i18n-aria-label="btnFlyAgain"><img src="../assets/images/game/btn-retry.webp" alt="" draggable="false" /></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== comms dialogue: portrait, nameplate, the line typing out -->
+  <div id="dialog" class="dialog" data-face="crew" role="status" aria-live="polite">
+    <div class="portrait"><img src="../assets/images/game/face-crew.webp" alt="" draggable="false" /></div>
+    <div class="talk"><b class="name"></b><p class="line"></p></div>
+    <i class="more" aria-hidden="true"></i>
+    <svg class="tail" viewBox="0 -3 32 30" aria-hidden="true"><path class="ink" d="M1,0 L16,26.5 L31,0 Z" /><path class="fill" d="M6.6,-3 L16,15.5 L25.4,-3 Z" /><path class="rim" d="M6,-1 L16,18 L26,-1" /></svg>
+  </div>
+
+
+  <div id="whiteout"></div>
+  <script type="module" src="../js/game/main.js"></script>
+</body>
+</html>

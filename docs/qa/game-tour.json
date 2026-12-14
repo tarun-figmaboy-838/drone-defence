@@ -1,0 +1,244 @@
+{
+ "levels": [
+  {
+   "level": "L1",
+   "rule": "complement",
+   "prompt": "Find x",
+   "options": [
+    76,
+    34,
+    56,
+    146
+   ],
+   "answer": 56,
+   "scoreBefore": 0,
+   "wrongTried": 76,
+   "afterWrong": {
+    "tries": 1,
+    "text": "Complementary angles add up to 90\u00b0"
+   },
+   "scoreAfter": 100,
+   "ok": true,
+   "errors": [],
+   "stats": {
+    "ratio": 1,
+    "fps": 58.2,
+    "worstMs": 142,
+    "changes": 0,
+    "frames": 2113,
+    "mode": "play",
+    "level": 1,
+    "calls": 1,
+    "triangles": 1
+   }
+  },
+  {
+   "level": "L2",
+   "rule": "supplementary",
+   "prompt": "Find x",
+   "options": [
+    32,
+    58,
+    122,
+    180
+   ],
+   "answer": 122,
+   "scoreBefore": 100,
+   "scoreAfter": 250,
+   "ok": true,
+   "errors": [],
+   "stats": {
+    "ratio": 1,
+    "fps": 60,
+    "worstMs": 142,
+    "changes": 0,
+    "frames": 3030,
+    "mode": "play",
+    "level": 1,
+    "calls": 1,
+    "triangles": 1
+   }
+  },
+  {
+   "level": "L3",
+   "rule": "opposite",
+   "prompt": "Find x",
+   "options": [
+    68,
+    136,
+    112,
+    180
+   ],
+   "answer": 68,
+   "scoreBefore": 250,
+   "scoreAfter": 425,
+   "ok": true,
+   "errors": [],
+   "stats": {
+    "ratio": 1,
+    "fps": 47.9,
+    "worstMs": 158,
+    "changes": 0,
+    "frames": 3878,
+    "mode": "play",
+    "level": 3,
+    "calls": 1,
+    "triangles": 1
+   }
+  },
+  {
+   "level": "L4",
+   "rule": "opposite",
+   "prompt": "Find x",
+   "options": [
+    113,
+    67,
+    226,
+    180
+   ],
+   "answer": 113,
+   "scoreBefore": 425,
+   "scoreAfter": 600,
+   "ok": true,
+   "errors": [],
+   "stats": {
+    "ratio": 1,
+    "fps": 60,
+    "worstMs": 158,
+    "changes": 0,
+    "frames": 4745,
+    "mode": "play",
+    "level": 3,
+    "calls": 1,
+    "triangles": 1
+   }
+  }
+ ],
+ "problems": [],
+ "levelLabels": [
+  "L1 Complementary angles",
+  "L2 Supplementary angles",
+  "L3 Vertically opposite angles",
+  "L4 Vertically opposite angles",
+  "BOSS The Warden"
+ ],
+ "meteors": [
+  {
+   "afterLevel": 2,
+   "mode": "play",
+   "phase": "meteors",
+   "stats": {
+    "ratio": 1,
+    "fps": 51.5,
+    "worstMs": 158,
+    "changes": 0,
+    "frames": 5471,
+    "mode": "play",
+    "level": 1,
+    "calls": 1,
+    "triangles": 1
+   },
+   "errors": []
+  },
+  {
+   "afterLevel": 4,
+   "mode": "play",
+   "phase": "meteors",
+   "stats": {
+    "ratio": 1,
+    "fps": 60,
+    "worstMs": 158,
+    "changes": 0,
+    "frames": 6197,
+    "mode": "play",
+    "level": 3,
+    "calls": 1,
+    "triangles": 1
+   },
+   "errors": []
+  }
+ ],
+ "warden": {
+  "questions": [
+   {
+    "level": "BOSS",
+    "rule": null,
+    "prompt": "Find x",
+    "options": [
+     132,
+     172,
+     180,
+     152
+    ],
+    "answer": 152,
+    "scoreBefore": 600
+   },
+   {
+    "level": "BOSS",
+    "rule": null,
+    "prompt": "Find x",
+    "options": [
+     106,
+     180,
+     148,
+     16
+    ],
+    "answer": 106,
+    "scoreBefore": 1050
+   },
+   {
+    "level": "BOSS",
+    "rule": null,
+    "prompt": "Find x",
+    "options": [
+     136,
+     46,
+     224,
+     180
+    ],
+    "answer": 136,
+    "scoreBefore": 1500
+   },
+   {
+    "level": "BOSS",
+    "rule": null,
+    "prompt": "Find x",
+    "options": [
+     121,
+     90,
+     31,
+     11
+    ],
+    "answer": 31,
+    "scoreBefore": 1950
+   },
+   {
+    "level": "BOSS",
+    "rule": null,
+    "prompt": "Find x",
+    "options": [
+     46,
+     6,
+     116,
+     26
+    ],
+    "answer": 26,
+    "scoreBefore": 2400
+   }
+  ],
+  "victory": true,
+  "score": 9950
+ },
+ "questionsAnswered": 9,
+ "errors": [],
+ "warnings": [],
+ "failed": [],
+ "external": [],
+ "requests": 387,
+ "session": {
+  "scene": "game",
+  "gameMode": "victory",
+  "gameLevel": 4,
+  "score": 9950
+ }
+}

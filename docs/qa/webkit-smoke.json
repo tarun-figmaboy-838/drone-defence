@@ -1,0 +1,76 @@
+{
+ "browser": "WebKit 26.4",
+ "storyStats": {
+  "ratio": 1,
+  "fps": 60,
+  "worstMs": 18,
+  "changes": 0,
+  "frames": 338,
+  "t": 5.634,
+  "calls": 1,
+  "triangles": 1
+ },
+ "caption": "When two rays start from the same point, an angle is formed.",
+ "audio": "running",
+ "wayIn": {
+  "errors": [],
+  "warnings": [],
+  "failed": [],
+  "external": [],
+  "requests": 245
+ },
+ "gameStats": {
+  "ratio": 1,
+  "fps": 54.1,
+  "worstMs": 57,
+  "changes": 0,
+  "frames": 1564,
+  "mode": "play",
+  "level": 0,
+  "calls": 1,
+  "triangles": 1
+ },
+ "launch": {
+  "errors": [],
+  "warnings": [
+   "The resource http://127.0.0.1:8130/assets/models/ship.glb was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't preloaded for nothing.",
+   "The resource http://127.0.0.1:8130/assets/models/asteroids.glb was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't preloaded for nothing.",
+   "The resource http://127.0.0.1:8130/assets/models/station.glb was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't preloaded for nothing."
+  ],
+  "failed": [],
+  "external": [],
+  "requests": 391
+ },
+ "steps": [
+  {
+   "step": "front page",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "step": "Play -> story",
+   "ok": true,
+   "seconds": 0.5
+  },
+  {
+   "step": "Skip -> HQ alert",
+   "ok": true,
+   "seconds": 0.0
+  },
+  {
+   "step": "Skip -> lesson",
+   "ok": true,
+   "seconds": 0.4
+  },
+  {
+   "step": "lesson step 1",
+   "ok": true,
+   "seconds": 8.1
+  },
+  {
+   "step": "clearance -> launch -> play",
+   "ok": true,
+   "seconds": 35.4
+  }
+ ]
+}

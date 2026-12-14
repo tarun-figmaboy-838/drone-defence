@@ -1,4 +1,5 @@
 import { ENEMY_FACE, ENEMY_KINDS, WARDEN_ART } from '../enemies/look.js';
+const tr = (s) => (window.I18n ? window.I18n.tr(s) : s);   // the player's language (js/i18n.js); in English exactly as written
 
 const $ = (id) => document.getElementById(id);
 
@@ -75,9 +76,10 @@ export class Dialogue {
     if (this.faceImg !== img) { this.portraitEl.replaceChildren(img); this.faceImg = img; }
     this.root.classList.add('typing');
     this.root.classList.remove('done');
-    this.nameEl.textContent = this.line.name;
+    this.said = tr(this.line.text);                      // what the screen shows (the voice is found by the line as written)
+    this.nameEl.textContent = tr(this.line.name);
     this.typedEl.textContent = '';
-    this.restEl.textContent = this.line.text;
+    this.restEl.textContent = this.said;
     this.root.classList.remove('show');
     void this.root.offsetWidth;
     this.root.classList.add('show');
@@ -103,16 +105,17 @@ export class Dialogue {
   update(dt) {
     const l = this.line;
     if (!l) return;
-    if (this.chars < l.text.length) {
+    const text = this.said ?? l.text;
+    if (this.chars < text.length) {
       const before = Math.floor(this.chars / 3);
-      this.chars = Math.min(l.text.length, this.chars + dt * 30);   // readable typing speed
-      if (Math.floor(this.chars / 3) > before && l.text[Math.floor(this.chars) - 1] !== ' ') this.voice?.(l.who);
+      this.chars = Math.min(text.length, this.chars + dt * 30);   // readable typing speed
+      if (Math.floor(this.chars / 3) > before && text[Math.floor(this.chars) - 1] !== ' ') this.voice?.(l.who);
       const n = Math.floor(this.chars);
-      this.typedEl.textContent = l.text.slice(0, n);
-      this.restEl.textContent = l.text.slice(n);
+      this.typedEl.textContent = text.slice(0, n);
+      this.restEl.textContent = text.slice(n);
       return;
     }
-    if (this.restEl.textContent) { this.typedEl.textContent = l.text; this.restEl.textContent = ''; }
+    if (this.restEl.textContent) { this.typedEl.textContent = text; this.restEl.textContent = ''; }
     if (this.root.classList.contains('typing')) { this.root.classList.remove('typing'); this.root.classList.add('done'); }
     this.hold += dt;
     if (this.hold >= Math.max(2, l.hold ?? 2.2) && !this.busy?.()) this.next();   // at least 2 s to read it, and the voice done

@@ -1,0 +1,4 @@
+# not needed to play: build and test tools, reports and test evidence
+tools
+docs
+.git

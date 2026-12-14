@@ -17,9 +17,14 @@ export class AudioEngine {
 
   start() {
     if (this.ctx) { this.ctx.resume(); return; }
+    // inside the mission the game plays through the one audio context the mission's Play unlocked
+    // (js/bridge.js), so it needs no tap of its own; on its own page it makes its own, as before
+    const M = window.Mission;
+    const shared = M?.embedded ? M.audioContext() : null;
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    const ctx = (this.ctx = new AC());
+    if (!shared && !AC) return;
+    const ctx = (this.ctx = shared || new AC());
+    if (shared) ctx.resume?.();
     this.master = ctx.createGain();
     this.master.gain.value = this.muted ? 0 : 0.75;
     const comp = ctx.createDynamicsCompressor();
@@ -28,7 +33,7 @@ export class AudioEngine {
     comp.ratio.value = 4;
     comp.attack.value = 0.003;
     comp.release.value = 0.25;
-    this.master.connect(comp).connect(ctx.destination);
+    this.master.connect(comp).connect((shared && M.audioOut()) || ctx.destination);
     this.sfx = ctx.createGain();
     this.sfx.connect(this.master);
 

@@ -8,6 +8,8 @@
 import { at, angleOf } from '../engine/figure.js';
 import { h, esc, angles, lerp, clamp } from '../engine/ui.js';
 
+const I18n = window.I18n;                 // labels in the player's language (js/i18n.js); the lines stay as data
+
 export const CHAPTERS = [
   { name: 'Warm-up', color: 'aqua' },
   { name: 'Complementary and supplementary', color: 'orange' },
@@ -585,8 +587,8 @@ function pickGroup(c) {
     list({ label, options, answer, fmt = (v) => `${v}`, why = {}, praise = null, prompt = 'Choose', up = false, slot = false, onOpen, onClose, onRight }) {
       const art = (cls) => (slot ? '' : `${cls} `);          // the capsule art (a slot in a sum has its own look)
       const el = h(`<div class="pick${up ? ' pick--up' : ''}${slot ? ' pick--slot' : ''}">
-        <div class="pick__menu" role="group" aria-label="${esc(label)}">${options.map((o, i) => `<button type="button" class="${art('pill')}pick__opt" data-v="${esc(String(o))}" style="--i:${i}"><span class="v">${angles(esc(fmt(o)))}</span></button>`).join('')}</div>
-        <button type="button" class="${art('pill')}pick__btn" aria-haspopup="true" aria-expanded="false" aria-label="${esc(label)}: choose"><span class="v">${esc(prompt)}</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none"/></svg></button>
+        <div class="pick__menu" role="group" aria-label="${esc(label)}">${options.map((o, i) => `<button type="button" class="${art('pill')}pick__opt" data-v="${esc(String(o))}" style="--i:${i}"><span class="v">${angles(esc(I18n.tr(fmt(o))))}</span></button>`).join('')}</div>
+        <button type="button" class="${art('pill')}pick__btn" aria-haspopup="true" aria-expanded="false" aria-label="${esc(label)}: choose"><span class="v">${esc(I18n.tr(prompt))}</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none"/></svg></button>
       </div>`);
       const btn = el.querySelector('.pick__btn'), text = btn.querySelector('.v');
       let wrong = 0, locked = false;
@@ -605,7 +607,7 @@ function pickGroup(c) {
       el.querySelectorAll('.pick__opt').forEach((o) => o.addEventListener('click', () => {
         if (locked || !c.alive) return;
         const v = options.find((x) => String(x) === o.dataset.v);
-        text.innerHTML = angles(esc(fmt(v)));
+        text.innerHTML = angles(esc(I18n.tr(fmt(v))));
         if (v === answer) {                              // right: it locks in
           locked = true;
           show(false);

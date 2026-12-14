@@ -1,0 +1,142 @@
+{
+ "total": {
+  "files": 278,
+  "bytes": 10188342
+ },
+ "byType": {
+  ".glb": {
+   "files": 5,
+   "bytes": 1752300,
+   "unusedFiles": 0,
+   "unusedBytes": 0
+  },
+  ".ico": {
+   "files": 1,
+   "bytes": 10050,
+   "unusedFiles": 0,
+   "unusedBytes": 0
+  },
+  ".json": {
+   "files": 2,
+   "bytes": 38406,
+   "unusedFiles": 0,
+   "unusedBytes": 0
+  },
+  ".m4a": {
+   "files": 233,
+   "bytes": 6618714,
+   "unusedFiles": 0,
+   "unusedBytes": 0
+  },
+  ".png": {
+   "files": 2,
+   "bytes": 108774,
+   "unusedFiles": 0,
+   "unusedBytes": 0
+  },
+  ".webp": {
+   "files": 30,
+   "bytes": 1568118,
+   "unusedFiles": 0,
+   "unusedBytes": 0
+  },
+  ".woff2": {
+   "files": 5,
+   "bytes": 91980,
+   "unusedFiles": 0,
+   "unusedBytes": 0
+  }
+ },
+ "unused": [],
+ "duplicates": [],
+ "largest": [
+  {
+   "path": "assets/models/asteroids.glb",
+   "bytes": 563836,
+   "used": true
+  },
+  {
+   "path": "assets/models/station.glb",
+   "bytes": 532876,
+   "used": true
+  },
+  {
+   "path": "assets/models/ship.glb",
+   "bytes": 454448,
+   "used": true
+  },
+  {
+   "path": "assets/images/lesson/intro/hall-360.webp",
+   "bytes": 422772,
+   "used": true
+  },
+  {
+   "path": "assets/images/game/cockpit.webp",
+   "bytes": 158570,
+   "used": true
+  },
+  {
+   "path": "assets/images/lesson/start/banner.webp",
+   "bytes": 115618,
+   "used": true
+  },
+  {
+   "path": "assets/images/lesson/intro/corridor.webp",
+   "bytes": 112242,
+   "used": true
+  },
+  {
+   "path": "assets/models/boss.glb",
+   "bytes": 112180,
+   "used": true
+  },
+  {
+   "path": "assets/images/lesson/start/title.webp",
+   "bytes": 90714,
+   "used": true
+  },
+  {
+   "path": "assets/images/lesson/hall/projector.webp",
+   "bytes": 89288,
+   "used": true
+  },
+  {
+   "path": "assets/models/raider.glb",
+   "bytes": 88960,
+   "used": true
+  },
+  {
+   "path": "assets/images/lesson/intro/gate-frame.webp",
+   "bytes": 88870,
+   "used": true
+  },
+  {
+   "path": "assets/images/lesson/bg/hq-wide.webp",
+   "bytes": 73952,
+   "used": true
+  },
+  {
+   "path": "assets/VO/en/lesson/5bb3ab4b.m4a",
+   "bytes": 64493,
+   "used": true
+  },
+  {
+   "path": "assets/VO/en/lesson/1a901644.m4a",
+   "bytes": 62038,
+   "used": true
+  }
+ ],
+ "outsideAddresses": {
+  "inCode": [],
+  "namespaces": 7,
+  "inComments": [
+   "js/vendor/gsap/gsap.min.js",
+   "js/vendor/three/examples/jsm/loaders/GLTFLoader.js",
+   "js/vendor/three/examples/jsm/postprocessing/Pass.js",
+   "js/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+   "js/vendor/three/examples/jsm/postprocessing/ShaderPass.js",
+   "js/vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js",
+   "js/vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js"
+  ]
+ }
+}

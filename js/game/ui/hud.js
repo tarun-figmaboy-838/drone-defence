@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three/build/three.module.min.js';
+const tr = (s) => (window.I18n ? window.I18n.tr(s) : s);   // the player's language (js/i18n.js); in English exactly as written
 
 const _p = new THREE.Vector3();
 const _rel = new THREE.Vector3();
@@ -38,16 +39,16 @@ export class Hud {
   show(v) { this.root.classList.toggle('hidden', !v); }
 
   banner(title, sub = '', dur = 2.2) {
-    this.el.banner.querySelector('.title').textContent = title;
+    this.el.banner.querySelector('.title').textContent = tr(title);
     const s = this.el.banner.querySelector('.sub');
-    s.textContent = sub;
+    s.textContent = tr(sub);
     s.style.display = sub ? '' : 'none';
     this.el.banner.classList.add('show');
     this.bannerT = dur;
   }
 
   alert(text, kind = 'danger', dur = 1.6) {
-    this.el.alert.textContent = text;
+    this.el.alert.textContent = tr(text);
     this.el.alert.className = `show ${kind}`;
     this.alertT = dur;
   }

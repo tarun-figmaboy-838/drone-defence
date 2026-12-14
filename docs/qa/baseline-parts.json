@@ -1,0 +1,22 @@
+{
+ "lesson": {
+  "errors": [],
+  "warnings": [],
+  "failed": [],
+  "external": [],
+  "requests": 183,
+  "step": 0,
+  "caption": "When two rays start from the same point, an angle is formed.",
+  "audio": "running"
+ },
+ "game": {
+  "errors": [],
+  "warnings": [],
+  "failed": [],
+  "external": [],
+  "requests": 169,
+  "mode": "launch",
+  "stage": "pad",
+  "audio": "running"
+ }
+}

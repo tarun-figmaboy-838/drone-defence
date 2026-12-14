@@ -1,0 +1,182 @@
+[
+ {
+  "size": "desktop-1920x1080",
+  "cut": {
+   "briefing": [],
+   "narration": [],
+   "lesson": [],
+   "clearance": [],
+   "game": []
+  },
+  "shape": [
+   "wide",
+   "desktop"
+  ],
+  "rotateShown": false,
+  "narrationLines": 1,
+  "gameStats": {
+   "ratio": 1,
+   "fps": 60,
+   "worstMs": 34,
+   "changes": 0,
+   "frames": 1322,
+   "mode": "play",
+   "level": 0,
+   "calls": 1,
+   "triangles": 1
+  },
+  "errors": [],
+  "warnings": [],
+  "failed": [],
+  "external": [],
+  "requests": 571,
+  "ok": true
+ },
+ {
+  "size": "laptop-1366x768",
+  "cut": {
+   "briefing": [],
+   "narration": [],
+   "lesson": [],
+   "clearance": [],
+   "game": []
+  },
+  "shape": [
+   "wide",
+   "tablet"
+  ],
+  "rotateShown": false,
+  "narrationLines": 1,
+  "gameStats": {
+   "ratio": 1,
+   "fps": 60,
+   "worstMs": 33,
+   "changes": 0,
+   "frames": 1318,
+   "mode": "play",
+   "level": 0,
+   "calls": 1,
+   "triangles": 1
+  },
+  "errors": [],
+  "warnings": [],
+  "failed": [],
+  "external": [],
+  "requests": 571,
+  "ok": true
+ },
+ {
+  "size": "laptop-1280x720-150pct",
+  "cut": {
+   "briefing": [],
+   "narration": [],
+   "lesson": [],
+   "clearance": [],
+   "game": []
+  },
+  "shape": [
+   "wide",
+   "tablet"
+  ],
+  "rotateShown": false,
+  "narrationLines": 1,
+  "gameStats": {
+   "ratio": 1.5,
+   "fps": 60.1,
+   "worstMs": 41,
+   "changes": 0,
+   "frames": 1321,
+   "mode": "play",
+   "level": 0,
+   "calls": 1,
+   "triangles": 1
+  },
+  "errors": [],
+  "warnings": [],
+  "failed": [],
+  "external": [],
+  "requests": 571,
+  "ok": true
+ },
+ {
+  "size": "tablet-1024x768",
+  "cut": {
+   "briefing": [],
+   "narration": [],
+   "lesson": [],
+   "clearance": [],
+   "game": []
+  },
+  "shape": [
+   "wide",
+   "tablet"
+  ],
+  "rotateShown": false,
+  "narrationLines": 1,
+  "gameStats": {
+   "ratio": 1.75,
+   "fps": 59.9,
+   "worstMs": 30,
+   "changes": 0,
+   "frames": 1324,
+   "mode": "play",
+   "level": 0,
+   "calls": 1,
+   "triangles": 1
+  },
+  "errors": [],
+  "warnings": [],
+  "failed": [],
+  "external": [],
+  "requests": 571,
+  "ok": true
+ },
+ {
+  "size": "phone-landscape-844x390",
+  "cut": {
+   "briefing": [],
+   "narration": [],
+   "lesson": [],
+   "clearance": [],
+   "game": []
+  },
+  "shape": [
+   "wide",
+   "phone"
+  ],
+  "rotateShown": false,
+  "narrationLines": 1,
+  "gameStats": {
+   "ratio": 1.75,
+   "fps": 59.9,
+   "worstMs": 33,
+   "changes": 0,
+   "frames": 1318,
+   "mode": "play",
+   "level": 0,
+   "calls": 1,
+   "triangles": 1
+  },
+  "errors": [],
+  "warnings": [],
+  "failed": [],
+  "external": [],
+  "requests": 571,
+  "ok": true
+ },
+ {
+  "size": "phone-portrait-390x844",
+  "cut": {},
+  "shape": [
+   "tall",
+   "phone"
+  ],
+  "rotateShown": true,
+  "note": "held upright: the turn-your-phone note is shown",
+  "errors": [],
+  "warnings": [],
+  "failed": [],
+  "external": [],
+  "requests": 72
+ }
+]

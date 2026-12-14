@@ -1,0 +1,3 @@
+/* The story's film (parts/story.html): one canvas, the whole window. Its words are shown by the shell. */
+html, body { margin: 0; height: 100%; background: #01030d; overflow: hidden; }
+#film { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }

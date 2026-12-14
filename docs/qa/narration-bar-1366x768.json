@@ -1,0 +1,60 @@
+{
+ "errors": [],
+ "warnings": [],
+ "failed": [],
+ "external": [],
+ "requests": 150,
+ "size": "1366x768",
+ "sentences": [
+  {
+   "text": "To defeat these drones, we need accurate targeting.",
+   "lines": 1,
+   "offCentre": 0.5,
+   "fit": "",
+   "right": 538
+  },
+  {
+   "text": "Understanding angles will help us aim our shots correctly.",
+   "lines": 1,
+   "offCentre": 0.5,
+   "fit": "",
+   "right": 474
+  },
+  {
+   "text": "Far out in space, the worlds of our galaxy lived in peace.",
+   "lines": 1,
+   "offCentre": 0.5,
+   "fit": "",
+   "right": 493
+  },
+  {
+   "text": "Then a strange signal came out of the dark.",
+   "lines": 1,
+   "offCentre": 0.5,
+   "fit": "",
+   "right": 645
+  },
+  {
+   "text": "Virus drones!",
+   "lines": 1,
+   "offCentre": 0.5,
+   "fit": "",
+   "right": 1009
+  },
+  {
+   "text": "They are taking our worlds, one by one.",
+   "lines": 1,
+   "offCentre": 0.5,
+   "fit": "",
+   "right": 695
+  },
+  {
+   "text": "Their leader, the Warden, has sent its signal to our Satellite HQ.",
+   "lines": 1,
+   "offCentre": 0.5,
+   "fit": "",
+   "right": 402
+  }
+ ],
+ "bad": []
+}

@@ -1,0 +1,20 @@
+/* What changes when the lesson plays inside the mission (html.is-embedded, set by js/bridge.js).
+   Linked last, so these rules win over the lesson's own. */
+
+/* The lesson's banner is the mission's front page. Once Play is tapped the title and the button go and stay
+   away: the story is told over the banner, and the intro film later starts from this same picture. */
+.is-embedded .start.is-armed .start__title,
+.is-embedded .start.is-armed .start__play { opacity: 0; visibility: hidden; pointer-events: none; animation: none;
+  transition: opacity .35s ease-in, visibility 0s linear .35s; }
+
+/* (the recall's own Launch button is kept out of sight by js/lesson/main.js in the mission: the clearance has
+   the one Launch Mission button) */
+
+/* The mission's clearance is over the lesson (the "freeze" command): the hologram, the buttons and the sound
+   button fade away; the hall and its projector stay, and the clearance is shown in the projector's light.
+   Only the cleared state carries the transition, so the lesson's own transitions are left as they are. */
+.is-embedded.is-cleared .screen, .is-embedded.is-cleared .bar, .is-embedded.is-cleared .mute, .is-embedded.is-cleared .dev {
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s ease-in, visibility 0s linear .4s; }
+@media (prefers-reduced-motion: reduce) {
+  .is-embedded.is-cleared .screen, .is-embedded.is-cleared .bar, .is-embedded.is-cleared .mute, .is-embedded.is-cleared .dev { transition: none; }
+}

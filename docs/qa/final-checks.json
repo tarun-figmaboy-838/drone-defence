@@ -1,0 +1,112 @@
+{
+ "threeDownloads": 2,
+ "requests": 387,
+ "gameDownload": {
+  "game code (js/game, parts/game.html, css/game)": {
+   "files": 59,
+   "bytes": 541299
+  },
+  "three.js": {
+   "files": 13,
+   "bytes": 864197
+  },
+  "models": {
+   "files": 3,
+   "bytes": 1551160
+  },
+  "game voice": {
+   "files": 66,
+   "bytes": 1629389
+  },
+  "game pictures": {
+   "files": 11,
+   "bytes": 173120
+  },
+  "total": {
+   "files": 152,
+   "bytes": 4759165
+  }
+ },
+ "checks": [
+  {
+   "check": "game/cockpit.webp is not downloaded inside the mission",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "game/title.webp is not downloaded inside the mission",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "raider.glb is not downloaded inside the mission",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "boss.glb is not downloaded inside the mission",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "face-raider.webp is not downloaded inside the mission",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "face-warden.webp is not downloaded inside the mission",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "ship.glb is downloaded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "station.glb is downloaded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "asteroids.glb is downloaded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "three.module.min.js is downloaded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "nothing is asked from outside this folder",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "no errors and no failed requests",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "?lan=hi (no such language yet): the page plays in English",
+   "ok": true,
+   "detail": "en"
+  },
+  {
+   "check": "?lan= is passed on to the parts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the loading text comes from locales.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "no errors with ?lan=hi",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}

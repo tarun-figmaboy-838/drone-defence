@@ -1,0 +1,10 @@
+/* What changes when the game plays inside the mission (html.is-embedded, set by js/bridge.js).
+   Linked last, so these rules win over the game's own. */
+
+/* no title screen and no bridge of its own: the mission's Launch starts the game from outside the station */
+.is-embedded #title,
+.is-embedded #cockpit { display: none; }
+
+/* victory: the way back to the very start of the mission (on its own page the game has no mission to go back to) */
+#v-home { display: none; }
+.is-embedded #v-home { display: grid; }

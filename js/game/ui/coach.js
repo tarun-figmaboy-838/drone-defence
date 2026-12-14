@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three/build/three.module.min.js';
+const tr = (s) => (window.I18n ? window.I18n.tr(s) : s);   // the player's language (js/i18n.js); in English exactly as written
 
 // The tutorial spotlight: while it shows, the game is frozen (see frame() in main.js), everything
 // is dimmed except one or two holes around what is being explained (on-screen controls, or a thing
@@ -60,7 +61,7 @@ export class Coach {
     this.onDone = onDone;
     this.shownAt = performance.now();
     this.duration = seconds * 1000;
-    this.textEl.textContent = step.text;
+    this.textEl.textContent = tr(step.text);
     const n = (step.focus || []).length + (step.world || []).length;
     this.holes.replaceChildren(...Array.from({ length: n }, () => document.createElementNS(SVG, 'rect')));
     this.root.classList.remove('show');

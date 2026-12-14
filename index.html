@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#030a24" />
+  <title data-i18n="gameTitle">Drone Defense</title>
+  <link rel="icon" href="assets/images/app/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/app/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/images/app/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <!-- the co-pilot's narration bar is the lesson's own (one voice, one look, from the story to the last step) -->
+  <link rel="stylesheet" href="css/lesson/tokens.css" />
+  <link rel="stylesheet" href="css/lesson/narration.css" />
+  <!-- ... and the Launch Mission button is the lesson's capsule button -->
+  <link rel="stylesheet" href="css/lesson/pills.css" />
+  <link rel="stylesheet" href="css/lesson/buttons.css" />
+  <link rel="stylesheet" href="css/shell/shell.css" />
+  <link rel="stylesheet" href="css/shell/hud.css" />
+  <script src="locales/locales.js"></script>
+  <script src="locales/voice.js"></script>
+  <script src="js/i18n.js"></script>
+</head>
+<body class="is-booting">
+  <!-- ============================== the parts, one frame each (js/shell/partFrames.js): story, lesson, game -->
+  <main id="stage" class="stage"></main>
+
+  <!-- ============================== Scene 03: the Satellite HQ's emergency, over the lesson's banner picture -->
+  <section id="briefing" class="hud hud--alert" hidden aria-live="polite">
+    <div class="hud__tint" aria-hidden="true"></div>
+    <div class="hud__lamps" aria-hidden="true"><i></i><i></i></div>
+    <header class="hud__alert">
+      <svg class="hud__warn" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3 46 41H2Z" /><path class="hud__warn-mark" d="M24 16v13M24 34.5v.5" /></svg>
+      <div class="hud__alert-text">
+        <b data-i18n="hqWarning">Warning</b>
+        <span id="hq-status" data-i18n="hqUnknownSignals">Unknown signals detected</span>
+      </div>
+      <svg class="hud__warn" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3 46 41H2Z" /><path class="hud__warn-mark" d="M24 16v13M24 34.5v.5" /></svg>
+    </header>
+
+    <div class="hud__panels">
+      <!-- the radar finds the enemy's signals -->
+      <figure class="panel panel--radar">
+        <figcaption data-i18n="hqRadar">Long-range radar</figcaption>
+        <div class="radar" id="hq-radar">
+          <svg class="radar__grid" viewBox="-100 -100 200 200" aria-hidden="true">
+            <circle r="96" /><circle r="64" /><circle r="32" /><path d="M-96 0H96M0 -96V96M-68 -68 68 68M-68 68 68 -68" />
+          </svg>
+          <i class="radar__sweep" aria-hidden="true"></i>
+          <i class="radar__hq" aria-hidden="true"></i>
+          <div class="radar__blips" aria-hidden="true"></div>
+        </div>
+        <p class="panel__read"><span data-i18n="hqEnemySignals">Enemy signals</span> <b id="hq-count">0</b></p>
+      </figure>
+
+      <!-- the holographic map of the planets: where the enemy is -->
+      <figure class="panel panel--map">
+        <figcaption data-i18n="hqMap">Planetary map</figcaption>
+        <div class="map" id="hq-map">
+          <svg class="map__svg" viewBox="0 0 400 240" aria-hidden="true">
+            <ellipse class="map__orbit" cx="200" cy="120" rx="170" ry="92" />
+            <ellipse class="map__orbit" cx="200" cy="120" rx="112" ry="60" />
+            <ellipse class="map__orbit" cx="200" cy="120" rx="56" ry="30" />
+            <g class="map__planet" data-world="gas" transform="translate(76 78)"><circle r="20" /><path d="M-19 -5h38M-20 3h40" /><circle class="map__hit" r="27" /></g>
+            <g class="map__planet" data-world="ice" transform="translate(150 176)"><circle r="13" /><path d="M-12 -2h24" /><circle class="map__hit" r="19" /></g>
+            <g class="map__planet" data-world="desert" transform="translate(262 56)"><circle r="12" /><path d="M-11 2h22" /><circle class="map__hit" r="18" /></g>
+            <g class="map__planet" data-world="ocean" transform="translate(338 150)"><circle r="17" /><path d="M-16 -4h32M-15 5h30" /><circle class="map__hit" r="24" /></g>
+            <g class="map__hq" transform="translate(200 120)"><path d="M0 -11 9.5 5.5H-9.5Z" /><circle r="17" /></g>
+            <g class="map__routes">
+              <path d="M96 84 186 116" /><path d="M162 168 194 130" /><path d="M252 64 208 110" /><path d="M322 146 216 124" />
+            </g>
+          </svg>
+          <span class="map__tag map__tag--hq" data-i18n="hqLabel">Satellite HQ</span>
+        </div>
+        <p class="panel__read"><span data-i18n="hqWorldsTaken">Worlds taken</span> <b id="hq-worlds">0</b></p>
+      </figure>
+    </div>
+
+    <ul class="hud__stamps">
+      <li id="hq-threat"><span data-i18n="hqThreat">Threat identified</span><b data-i18n="hqThreatName">Virus drones</b></li>
+      <li id="hq-defense"><b data-i18n="hqDefense">Defense mission activated</b></li>
+    </ul>
+  </section>
+
+  <!-- ============================== mission clearance, over the lesson's last screen (then the launch) -->
+  <section id="clearance" class="hud hud--clear" hidden aria-live="polite">
+    <div class="hud__tint" aria-hidden="true"></div>
+    <div class="clear">
+      <p class="clear__kicker" data-i18n="clrTitle">Mission clearance</p>
+      <ul class="clear__chips" id="clr-chips" aria-label="Concepts collected" data-i18n-aria-label="clrConcepts"></ul>
+
+      <div class="clear__row">
+        <figure class="panel panel--radar panel--dock">
+          <figcaption data-i18n="clrRadar">HQ radar</figcaption>
+          <div class="radar radar--calm" id="clr-radar">
+            <svg class="radar__grid" viewBox="-100 -100 200 200" aria-hidden="true">
+              <circle r="96" /><circle r="64" /><circle r="32" /><path d="M-96 0H96M0 -96V96M-68 -68 68 68M-68 68 68 -68" />
+            </svg>
+            <i class="radar__sweep" aria-hidden="true"></i>
+            <i class="radar__hq" aria-hidden="true"></i>
+            <i class="radar__ship" id="clr-ship" aria-hidden="true"></i>
+          </div>
+        </figure>
+        <ul class="clear__steps">
+          <li id="clr-found"><i aria-hidden="true"></i><span data-i18n="clrFound">Spacecraft located at Haven-9</span></li>
+          <li id="clr-release"><i aria-hidden="true"></i><span data-i18n="clrRelease">Craft release activated</span></li>
+          <li id="clr-cleared"><i aria-hidden="true"></i><span data-i18n="clrCleared">Cleared for launch</span></li>
+        </ul>
+      </div>
+
+      <h2 class="clear__message" id="clr-message" data-i18n="clrMessage">Training complete. Your spacecraft is cleared for launch.</h2>
+      <!-- the one way on: the lesson's own capsule button (css/lesson/pills.css), larger -->
+      <div class="launch" id="launch-wrap">
+        <i class="launch__ring" aria-hidden="true"></i>
+        <button class="pill pill--blue next" id="launch" type="button" aria-disabled="true">
+          <span class="lbl" data-i18n="btnLaunchMission">Launch Mission</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l9 7-9 7z" /></svg>
+        </button>
+      </div>
+      <p class="clear__wait" id="clr-wait" data-i18n="clrPreparing">Preparing your spacecraft</p>
+    </div>
+  </section>
+
+  <!-- ============================== the co-pilot's line (the lesson's narration bar), for the story and the HQ -->
+  <div class="narr" id="narr" hidden>
+    <div class="caption" id="narration">
+      <span class="voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <h1 id="caption" aria-live="polite"></h1>
+    </div>
+  </div>
+
+  <button class="skip" id="skip" type="button" hidden>
+    <span data-i18n="btnSkip">Skip</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6" /></svg>
+  </button>
+  <button class="sound" id="sound" type="button" hidden aria-pressed="true" aria-label="Sound on" data-i18n-aria-label="soundOn">
+    <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /></svg>
+    <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" /></svg>
+  </button>
+
+  <!-- the dark between two scenes, and the wait for the first picture -->
+  <div class="veil" id="veil" aria-hidden="true"></div>
+  <div class="boot" id="boot" role="status"><i class="boot__ring" aria-hidden="true"></i><span class="boot__label" data-i18n="loading">Loading</span></div>
+  <p class="trouble" id="trouble" hidden role="alert"></p>
+
+  <!-- a phone held upright: the mission is made for a wide screen -->
+  <div class="rotate" id="rotate" hidden>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5" /><path d="M10 40a26 26 0 0 0 14 16M54 24a26 26 0 0 0-14-16" /><path d="M21 58l4-3-5-2M43 6l-4 3 5 2" /></svg>
+    <p data-i18n="rotateHint">Turn your device sideways to play</p>
+  </div>
+
+  <script src="js/vendor/gsap/gsap.min.js"></script>
+  <script type="module" src="js/shell/app.js"></script>
+</body>
+</html>

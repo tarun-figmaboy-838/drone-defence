@@ -1,6 +1,9 @@
 // Small synthesized sounds (no files): talk blips, taps, right / wrong, pops, stamps and the launch.
 // The audio context starts on the first tap or key press (browsers require a gesture); unlock() is
 // called from the Play button so every browser (Safari included) lets the sound and the voice play.
+// Inside the mission (js/bridge.js) the lesson has no Play button of its own: it plays through the shell's
+// audio context, which the mission's Play tap has already unlocked, and into the lesson's own output there
+// (this.dest), which the shell fades and cuts when the lesson leaves.
 
 export class Sound {
   constructor() {
@@ -16,10 +19,14 @@ export class Sound {
   unlock() {
     try {
       if (!this.ctx) {
-        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const M = window.Mission, inside = !!M?.embedded;
+        const shared = inside ? M.audioContext() : null;
+        if (inside && !shared) return null;               // the mission's Play has not been tapped yet
+        this.ctx = shared || new (window.AudioContext || window.webkitAudioContext)();
+        this.dest = (shared && M.audioOut()) || this.ctx.destination;
         this.out = this.ctx.createGain();
         this.out.gain.value = 0.5;
-        this.out.connect(this.ctx.destination);
+        this.out.connect(this.dest);
       }
       if (this.ctx.state !== 'running') this.ctx.resume?.();
       if (!this.woke) {

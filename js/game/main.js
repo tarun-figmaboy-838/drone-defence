@@ -1,6 +1,7 @@
 import * as THREE from '../vendor/three/build/three.module.min.js';
 import { GLTFLoader } from '../vendor/three/examples/jsm/loaders/GLTFLoader.js';
-import { createRenderer, createComposer } from './core/renderer.js';
+import { createRenderer, createComposer, PIXEL_RATIO } from './core/renderer.js';
+import { createQuality } from '../shared/performanceManager.js';
 import { Input } from './core/input.js';
 import { CameraRig, topHeight, wideLayout, battleFrame, bossZoom } from './core/cameraRig.js';
 import { clamp, damp, rand, segmentPointDistSq, segOut, wrapAngle } from './core/math.js';
@@ -67,6 +68,11 @@ const LANE = new THREE.Vector3(0, 6.5, 0);
 const BOUNDS = { x: 30, y: 11 };
 const PLAYER = { isPlayer: true };
 const $ = (id) => document.getElementById(id);
+// inside the mission (index.html at the root plays this page in a frame, after the lesson: js/bridge.js) the
+// game has no title screen of its own: the mission's Launch starts it, with a shot flying in on the station
+const M = window.Mission || { embedded: false };
+const inMission = !!M.embedded;
+const T = window.T;
 
 // Everything the UI shows is ready before Play can be tapped: every image the page and the
 // stylesheet use (buttons, answer capsules, portraits, icons, cockpit and title art) is downloaded
@@ -75,7 +81,9 @@ const $ = (id) => document.getElementById(id);
 const UI_FONTS = ['400 64px "Lilita One"', '600 20px "Fredoka"', '700 30px "Fredoka"', '400 16px "Inter"', '600 16px "Inter"',
   '700 20px "Inter"', '800 12px "Inter"', '700 20px "Orbitron"', '900 20px "Orbitron"'];
 function uiImageUrls() {
-  const urls = new Set([...document.querySelectorAll('img[src]')].map((i) => i.src));
+  // (inside the mission the title screen and its cockpit are never shown: their two pictures are not fetched)
+  const urls = new Set([...document.querySelectorAll('img[src]')]
+    .filter((i) => !(inMission && i.closest('#cockpit, #title'))).map((i) => i.src));
   // every portrait the comms box can show (the drone kinds in use, the Warden, the co-pilot)
   for (const f of [...ENEMY_KINDS, WARDEN_ART, 'crew']) urls.add(new URL(`../assets/images/game/face-${f}.webp`, document.baseURI).href);
   for (const sheet of document.styleSheets) {
@@ -142,7 +150,8 @@ try {
       .map((n) => loader.loadAsync(`../assets/models/${n}.glb`)),
   );
 } catch (err) {
-  $('load-msg').textContent = `Could not load models (${err.message}). Reload the page.`;
+  $('load-msg').textContent = T('errModels', { reason: err.message });
+  if (inMission) M.failed(T('errModels', { reason: err.message }));
   throw err;
 }
 
@@ -337,6 +346,7 @@ function setMode(m) {
   hud.show(m === 'play' || m === 'dying');
   controls.show(m === 'play');
   input.active = m === 'play';
+  if (inMission) M.event('mode', { mode: m, level: campaign?.level ?? 0, score: state.score });
 }
 
 // title screen: the logo always ends above the black hole (where the hole shows depends on the
@@ -383,10 +393,11 @@ function setWorld(which) {
 function launch() {
   if (state.mode !== 'title' && state.mode !== 'gameover' && state.mode !== 'victory') return;
   audio.start();
-  audio.uiConfirm();
+  if (!inMission) audio.uiConfirm();   // (the mission's own Launch button has made its sound)
   vo.preload();                    // decode the voices now that audio can play
   setWhiteout('white', 0);
-  intro.start();
+  if (inMission) intro.approach();     // in from outside the station, then the release
+  else intro.start();
   setMode('launch');
 }
 
@@ -531,7 +542,7 @@ function saveBest() {
 
 function gameOver() {
   saveBest();
-  $('go-title').textContent = state.deathCause === 'time' ? "Time's up!" : 'Destroyed';
+  $('go-title').textContent = state.deathCause === 'time' ? T('timesUp') : T('destroyed');
   state.deathCause = null;
   state.tunnel = 0;
   portalTube.alpha = 0;
@@ -540,7 +551,7 @@ function gameOver() {
   setMode('gameover');
   // the rule to remember shows quietly on the card (no co-pilot line)
   const q = state.lastQ;
-  $('go-tip').textContent = q ? RULE_REMINDERS[q.type] || q.hint || '' : '';
+  $('go-tip').textContent = q ? I18n.tr(RULE_REMINDERS[q.type] || q.hint || '') : '';
 }
 
 // Ending: a drone parks behind the ship and keeps zooming in as it burns away, so the ship stays
@@ -657,7 +668,7 @@ function victory() {
   const newBest = saveBest();
   $('v-score').textContent = state.score.toLocaleString('en-US');
   const best = $('v-best');
-  best.textContent = newBest ? 'New best' : `Best ${state.best.toLocaleString('en-US')}`;
+  best.textContent = newBest ? T('newBest') : T('bestScore', { score: state.best.toLocaleString('en-US') });
   best.classList.toggle('new-best', newBest);
   // one rating for the whole run: the average of the stars earned in each sector
   const groups = campaign.count;
@@ -679,7 +690,8 @@ $('retry').addEventListener('click', retryLevel);
 $('restart').addEventListener('click', restartFromStation);
 $('again').addEventListener('click', restartFromStation);
 $('pause-btn').addEventListener('click', () => input.tap('pause'));
-canvas.addEventListener('pointerdown', () => { if (state.mode === 'launch') intro.skip(); else if (state.mode === 'dying') dialogue.skip(); });
+// (a tap on the view skips the launch; not the mission's flight in: a second tap on Launch must not skip it all)
+canvas.addEventListener('pointerdown', () => { if (state.mode === 'launch') { if (intro.phase !== 'approach') intro.skip(); } else if (state.mode === 'dying') dialogue.skip(); });
 $('skip').addEventListener('pointerdown', () => intro.skip());
 addEventListener('keydown', (e) => {
   if (state.mode === 'launch' && (e.code === 'Space' || e.code === 'Escape' || e.code === 'Enter')) intro.skip();
@@ -1330,8 +1342,24 @@ function starsFor(s) {
 
 // pause menu: sound on/off and back to the station
 function updateSoundButton() { $('p-sound').classList.toggle('off', audio.muted); }
-$('p-sound').addEventListener('click', () => { audio.toggleMute(); updateSoundButton(); });
-$('p-home').addEventListener('click', () => { restartFromStation(false); setMode('title'); });   // back to the bridge
+// the mission keeps one sound setting for all its parts
+function toggleSound() {
+  const off = audio.toggleMute();
+  updateSoundButton();
+  if (inMission) M.event('muted', off);
+  return off;
+}
+$('p-sound').addEventListener('click', toggleSound);
+// back to the bridge (the mission: back to the station, where its Launch waits)
+$('p-home').addEventListener('click', () => {
+  restartFromStation(false);
+  setMode('title');
+  if (inMission) { intro.wait(); M.event('home'); }
+});
+// victory, inside the mission: a whole new mission, from its very start
+$('v-home').addEventListener('click', () => { if (inMission) M.finish({ restart: true, score: state.score }); });
+// the page is hidden (another tab, the phone locked): the flight waits
+document.addEventListener('visibilitychange', () => { if (document.hidden && !coach.active) pause(); });
 
 // ------------------------------------------------------------------ introductions
 // Each new thing is explained once, the first time it appears (see game/director.js).
@@ -1510,7 +1538,7 @@ function quizTimeout(target) {
   director.clear();
   buzz([90, 50, 90, 50, 200]);
   audio.alarm();
-  hud.alert("Time's up!", 'danger', 2);
+  hud.alert(T('timesUp'), 'danger', 2);
   if (target.kind === 'raider') raiders.punish(target.obj, state.time, true);
   else { boss.punish(state.time, bossCtx); boss.punish(state.time + 0.2, bossCtx); }
   state.doom = 0.55;
@@ -1704,8 +1732,20 @@ function updateHolo(t, show) {
 // ------------------------------------------------------------------ loop
 const clock = new THREE.Clock();
 let forcedDt = null;
+// the render scale follows what the frames cost (js/shared/performanceManager.js): a device that cannot hold
+// the frame rate draws fewer pixels, and gets them back when it can
+const quality = createQuality({
+  max: PIXEL_RATIO,
+  min: Math.min(PIXEL_RATIO, 0.66),
+  apply(ratio) {
+    renderer.setPixelRatio(ratio);
+    composer.setPixelRatio(ratio);
+    stars.object.material.uniforms.uPR.value = ratio;
+  },
+});
 function frame() {
   const raw = forcedDt ?? clock.getDelta();
+  if (forcedDt === null && state.mode !== 'paused') quality.tick(raw);
   const realDt = state.mode === 'paused' || coach.active ? 0 : Math.min(raw, 1 / 30);   // a spotlight freezes the game
   const dt = realDt * state.timeScale;
   state.timeScale = Math.min(1, state.timeScale + realDt * 1.4);
@@ -1716,7 +1756,7 @@ function frame() {
   const play = mode === 'play';
 
   if (input.consume('pause') && !coach.active) { if (play) pause(); else if (mode === 'paused') resume(); }
-  if (input.consume('mute')) { hud.alert(audio.toggleMute() ? 'Sound off' : 'Sound on', 'info', 1.2); updateSoundButton(); }
+  if (input.consume('mute')) hud.alert(toggleSound() ? T('soundOff') : T('soundOn'), 'info', 1.2);
 
   if (intro.active && (mode === 'title' || mode === 'launch')) {
     const ev = intro.update(dt, t);
@@ -1963,14 +2003,44 @@ const precompile = [portal.group, portalTube.mesh, wormTube.mesh, ...gates.map((
 for (const o of precompile) o.visible = true;
 try { await renderer.compileAsync(scene, camera); } catch { /* optional */ }
 for (const o of precompile) o.visible = false;
-renderer.setAnimationLoop(frame);
+// (inside the mission nothing is drawn until its Launch: the page waits, loaded, behind the lesson's last screen)
+if (inMission) { intro.wait(); frame(); } else renderer.setAnimationLoop(frame);
 await uiReady;                        // every image and font the UI uses is in (see uiReady)
 $('start').disabled = false;
 $('start').classList.remove('failed');
 $('load-msg').textContent = '';
 
+// ------------------------------------------------------------------ inside the mission
+if (inMission) {
+  const setSound = (off) => { if (audio.muted !== !!off) { audio.toggleMute(); updateSoundButton(); } };
+  M.onBegin(() => {
+    setSound(M.session?.muted);
+    clock.getDelta();
+    quality.hold(2);
+    renderer.setAnimationLoop(frame);
+    launch();
+  });
+  M.onCommand((name, args) => {
+    if (name === 'muted') setSound(args);
+    else if (name === 'launch') launch();                       // from the station again (after its home button)
+    else if (name === 'pause') pause();
+    else if (name === 'stats') return { ...quality.stats(), mode: state.mode, level: campaign.level, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+    return undefined;
+  });
+  M.onDispose(() => {
+    renderer.setAnimationLoop(null);
+    victoryTimers.forEach(clearTimeout);
+    vo.stop();
+    dialogue.clear();
+    renderer.dispose();
+    renderer.forceContextLoss();                                // the picture's memory goes back at once
+  });
+  M.ready();
+}
+
 // handy for tuning from the devtools console
 window.game = {
+  quality,
   THREE, scene, camera, renderer, ship, turret, rig, field, fx, raiders, boss, vitals, intro, campaign, state, input, audio, hud,
   portal, director, blackhole, planets, quiz, angleOverlay, launch, setMode, props, gates, dialogue, shootingStars,
   get gate() { return gate; },

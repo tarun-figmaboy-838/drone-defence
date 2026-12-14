@@ -1,0 +1,196 @@
+{
+ "hidden": {
+  "mode": "paused",
+  "audio": "suspended"
+ },
+ "outputsAfterReset": [
+  "shell"
+ ],
+ "first": {
+  "errors": [],
+  "warnings": [],
+  "failed": [],
+  "external": [],
+  "requests": 604
+ },
+ "normal": {
+  "errors": [],
+  "warnings": [],
+  "failed": [],
+  "external": [],
+  "requests": 216
+ },
+ "reducedStorySeconds": 24.6,
+ "reducedBriefingSeconds": 18.0,
+ "reduced": {
+  "errors": [],
+  "warnings": [],
+  "failed": [],
+  "external": [],
+  "requests": 604
+ },
+ "checks": [
+  {
+   "check": "the game is in play after one Launch",
+   "ok": true,
+   "detail": "{'scene': 'game', 'lessonDone': True, 'launches': 1, 'missions': 0, 'step': 24, 'muted': False, 'gameMode': 'play'}"
+  },
+  {
+   "check": "only the game is on the stage",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the shared audio context is running",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the game plays through the shell context",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "M in the game mutes the session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "M again: sound back on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the pause menu's sound button and the session stay in step",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "back at the station the ship is docked, the shell asks to launch",
+   "ok": true,
+   "detail": "title / docked"
+  },
+  {
+   "check": "second launch: play again, launches = 2",
+   "ok": true,
+   "detail": "{'scene': 'game', 'lessonDone': True, 'launches': 2, 'missions': 0, 'step': 24, 'muted': False, 'gameMode': 'play'}"
+  },
+  {
+   "check": "still one game frame",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "hidden page (simulated): the game pauses itself",
+   "ok": true,
+   "detail": "{'mode': 'paused', 'audio': 'suspended'}"
+  },
+  {
+   "check": "hidden page (simulated): the sound is suspended",
+   "ok": true,
+   "detail": "suspended"
+  },
+  {
+   "check": "back in front: the sound runs again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "back in front: the game waits, paused, for the player",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "game over -> retry: play again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "victory shows New mission",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "new mission: the front page, the session reset",
+   "ok": true,
+   "detail": "{'scene': 'front', 'lessonDone': False, 'launches': 0, 'missions': 1, 'step': -1, 'muted': False, 'gameMode': ''}"
+  },
+  {
+   "check": "no page reload",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the game frame is gone (the lesson's banner is up, the story waits behind it)",
+   "ok": true,
+   "detail": "['lesson', 'story']"
+  },
+  {
+   "check": "no sound source left running in the shell",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "second mission: the lesson starts again at step 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "second mission: no game yet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "second mission: the story is gone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "no errors, failed or outside requests in the whole session",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "?start=game without ?dev=1 is ignored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "no dev bar in a normal session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "flow.jump is refused without ?dev=1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "parts/game.html opened directly goes to the mission's front page",
+   "ok": true,
+   "detail": "/index.html"
+  },
+  {
+   "check": "no errors in the normal session",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "reduced motion: story, HQ alert and the lesson's first step are reached",
+   "ok": true,
+   "detail": "story 24.6s, briefing 18.0s"
+  },
+  {
+   "check": "reduced motion: clearance -> launch -> play",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "no errors with reduced motion",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "passed": 32,
+ "failedChecks": []
+}
