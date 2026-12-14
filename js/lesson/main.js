@@ -166,7 +166,9 @@ function updateNext() {
   }
   els.nextWrap.classList.toggle('gone', hide);
   els.next.querySelector('.lbl').textContent = s.next ? I18n.tr(s.next) : T('btnNext');
-  els.back.classList.toggle('gone', cur === 0);
+  // no Back button (asked for by the user): the lesson goes forward only. It keeps its place in the bar, out of
+  // sight, so the answers stay centred; ← on the keyboard still steps back
+  els.back.classList.add('gone');
 }
 
 let lastCaption = '';

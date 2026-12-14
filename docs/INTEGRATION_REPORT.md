@@ -55,7 +55,7 @@ From `python3 tools/audit_changes.py` (full lists in `docs/change-audit.json`):
 
 | File | What changed | Why |
 |---|---|---|
-| `js/lesson/main.js` | Mission mode: Play on the banner starts the mission; `step` and `lessonComplete` events; the recall's own Launch button is hidden in the mission; shell commands (`muted`, `idle`, `hush`, `freeze`, `goto`, `arm`, `concepts`, `unlocked`); labels through `I18n.tr`. On the 15 steps with a question or a task, Next now stays out of sight until the answer is given, then arrives (before, it was shown locked beside the question) | Connect the lesson to the flow; the Next change was asked for by the user |
+| `js/lesson/main.js` | Mission mode: Play on the banner starts the mission; `step` and `lessonComplete` events; the recall's own Launch button is hidden in the mission; shell commands (`muted`, `idle`, `hush`, `freeze`, `goto`, `arm`, `concepts`, `unlocked`); labels through `I18n.tr`. On the 15 steps with a question or a task, Next now stays out of sight until the answer is given, then arrives (before, it was shown locked beside the question); the Back button is never shown; a step left early no longer reports its own stop signal as a console error | Connect the lesson to the flow; the Next and Back changes were asked for by the user |
 | `js/lesson/engine/audio.js` | Uses the shell's audio context and output when embedded | One sound |
 | `js/lesson/engine/voice.js` | Voice bus connects to the lesson's output; works with the context view | One sound |
 | `js/lesson/engine/dialogue.js` | A line passes through `I18n.tr` as it is queued (2 lines) | Localization |
@@ -66,8 +66,8 @@ From `python3 tools/audit_changes.py` (full lists in `docs/change-audit.json`):
 | `js/game/ui/dialogue.js`, `hud.js`, `coach.js`, `js/game/game/director.js` | Shown text through `I18n.tr` (1–3 lines each) | Localization |
 | `tools/blender/build_all.sh` | Paths for the new folders | Folder rule |
 
-Run alone (`?solo`), both parts behave as the sources did, with one difference: the lesson's Next button on its
-question steps (the row above). This is tested.
+Run alone (`?solo`), both parts behave as the sources did, with two differences asked for by the user: the
+lesson's Next button is hidden on its question steps until answered, and its Back button is gone. This is tested.
 
 ### New files (88)
 
@@ -135,6 +135,7 @@ and portraits. The HQ scenes use the lesson's own banner, fonts, narration bar a
 | "Add the picture of the planets and the drones" | The radar's signals are the drones' portraits; the map shows the film's own planets, and the two taken ones turn red |
 | "Fix the clearance too" | One row (the radar dial, two ticks), the message set as a headline and a line, the Launch Mission button. The radar's box, its caption and the third tick (it repeated the message) are gone. The message's words are unchanged |
 | "Remove the Next button where it is not needed" | In the lesson, Next is hidden on the 15 question steps until the answer is given |
+| "Remove the Back button too" | The lesson has no Back button on any step; it goes forward only. The button keeps its place in the bar, out of sight, so the answers stay centred. The ← key still steps back |
 
 ## 5. Where this differs from the brief or the project rules
 

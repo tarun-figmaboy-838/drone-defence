@@ -23,7 +23,7 @@ To repeat a test: `python3 tools/serve.py`, then `python3 tools/qa/<name>.py`.
 | Both source projects still run alone | `baseline_parts.py` | Pass |
 | Front page → story → HQ alert → lesson | `smoke_flow.py` | Pass |
 | The lesson, all 25 steps, answered with the mouse | `lesson_walk.py` | Pass |
-| The lesson's Next button: out of sight on the 15 question steps until answered | `next_button.py` | Pass |
+| The lesson's Next button out of sight on the 15 question steps until answered; no Back button | `next_button.py` | Pass |
 | Clearance → Launch Mission → craft release → play | `smoke_launch.py`, `lesson_walk.py` | Pass |
 | The game: four levels, two meteor fields, the Warden, victory | `game_tour.py` | Pass |
 | One session: sound, pause, relaunch, hidden page, game over, new mission, the gate, reduced motion | `session_flow.py` | Pass, 32 of 32 checks |
@@ -99,7 +99,8 @@ angles, Linear pair, Linear pair converse, Vertically opposite angles.
 **Next button.** On the 15 steps with a question or a task, the Next button is now out of sight until the answer
 is given, and then it slides in (asked for by the user: a locked Next beside a question only got in the way).
 `next_button.py` opens every step and checks: Next hidden on 15 of 15 question steps, on screen on the 9 steps
-that only explain, hidden on the recall (inside the mission the clearance follows by itself). `lesson_walk.py`
+that only explain, hidden on the recall (inside the mission the clearance follows by itself). The Back button
+(also removed at the user's request) is out of sight on all 25 steps. `lesson_walk.py`
 shows the other half: on every question step Next appeared once the step was done and was tapped then.
 
 Not checked by this test: that each voice clip is audible and in step with its caption (the test reads captions,
@@ -184,15 +185,15 @@ off by the window. Screenshots: `docs/qa/responsive-*.jpg`.
 |---|---|---|---|
 | Desktop 1920×1080 | nothing | 0 | 60.0 fps |
 | Laptop 1366×768 | nothing | 0 | 60.0 fps |
-| Laptop 1280×720 at 150 % | nothing | 0 | 60.1 fps |
-| Tablet landscape 1024×768 at 2×, touch screen | nothing | 0 | 59.9 fps |
+| Laptop 1280×720 at 150 % | nothing | 0 | 60.0 fps |
+| Tablet landscape 1024×768 at 2×, touch screen | nothing | 0 | 60.0 fps |
 | Phone landscape 844×390 at 2×, touch screen | nothing | 0 | 59.9 fps |
 | Phone upright 390×844 at 2×, touch screen | The "turn your phone" note is shown | 0 | — |
 
 These are window sizes on the test Mac, not real devices. For the tablet and phone sizes the browser reported a
 touch screen, so the game showed its joystick and fire button; the taps themselves were still made with the
-mouse pointer, and touch gestures were not tested. On the 4:3 tablet size the HQ alert's panels sit low, with
-empty space under the warning banner. It is readable and nothing overlaps.
+mouse pointer, and touch gestures were not tested. At every size the HQ alert's two round dials sit low in the
+corners and the whole station stays in view between them.
 
 ## 8. Both sources still run alone
 

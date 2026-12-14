@@ -17,9 +17,9 @@
   "gameStats": {
    "ratio": 1,
    "fps": 60,
-   "worstMs": 34,
+   "worstMs": 40,
    "changes": 0,
-   "frames": 1322,
+   "frames": 1321,
    "mode": "play",
    "level": 0,
    "calls": 1,
@@ -29,7 +29,7 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 571,
+  "requests": 582,
   "ok": true
  },
  {
@@ -50,9 +50,9 @@
   "gameStats": {
    "ratio": 1,
    "fps": 60,
-   "worstMs": 33,
+   "worstMs": 34,
    "changes": 0,
-   "frames": 1318,
+   "frames": 1317,
    "mode": "play",
    "level": 0,
    "calls": 1,
@@ -62,7 +62,7 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 571,
+  "requests": 582,
   "ok": true
  },
  {
@@ -82,8 +82,8 @@
   "narrationLines": 1,
   "gameStats": {
    "ratio": 1.5,
-   "fps": 60.1,
-   "worstMs": 41,
+   "fps": 60,
+   "worstMs": 32,
    "changes": 0,
    "frames": 1321,
    "mode": "play",
@@ -95,7 +95,7 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 571,
+  "requests": 582,
   "ok": true
  },
  {
@@ -115,10 +115,10 @@
   "narrationLines": 1,
   "gameStats": {
    "ratio": 1.75,
-   "fps": 59.9,
-   "worstMs": 30,
+   "fps": 60,
+   "worstMs": 26,
    "changes": 0,
-   "frames": 1324,
+   "frames": 1320,
    "mode": "play",
    "level": 0,
    "calls": 1,
@@ -128,7 +128,7 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 571,
+  "requests": 582,
   "ok": true
  },
  {
@@ -149,9 +149,9 @@
   "gameStats": {
    "ratio": 1.75,
    "fps": 59.9,
-   "worstMs": 33,
+   "worstMs": 29,
    "changes": 0,
-   "frames": 1318,
+   "frames": 1322,
    "mode": "play",
    "level": 0,
    "calls": 1,
@@ -161,7 +161,7 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 571,
+  "requests": 582,
   "ok": true
  },
  {
@@ -177,6 +177,6 @@
   "warnings": [],
   "failed": [],
   "external": [],
-  "requests": 72
+  "requests": 81
  }
 ]

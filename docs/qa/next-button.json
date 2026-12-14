@@ -8,6 +8,7 @@
    "done": false,
    "hidden": false,
    "taps": true,
+   "backShown": false,
    "ok": true
   },
   {
@@ -18,6 +19,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -28,6 +30,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -38,6 +41,7 @@
    "done": false,
    "hidden": false,
    "taps": true,
+   "backShown": false,
    "ok": true
   },
   {
@@ -48,6 +52,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -58,6 +63,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -68,6 +74,7 @@
    "done": false,
    "hidden": false,
    "taps": true,
+   "backShown": false,
    "ok": true
   },
   {
@@ -78,6 +85,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -88,6 +96,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -98,6 +107,7 @@
    "done": false,
    "hidden": false,
    "taps": true,
+   "backShown": false,
    "ok": true
   },
   {
@@ -108,6 +118,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -118,6 +129,7 @@
    "done": false,
    "hidden": false,
    "taps": true,
+   "backShown": false,
    "ok": true
   },
   {
@@ -128,6 +140,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -138,6 +151,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -148,6 +162,7 @@
    "done": false,
    "hidden": false,
    "taps": true,
+   "backShown": false,
    "ok": true
   },
   {
@@ -158,6 +173,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -168,6 +184,7 @@
    "done": false,
    "hidden": false,
    "taps": true,
+   "backShown": false,
    "ok": true
   },
   {
@@ -178,6 +195,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -188,6 +206,7 @@
    "done": false,
    "hidden": false,
    "taps": true,
+   "backShown": false,
    "ok": true
   },
   {
@@ -198,6 +217,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -208,6 +228,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -218,6 +239,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -228,6 +250,7 @@
    "done": false,
    "hidden": false,
    "taps": true,
+   "backShown": false,
    "ok": true
   },
   {
@@ -238,6 +261,7 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   },
   {
@@ -248,12 +272,14 @@
    "done": false,
    "hidden": true,
    "taps": false,
+   "backShown": false,
    "ok": true
   }
  ],
  "questions": 15,
  "hiddenOnQuestions": 15,
  "shownOnOthers": 9,
+ "backShown": 0,
  "bad": [],
  "errors": [],
  "warnings": [],
